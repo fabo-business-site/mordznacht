@@ -23,11 +23,13 @@ import {
 } from './client'
 import {
   buchungsbestaetigungTemplate,
+  eventReminderTemplate,
   gutscheinEmpfaengerTemplate,
   gutscheinKaeuferTemplate,
   kontaktNotificationTemplate,
   llbInstruktionenTemplate,
   type BuchungsbestaetigungData,
+  type EventReminderData,
   type GutscheinEmpfaengerData,
   type GutscheinKaeuferData,
   type KontaktNotificationData,
@@ -285,6 +287,24 @@ export async function sendGutscheinEmpfaenger(args: {
         contentType: 'application/pdf',
       },
     ],
+  })
+}
+
+/**
+ * Event-Reminder an den Kunden — X Tage vor Event-Datum.
+ * Wird aus dem Cron-Job /api/cron/reminders aufgerufen.
+ */
+export async function sendEventReminder(args: {
+  to: string
+  data: EventReminderData
+}): Promise<SendResult> {
+  const tpl = eventReminderTemplate(args.data)
+  return baseSend({
+    to: args.to,
+    replyTo: 'tickets@mordznacht.com',
+    subject: tpl.subject,
+    html: tpl.html,
+    text: tpl.text,
   })
 }
 

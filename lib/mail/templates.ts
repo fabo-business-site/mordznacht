@@ -459,3 +459,97 @@ export function kontaktNotificationTemplate(d: KontaktNotificationData): {
 
   return { subject, html: layout(subject, inner, preheader), text }
 }
+
+// ---------- Event-Reminder (Kunden, X Tage vorher) ----------
+
+export type EventReminderData = {
+  buchungsnummerLabel: string
+  kundeName: string
+  eventName: string
+  eventDatum: string | null
+  eventUhrzeit: string | null
+  einlass: string | null
+  restaurantName: string | null
+  anzahlTickets: number
+  tageBisEvent: number
+}
+
+export function eventReminderTemplate(d: EventReminderData): {
+  subject: string
+  html: string
+  text: string
+} {
+  const tageText =
+    d.tageBisEvent === 0
+      ? 'heute'
+      : d.tageBisEvent === 1
+        ? 'morgen'
+        : `in ${d.tageBisEvent} Tagen`
+
+  const subject = `Erinnerung: ${d.eventName} — ${tageText}`
+  const preheader = `Dein Krimi-Abend steht an. Hier nochmals alle Eckdaten.`
+
+  const datumZeile = [
+    d.eventDatum ?? null,
+    d.eventUhrzeit ? `um ${d.eventUhrzeit} Uhr` : null,
+  ]
+    .filter(Boolean)
+    .join(' ')
+
+  const einlassZeile = d.einlass ? `Einlass ab ${d.einlass} Uhr. ` : ''
+
+  const inner = `
+    ${h1(
+      d.tageBisEvent === 0
+        ? 'Heute Abend geht es los'
+        : d.tageBisEvent === 1
+          ? 'Morgen ist es so weit'
+          : `Noch ${d.tageBisEvent} Tage`,
+    )}
+    ${p(`Hallo ${escapeHtml(d.kundeName)},`)}
+    ${p(
+      `eine kleine Erinnerung: dein gebuchter Krimi-Abend bei Mord&rsquo;Z&rsquo;Nacht steht ${tageText} an. Wir freuen uns auf euch.`,
+    )}
+
+    ${panel(`
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+        ${dataRow('Event', escapeHtml(d.eventName))}
+        ${datumZeile ? dataRow('Datum', escapeHtml(datumZeile)) : ''}
+        ${d.restaurantName ? dataRow('Ort', escapeHtml(d.restaurantName)) : ''}
+        ${dataRow('Anzahl Tickets', String(d.anzahlTickets))}
+        ${dataRow('Buchungsnummer', d.buchungsnummerLabel, COLORS.gold)}
+      </table>
+    `)}
+
+    ${p(
+      `${einlassZeile}Bring die Tickets ausgedruckt oder auf dem Smartphone mit — wir scannen am Einlass.`,
+    )}
+
+    ${p(
+      `<span style="color:${COLORS.muted};font-size:13px;">Falls du doch nicht kommen kannst, melde dich bitte so bald wie möglich bei tickets@mordznacht.com.</span>`,
+    )}
+  `
+
+  const text = [
+    `Erinnerung: ${d.eventName} — ${tageText}`,
+    ``,
+    `Hallo ${d.kundeName},`,
+    ``,
+    `dein Krimi-Abend bei Mord'Z'Nacht steht ${tageText} an.`,
+    ``,
+    `Event: ${d.eventName}`,
+    datumZeile ? `Datum: ${datumZeile}` : '',
+    d.restaurantName ? `Ort: ${d.restaurantName}` : '',
+    `Tickets: ${d.anzahlTickets}`,
+    `Buchungsnummer: ${d.buchungsnummerLabel}`,
+    ``,
+    d.einlass ? `Einlass ab ${d.einlass} Uhr.` : '',
+    `Bring die Tickets ausgedruckt oder auf dem Smartphone mit.`,
+    ``,
+    `Mord'Z'Nacht · https://mordznacht.com`,
+  ]
+    .filter(Boolean)
+    .join('\n')
+
+  return { subject, html: layout(subject, inner, preheader), text }
+}
