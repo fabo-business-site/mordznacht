@@ -40,6 +40,8 @@ export const TABLES = {
   // Schema v2 — Storno/Umbuchung + Kapazität/Warteliste + Scanner
   Einstellungen: 'tbliFxXH2Y1sok84b',
   Warteliste: 'tbleFqAi7zCefj9Ow',
+  // Schema v3 — Newsletter-Import-Historie
+  Newsletter_Imports: 'tbl1gMGsYdbdZyWFR',
   // Legacy — nicht mehr verwenden
   Kunden_legacy_DELETE_ME: 'tblFuAzEcSJRozgEn',
 } as const

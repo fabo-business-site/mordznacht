@@ -1,90 +1,67 @@
 import type { MetadataRoute } from 'next'
 import { siteConfig } from '@/lib/seo/siteConfig'
+import { getAlleStuecke, getPublizierteNews } from '@/lib/airtable'
 
 /**
- * Statische Sitemap für öffentliche Seiten.
+ * Sitemap — statische Pfade + dynamische Einträge aus Airtable.
  *
- * Dynamische Einträge (Events, Stücke) werden in den entsprechenden Schritten
- * ergänzt, sobald der Airtable-Layer steht (Schritt 7) bzw. die Seiten existieren
- * (Schritte 8–9). Dann wird diese Funktion async und lädt aus der DB.
+ * - Statische Routen: Startseite, Kernseiten, rechtliche Seiten
+ * - Dynamisch: /stuecke/[slug], /news/[slug]
+ *
+ * Wird von Next.js als /sitemap.xml ausgeliefert. Verwendet denselben
+ * Airtable-Layer wie die Seiten selbst.
  */
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date()
   const url = (path: string) =>
     `${siteConfig.url}${path === '/' ? '' : path}`
 
-  return [
-    {
-      url: url('/'),
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    {
-      url: url('/tickets'),
-      lastModified: now,
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: url('/stuecke'),
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: url('/gutscheine'),
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: url('/team'),
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: url('/fotos'),
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: url('/news'),
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.6,
-    },
-    {
-      url: url('/kontakt'),
-      lastModified: now,
-      changeFrequency: 'yearly',
-      priority: 0.5,
-    },
-    {
-      url: url('/faq'),
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: url('/impressum'),
-      lastModified: now,
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: url('/datenschutz'),
-      lastModified: now,
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: url('/agb'),
-      lastModified: now,
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
+  const statisch: MetadataRoute.Sitemap = [
+    { url: url('/'), lastModified: now, changeFrequency: 'weekly', priority: 1 },
+    { url: url('/tickets'), lastModified: now, changeFrequency: 'daily', priority: 0.9 },
+    { url: url('/stuecke'), lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: url('/gutscheine'), lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: url('/team'), lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: url('/sponsoren'), lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    { url: url('/fotos'), lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    { url: url('/news'), lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
+    { url: url('/shop'), lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: url('/kontakt'), lastModified: now, changeFrequency: 'yearly', priority: 0.5 },
+    { url: url('/faq'), lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: url('/impressum'), lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+    { url: url('/datenschutz'), lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+    { url: url('/agb'), lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+    { url: url('/stornierung'), lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
   ]
+
+  let dynamisch: MetadataRoute.Sitemap = []
+  try {
+    const [stuecke, news] = await Promise.all([
+      getAlleStuecke(),
+      getPublizierteNews(),
+    ])
+    dynamisch = [
+      ...stuecke
+        .filter((s) => s.slug)
+        .map((s) => ({
+          url: url(`/stuecke/${s.slug}`),
+          lastModified: now,
+          changeFrequency: 'monthly' as const,
+          priority: 0.7,
+        })),
+      ...news
+        .filter((n) => n.slug)
+        .map((n) => ({
+          url: url(`/news/${n.slug}`),
+          lastModified: n.publiziertAm ?? now,
+          changeFrequency: 'monthly' as const,
+          priority: 0.5,
+        })),
+    ]
+  } catch (error) {
+    // Airtable darf den Build nicht blockieren — statische Sitemap reicht.
+    console.error('[sitemap] dynamische Einträge fehlgeschlagen', error)
+  }
+
+  return [...statisch, ...dynamisch]
 }
