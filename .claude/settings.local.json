@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(npm install:*)",
+      "Bash(npx --no-install next build)",
+      "Bash(npm audit:*)",
+      "WebFetch(domain:mordznacht.ch)",
+      "Bash(node scripts/airtable-update-content.mjs)",
+      "Bash(node -e ':*)",
+      "Bash(npx tsx -e ':*)",
+      "Bash(npx tsx:*)",
+      "Bash(npm run:*)"
+    ]
+  }
+}
