@@ -75,3 +75,58 @@ export async function uploadTicketPdf(
     bytes: result.bytes,
   }
 }
+
+export type UploadedImage = {
+  url: string
+  publicId: string
+  width: number
+  height: number
+  format: string
+  bytes: number
+}
+
+/**
+ * Lädt ein Bild (Logo/Foto) nach Cloudinary hoch.
+ * Wird für Restaurant-Logos und -Galerien verwendet.
+ *
+ * @param folder  Unter-Ordner innerhalb von `mordznacht/` — z.B. `restaurants/logos`
+ * @param tags    Tags für spätere Admin-Verwaltung in Cloudinary
+ */
+export async function uploadImage(
+  imageBuffer: Buffer,
+  folder: string,
+  tags: string[] = ['mordznacht'],
+): Promise<UploadedImage | null> {
+  if (!ensureConfigured()) return null
+
+  const result = await new Promise<UploadApiResponse>((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      {
+        folder: `mordznacht/${folder}`,
+        resource_type: 'image',
+        overwrite: false,
+        tags,
+        transformation: [
+          { quality: 'auto:good', fetch_format: 'auto' },
+        ],
+      },
+      (error, response) => {
+        if (error || !response) {
+          reject(error ?? new Error('Cloudinary-Upload ohne Response'))
+          return
+        }
+        resolve(response)
+      },
+    )
+    stream.end(imageBuffer)
+  })
+
+  return {
+    url: result.secure_url,
+    publicId: result.public_id,
+    width: result.width,
+    height: result.height,
+    format: result.format,
+    bytes: result.bytes,
+  }
+}

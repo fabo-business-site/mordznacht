@@ -8,6 +8,7 @@ import { Divider } from '@/components/ui/Divider'
 import { EventForm } from '@/components/admin/EventForm'
 import { hasRole, ROLES } from '@/lib/auth/roles'
 import { getEventById } from '@/lib/airtable/events'
+import { getAlleRestaurantsAdmin } from '@/lib/airtable/restaurants'
 
 export const metadata: Metadata = {
   title: 'Event bearbeiten — Admin',
@@ -39,6 +40,10 @@ export default async function AdminEventEditPage({
   const event = await getEventById(params.id)
   if (!event) notFound()
 
+  const restaurants = (await getAlleRestaurantsAdmin().catch(() => []))
+    .filter((r) => r.aktiv || r.id === event.restaurantId)
+    .map((r) => ({ id: r.id, name: r.name, ort: r.ort }))
+
   return (
     <Container size="lg" className="py-10 sm:py-14">
       <Link
@@ -56,6 +61,7 @@ export default async function AdminEventEditPage({
       <EventForm
         mode="edit"
         eventId={event.id}
+        restaurants={restaurants}
         initial={{
           name: event.name,
           datum: toDateInput(event.datum),
@@ -68,6 +74,7 @@ export default async function AdminEventEditPage({
           schiffEvent: event.schiffEvent,
           stornofristStunden: event.stornofristStunden,
           notizen: event.notizen ?? '',
+          restaurantId: event.restaurantId,
         }}
       />
     </Container>

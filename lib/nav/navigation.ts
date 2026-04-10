@@ -49,6 +49,11 @@ export const adminNav: NavItem[] = [
     requiresRole: [ROLES.SUPER_ADMIN, ROLES.ADMIN_EVENT],
   },
   {
+    label: 'Restaurants',
+    href: '/admin/restaurants',
+    requiresRole: [ROLES.SUPER_ADMIN, ROLES.ADMIN_EVENT],
+  },
+  {
     label: 'Medien',
     href: '/admin/medien',
     requiresRole: [ROLES.SUPER_ADMIN, ROLES.ADMIN_EVENT],

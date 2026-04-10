@@ -20,12 +20,21 @@ export type EventFormValues = {
   schiffEvent: boolean
   stornofristStunden: number | null
   notizen: string
+  restaurantId: string | null
+}
+
+export type RestaurantOption = {
+  id: string
+  name: string
+  ort: string | null
 }
 
 export type EventFormProps = {
   mode: 'create' | 'edit'
   eventId?: string
   initial?: Partial<EventFormValues>
+  /** Liste der aktiven Restaurants als Dropdown-Optionen. */
+  restaurants: RestaurantOption[]
 }
 
 const STATUS_OPTIONS: EventFormValues['status'][] = [
@@ -47,9 +56,15 @@ const DEFAULTS: EventFormValues = {
   schiffEvent: false,
   stornofristStunden: 48,
   notizen: '',
+  restaurantId: null,
 }
 
-export function EventForm({ mode, eventId, initial }: EventFormProps) {
+export function EventForm({
+  mode,
+  eventId,
+  initial,
+  restaurants,
+}: EventFormProps) {
   const router = useRouter()
   const [values, setValues] = useState<EventFormValues>({
     ...DEFAULTS,
@@ -100,6 +115,7 @@ export function EventForm({ mode, eventId, initial }: EventFormProps) {
       schiffEvent: values.schiffEvent,
       stornofristStunden: values.stornofristStunden ?? null,
       notizen: values.notizen || null,
+      restaurantId: values.restaurantId,
     }
 
     startTransition(async () => {
@@ -190,6 +206,43 @@ export function EventForm({ mode, eventId, initial }: EventFormProps) {
           required
           error={!!errors.name}
         />
+      </FormField>
+
+      <FormField
+        label="Restaurant"
+        htmlFor="e-restaurant"
+        hint={
+          restaurants.length === 0
+            ? 'Noch keine Restaurants vorhanden — bitte zuerst unter "Restaurants" anlegen.'
+            : 'Wähle ein bestehendes Restaurant oder lege ein neues unter "Restaurants" an.'
+        }
+      >
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <select
+            id="e-restaurant"
+            value={values.restaurantId ?? ''}
+            onChange={(e) =>
+              set('restaurantId', e.target.value === '' ? null : e.target.value)
+            }
+            className="w-full rounded-sm border border-gold/20 bg-[#0c0c0c] px-4 py-3 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          >
+            <option value="">— kein Restaurant zugeordnet —</option>
+            {restaurants.map((r) => (
+              <option key={r.id} value={r.id}>
+                {r.name}
+                {r.ort ? ` — ${r.ort}` : ''}
+              </option>
+            ))}
+          </select>
+          <a
+            href="/admin/restaurants/neu"
+            target="_blank"
+            rel="noopener"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-gold/40 px-4 font-sans text-xs uppercase tracking-[0.15em] text-gold transition-colors hover:bg-gold/10"
+          >
+            + Neues Restaurant
+          </a>
+        </div>
       </FormField>
 
       <div className="grid gap-6 sm:grid-cols-3">

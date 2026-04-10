@@ -44,6 +44,11 @@ const patchSchema = z.object({
   schiffEvent: z.boolean().optional(),
   stornofristStunden: z.number().int().min(0).max(720).nullable().optional(),
   notizen: z.string().max(2000).nullable().optional(),
+  restaurantId: z
+    .string()
+    .regex(/^rec[A-Za-z0-9]+$/, 'Ungültige Restaurant-ID.')
+    .nullable()
+    .optional(),
 })
 
 const ADMIN_ROLES = [ROLES.SUPER_ADMIN, ROLES.ADMIN_EVENT]

@@ -6,11 +6,11 @@ import { EventsPreview } from '@/components/home/EventsPreview'
 import { RestaurantsStrip } from '@/components/home/RestaurantsStrip'
 import { SponsorenStrip } from '@/components/home/SponsorenStrip'
 import {
-  getAktiveRestaurants,
   getAktiveSponsoren,
   getAlleStuecke,
   getSeiteninhalt,
 } from '@/lib/airtable/content'
+import { getRestaurantsMitAktivenEvents } from '@/lib/airtable/restaurants'
 
 // ISR: alle 5 Minuten neu rendern
 export const revalidate = 300
@@ -58,8 +58,8 @@ export default async function HomePage() {
       console.error('[home] getAlleStuecke:', e)
       return []
     }),
-    getAktiveRestaurants().catch((e) => {
-      console.error('[home] getAktiveRestaurants:', e)
+    getRestaurantsMitAktivenEvents().catch((e) => {
+      console.error('[home] getRestaurantsMitAktivenEvents:', e)
       return []
     }),
     getAktiveSponsoren().catch((e) => {

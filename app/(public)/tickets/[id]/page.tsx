@@ -134,7 +134,16 @@ export default async function EventDetailPage({ params }: Params) {
                   Restaurant
                 </dt>
                 <dd className="mt-1 text-base text-foreground">
-                  {event.restaurantName ?? '—'}
+                  {event.restaurantId ? (
+                    <Link
+                      href={`/restaurants/${event.restaurantId}`}
+                      className="text-gold hover:underline"
+                    >
+                      {event.restaurantName ?? 'Zur Spielstätte'}
+                    </Link>
+                  ) : (
+                    (event.restaurantName ?? '—')
+                  )}
                 </dd>
               </div>
             </dl>

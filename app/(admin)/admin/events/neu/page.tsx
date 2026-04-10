@@ -7,6 +7,7 @@ import { Heading } from '@/components/ui/Heading'
 import { Divider } from '@/components/ui/Divider'
 import { EventForm } from '@/components/admin/EventForm'
 import { hasRole, ROLES } from '@/lib/auth/roles'
+import { getAlleRestaurantsAdmin } from '@/lib/airtable/restaurants'
 
 export const metadata: Metadata = {
   title: 'Neuer Event — Admin',
@@ -20,6 +21,10 @@ export default async function AdminEventNeuPage() {
   if (!hasRole(session, [ROLES.SUPER_ADMIN, ROLES.ADMIN_EVENT])) {
     redirect('/admin')
   }
+
+  const restaurants = (await getAlleRestaurantsAdmin().catch(() => []))
+    .filter((r) => r.aktiv)
+    .map((r) => ({ id: r.id, name: r.name, ort: r.ort }))
 
   return (
     <Container size="lg" className="py-10 sm:py-14">
@@ -35,7 +40,7 @@ export default async function AdminEventNeuPage() {
         </Heading>
       </div>
       <Divider className="my-8" align="left" />
-      <EventForm mode="create" />
+      <EventForm mode="create" restaurants={restaurants} />
     </Container>
   )
 }

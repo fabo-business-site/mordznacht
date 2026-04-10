@@ -1,10 +1,21 @@
+import Link from 'next/link'
 import { Container } from '@/components/ui/Container'
 import { Divider } from '@/components/ui/Divider'
 import { Heading } from '@/components/ui/Heading'
 import { Section } from '@/components/ui/Section'
-import type { Restaurant } from '@/lib/airtable/content'
 
-export function RestaurantsStrip({ restaurants }: { restaurants: Restaurant[] }) {
+export type RestaurantsStripItem = {
+  id: string
+  name: string
+  logoUrl?: string | null
+  ort?: string | null
+}
+
+export function RestaurantsStrip({
+  restaurants,
+}: {
+  restaurants: RestaurantsStripItem[]
+}) {
   if (restaurants.length === 0) return null
 
   return (
@@ -26,16 +37,30 @@ export function RestaurantsStrip({ restaurants }: { restaurants: Restaurant[] })
           {restaurants.map((restaurant) => (
             <li
               key={restaurant.id}
-              className="flex min-h-[120px] flex-col items-center justify-center gap-1 bg-[#0c0c0c] px-6 py-8 text-center"
+              className="flex min-h-[140px] flex-col items-center justify-center bg-[#0c0c0c]"
             >
-              <p className="font-serif text-lg text-foreground sm:text-xl">
-                {restaurant.name}
-              </p>
-              {restaurant.ort ? (
-                <p className="font-sans text-xs uppercase tracking-wider text-gold/70">
-                  {restaurant.ort}
+              <Link
+                href={`/restaurants/${restaurant.id}`}
+                className="flex h-full w-full flex-col items-center justify-center gap-2 px-6 py-8 text-center transition-colors hover:bg-gold/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              >
+                {restaurant.logoUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={restaurant.logoUrl}
+                    alt={`${restaurant.name} Logo`}
+                    className="mb-1 h-12 w-auto max-w-[140px] object-contain"
+                    loading="lazy"
+                  />
+                ) : null}
+                <p className="font-serif text-lg text-foreground sm:text-xl">
+                  {restaurant.name}
                 </p>
-              ) : null}
+                {restaurant.ort ? (
+                  <p className="font-sans text-xs uppercase tracking-wider text-gold/70">
+                    {restaurant.ort}
+                  </p>
+                ) : null}
+              </Link>
             </li>
           ))}
         </ul>

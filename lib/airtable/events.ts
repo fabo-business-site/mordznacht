@@ -24,6 +24,7 @@ export type Event = {
   einlass: string | null
   stueckName: string | null
   restaurantName: string | null
+  restaurantId: string | null
   preisProPerson: number
   kontingentGesamt: number
   kontingentVerfuegbar: number
@@ -40,6 +41,8 @@ type EventFields = {
   Einlass?: string
   Stueck_Name?: string
   Restaurant_Name?: string
+  /** Linked-Record auf tblw6ip6XyKc0saSQ (Restaurants). Array mit Record-IDs. */
+  Restaurant?: string[]
   Preis_pro_Person?: number
   Kontingent_gesamt?: number
   Kontingent_verfuegbar?: number
@@ -58,6 +61,7 @@ function rowToEvent(r: { id: string; fields: EventFields }): Event {
     einlass: r.fields.Einlass ?? null,
     stueckName: r.fields.Stueck_Name ?? null,
     restaurantName: r.fields.Restaurant_Name ?? null,
+    restaurantId: r.fields.Restaurant?.[0] ?? null,
     preisProPerson: r.fields.Preis_pro_Person ?? 0,
     kontingentGesamt: r.fields.Kontingent_gesamt ?? 0,
     kontingentVerfuegbar: r.fields.Kontingent_verfuegbar ?? 0,
@@ -130,6 +134,8 @@ export type EventInput = {
   schiffEvent?: boolean
   stornofristStunden?: number | null
   notizen?: string | null
+  /** Airtable-Record-ID des verknüpften Restaurants (oder null zum Entfernen). */
+  restaurantId?: string | null
 }
 
 function inputToFields(input: EventInput): Partial<EventFields> {
@@ -149,6 +155,9 @@ function inputToFields(input: EventInput): Partial<EventFields> {
   if (input.stornofristStunden !== undefined)
     fields.Stornofrist_Stunden = input.stornofristStunden ?? undefined
   if (input.notizen !== undefined) fields.Notizen = input.notizen ?? undefined
+  if (input.restaurantId !== undefined) {
+    fields.Restaurant = input.restaurantId ? [input.restaurantId] : []
+  }
   return fields
 }
 

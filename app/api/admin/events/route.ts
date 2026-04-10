@@ -39,6 +39,11 @@ const bodySchema = z.object({
   schiffEvent: z.boolean(),
   stornofristStunden: z.number().int().min(0).max(720).nullable().optional(),
   notizen: z.string().max(2000).nullable().optional(),
+  restaurantId: z
+    .string()
+    .regex(/^rec[A-Za-z0-9]+$/, 'Ungültige Restaurant-ID.')
+    .nullable()
+    .optional(),
 })
 
 export async function POST(req: Request) {
