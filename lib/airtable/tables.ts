@@ -37,6 +37,9 @@ export const TABLES = {
   Newsletter: 'tbliijSCdg2BrqyCF',
   Produkte: 'tbl48wbfTF1Mdgr7d',
   Bestellungen: 'tbltUzsC08PxzfiwA',
+  // Schema v2 — Storno/Umbuchung + Kapazität/Warteliste + Scanner
+  Einstellungen: 'tbliFxXH2Y1sok84b',
+  Warteliste: 'tbleFqAi7zCefj9Ow',
   // Legacy — nicht mehr verwenden
   Kunden_legacy_DELETE_ME: 'tblFuAzEcSJRozgEn',
 } as const

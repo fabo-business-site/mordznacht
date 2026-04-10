@@ -10,7 +10,8 @@
       "Bash(node -e ':*)",
       "Bash(npx tsx -e ':*)",
       "Bash(npx tsx:*)",
-      "Bash(npm run:*)"
+      "Bash(npm run:*)",
+      "Bash(node scripts/airtable-schema-v2.mjs)"
     ]
   }
 }

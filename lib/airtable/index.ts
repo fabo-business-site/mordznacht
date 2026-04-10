@@ -22,3 +22,5 @@ export {
 export type { AirtableRecord, ListOptions } from './client'
 export * from './content'
 export * from './users'
+export * from './einstellungen'
+export * from './warteliste'
