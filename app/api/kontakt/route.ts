@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { createKontaktanfrage, newsletterAnmelden } from '@/lib/airtable'
 import { rateLimit, ipFromRequest } from '@/lib/utils/rateLimit'
+import { sendKontaktNotification } from '@/lib/mail/send'
 
 /**
  * POST /api/kontakt
@@ -95,6 +96,21 @@ export async function POST(req: Request) {
       { error: 'Nachricht konnte nicht gespeichert werden.' },
       { status: 500 },
     )
+  }
+
+  // Benachrichtigung an Admin-Postfach — darf das Kontaktformular nicht blockieren.
+  try {
+    await sendKontaktNotification({
+      data: {
+        name: `${data.vorname} ${data.nachname}`,
+        email: data.email,
+        telefon: data.telefon || undefined,
+        betreff: data.betreff,
+        nachricht: data.nachricht,
+      },
+    })
+  } catch (error) {
+    console.error('[kontakt] Notification-Mail fehlgeschlagen', error)
   }
 
   if (data.newsletter) {

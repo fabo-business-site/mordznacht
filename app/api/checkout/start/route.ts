@@ -4,12 +4,14 @@ import {
   createReservation,
   decrementKontingent,
   getEventById,
+  getSeiteninhalt,
   validateGutschein,
   setBuchungStatus,
 } from '@/lib/airtable'
 import { rateLimit, ipFromRequest } from '@/lib/utils/rateLimit'
 import { isStripeConfigured } from '@/lib/stripe/client'
 import { createStripeCheckoutSession } from '@/lib/stripe/checkout'
+import { sendLlbInstruktionenForBuchung } from '@/lib/mail/send'
 
 /**
  * POST /api/checkout/start
@@ -191,6 +193,25 @@ export async function POST(req: Request) {
           next: `/tickets/checkout/${buchung.id}`,
           stripeError: true,
         })
+      }
+    }
+
+    // LLB-Pfad: Zahlungsanweisungen per Mail schicken (best effort).
+    if (d.zahlungsmethode === 'llb') {
+      try {
+        const seiten = await getSeiteninhalt().catch(
+          () => ({}) as Record<string, string>,
+        )
+        const iban = seiten['llb_iban'] ?? 'CH00 0000 0000 0000 0000 0'
+        const kontoinhaber = seiten['llb_kontoinhaber'] ?? "Mord'Z'Nacht"
+        await sendLlbInstruktionenForBuchung({
+          buchungId: buchung.id,
+          iban,
+          kontoinhaber,
+          buchungHint: buchung,
+        })
+      } catch (err) {
+        console.error('[checkout/start] LLB-Mail fehlgeschlagen', err)
       }
     }
 

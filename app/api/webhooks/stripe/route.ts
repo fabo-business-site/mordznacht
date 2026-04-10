@@ -8,6 +8,7 @@ import {
   validateGutschein,
 } from '@/lib/airtable'
 import { fulfillBuchung } from '@/lib/tickets/fulfill'
+import { sendBuchungsbestaetigungForBuchung } from '@/lib/mail/send'
 
 /**
  * POST /api/webhooks/stripe
@@ -109,21 +110,25 @@ export async function POST(req: Request) {
         }
 
         // Schritt 12: Tickets-Records anlegen + PDF generieren + Cloudinary-Upload.
+        // Schritt 13: Bestätigungsmail mit PDF-Anhang versenden.
         try {
-          await fulfillBuchung(buchungId)
+          const result = await fulfillBuchung(buchungId)
+          await sendBuchungsbestaetigungForBuchung({
+            buchungId,
+            pdfBuffer: result.pdfBuffer,
+            pdfUrl: result.pdfUrl,
+          })
         } catch (err) {
           console.error(
-            '[webhooks/stripe] fulfillBuchung fehlgeschlagen',
+            '[webhooks/stripe] fulfillBuchung/mail fehlgeschlagen',
             buchungId,
             err,
           )
           // Wir geben trotzdem 200 zurück — der Webhook darf nicht
-          // endlos retrien, nur weil der PDF-Build klemmt. Der Finanzadmin
-          // sieht die Buchung als "Bezahlt" und kann den Fulfillment
-          // später manuell erneut antriggern.
+          // endlos retrien, nur weil der PDF-Build oder der Mailversand
+          // klemmt. Der Finanzadmin sieht die Buchung als "Bezahlt" und
+          // kann den Fulfillment später manuell erneut antriggern.
         }
-
-        // TODO Schritt 13: Buchungsbestätigungs-Mail mit Ticket-PDF versenden.
         break
       }
 
