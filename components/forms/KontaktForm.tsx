@@ -7,12 +7,26 @@ import { FormField } from '@/components/ui/FormField'
 
 type FieldErrors = Record<string, string | undefined>
 
+const BETREFF_OPTIONEN = [
+  'Allgemeine Anfrage',
+  'Buchungsfrage',
+  'Gruppen-/Firmenanlass',
+  'Technisches Problem',
+  'Presse / Medien',
+  'Partnerschaft / Sponsoring',
+  'Sonstiges',
+] as const
+
 export function KontaktForm() {
-  const [name, setName] = useState('')
+  const [anrede, setAnrede] = useState<'' | 'Herr' | 'Frau' | 'Divers'>('')
+  const [vorname, setVorname] = useState('')
+  const [nachname, setNachname] = useState('')
   const [email, setEmail] = useState('')
   const [telefon, setTelefon] = useState('')
-  const [betreff, setBetreff] = useState('')
+  const [betreff, setBetreff] =
+    useState<(typeof BETREFF_OPTIONEN)[number]>('Allgemeine Anfrage')
   const [nachricht, setNachricht] = useState('')
+  const [datenschutz, setDatenschutz] = useState(false)
   const [newsletter, setNewsletter] = useState(false)
   const [website, setWebsite] = useState('') // honeypot
   const [errors, setErrors] = useState<FieldErrors>({})
@@ -26,11 +40,14 @@ export function KontaktForm() {
     setGlobalError(null)
 
     const local: FieldErrors = {}
-    if (name.trim().length < 2) local.name = 'Bitte Namen angeben.'
+    if (vorname.trim().length < 2) local.vorname = 'Bitte Vornamen angeben.'
+    if (nachname.trim().length < 2) local.nachname = 'Bitte Nachnamen angeben.'
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
       local.email = 'Ungültige E-Mail.'
-    if (nachricht.trim().length < 10)
-      local.nachricht = 'Bitte mindestens 10 Zeichen.'
+    if (nachricht.trim().length < 20)
+      local.nachricht = 'Bitte mindestens 20 Zeichen.'
+    if (!datenschutz)
+      local.datenschutz = 'Bitte Datenschutz bestätigen.'
     if (Object.keys(local).length > 0) {
       setErrors(local)
       return
@@ -42,11 +59,14 @@ export function KontaktForm() {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            name,
+            anrede: anrede || undefined,
+            vorname,
+            nachname,
             email,
             telefon,
             betreff,
             nachricht,
+            datenschutz: true,
             newsletter,
             website,
           }),
@@ -63,12 +83,6 @@ export function KontaktForm() {
           return
         }
         setSent(true)
-        setName('')
-        setEmail('')
-        setTelefon('')
-        setBetreff('')
-        setNachricht('')
-        setNewsletter(false)
       } catch {
         setGlobalError('Netzwerkfehler. Bitte später erneut versuchen.')
       }
@@ -81,9 +95,11 @@ export function KontaktForm() {
         role="status"
         className="rounded-2xl border border-gold/30 bg-[#0c0c0c] p-8 text-center"
       >
-        <h2 className="mb-3 font-serif text-2xl text-gold">Nachricht erhalten.</h2>
+        <h2 className="mb-3 font-serif text-2xl text-gold">
+          Vielen Dank für deine Nachricht!
+        </h2>
         <p className="font-sans text-foreground/80">
-          Danke für deine Nachricht. Wir melden uns so bald wie möglich bei dir.
+          Wir melden uns in der Regel innerhalb von 1–2 Werktagen bei dir.
         </p>
       </div>
     )
@@ -91,6 +107,7 @@ export function KontaktForm() {
 
   return (
     <form
+      id="kontakt-formular"
       onSubmit={handleSubmit}
       noValidate
       className="flex flex-col gap-6 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6 sm:p-8"
@@ -104,23 +121,47 @@ export function KontaktForm() {
         </div>
       ) : null}
 
+      <FormField label="Anrede" htmlFor="k-anrede">
+        <select
+          id="k-anrede"
+          value={anrede}
+          onChange={(e) =>
+            setAnrede(e.target.value as '' | 'Herr' | 'Frau' | 'Divers')
+          }
+          className="w-full min-h-[48px] rounded-sm border border-gold/20 bg-[#0c0c0c] px-4 py-2 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+        >
+          <option value="">— optional —</option>
+          <option value="Herr">Herr</option>
+          <option value="Frau">Frau</option>
+          <option value="Divers">Divers</option>
+        </select>
+      </FormField>
+
       <div className="grid gap-6 sm:grid-cols-2">
-        <FormField label="Name" htmlFor="k-name" required error={errors.name}>
+        <FormField label="Vorname" htmlFor="k-vorname" required error={errors.vorname}>
           <Input
-            id="k-name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
+            id="k-vorname"
+            value={vorname}
+            onChange={(e) => setVorname(e.target.value)}
             required
-            autoComplete="name"
-            error={!!errors.name}
+            autoComplete="given-name"
+            error={!!errors.vorname}
           />
         </FormField>
-        <FormField
-          label="E-Mail"
-          htmlFor="k-email"
-          required
-          error={errors.email}
-        >
+        <FormField label="Nachname" htmlFor="k-nachname" required error={errors.nachname}>
+          <Input
+            id="k-nachname"
+            value={nachname}
+            onChange={(e) => setNachname(e.target.value)}
+            required
+            autoComplete="family-name"
+            error={!!errors.nachname}
+          />
+        </FormField>
+      </div>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <FormField label="E-Mail" htmlFor="k-email" required error={errors.email}>
           <Input
             id="k-email"
             type="email"
@@ -131,9 +172,6 @@ export function KontaktForm() {
             error={!!errors.email}
           />
         </FormField>
-      </div>
-
-      <div className="grid gap-6 sm:grid-cols-2">
         <FormField label="Telefon" htmlFor="k-telefon" error={errors.telefon}>
           <Input
             id="k-telefon"
@@ -143,20 +181,31 @@ export function KontaktForm() {
             autoComplete="tel"
           />
         </FormField>
-        <FormField label="Betreff" htmlFor="k-betreff" error={errors.betreff}>
-          <Input
-            id="k-betreff"
-            value={betreff}
-            onChange={(e) => setBetreff(e.target.value)}
-          />
-        </FormField>
       </div>
+
+      <FormField label="Betreff" htmlFor="k-betreff" required>
+        <select
+          id="k-betreff"
+          value={betreff}
+          onChange={(e) =>
+            setBetreff(e.target.value as (typeof BETREFF_OPTIONEN)[number])
+          }
+          className="w-full min-h-[48px] rounded-sm border border-gold/20 bg-[#0c0c0c] px-4 py-2 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+        >
+          {BETREFF_OPTIONEN.map((b) => (
+            <option key={b} value={b}>
+              {b}
+            </option>
+          ))}
+        </select>
+      </FormField>
 
       <FormField
         label="Nachricht"
         htmlFor="k-nachricht"
         required
         error={errors.nachricht}
+        hint="Mindestens 20, maximal 2000 Zeichen."
       >
         <textarea
           id="k-nachricht"
@@ -164,6 +213,7 @@ export function KontaktForm() {
           onChange={(e) => setNachricht(e.target.value)}
           required
           rows={6}
+          maxLength={2000}
           className={`w-full rounded-sm border bg-[#0c0c0c] px-4 py-3 font-sans text-base text-foreground placeholder:text-foreground/40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
             errors.nachricht
               ? 'border-bordeaux-light'
@@ -175,18 +225,43 @@ export function KontaktForm() {
       <label className="flex items-start gap-3 font-sans text-sm text-foreground/80">
         <input
           type="checkbox"
+          checked={datenschutz}
+          onChange={(e) => setDatenschutz(e.target.checked)}
+          required
+          className="mt-1 h-5 w-5 accent-gold"
+        />
+        <span>
+          Ich habe die{' '}
+          <a href="/datenschutz" className="text-gold hover:underline">
+            Datenschutzerklärung
+          </a>{' '}
+          gelesen und stimme der Verarbeitung meiner Daten zu.{' '}
+          <span className="text-bordeaux-light">*</span>
+        </span>
+      </label>
+      {errors.datenschutz ? (
+        <p
+          role="alert"
+          className="-mt-4 font-sans text-xs text-bordeaux-light"
+        >
+          {errors.datenschutz}
+        </p>
+      ) : null}
+
+      <label className="flex items-start gap-3 font-sans text-sm text-foreground/80">
+        <input
+          type="checkbox"
           checked={newsletter}
           onChange={(e) => setNewsletter(e.target.checked)}
           className="mt-1 h-5 w-5 accent-gold"
         />
         <span>
           Ja, ich möchte den Mord&apos;Z&apos;Nacht Newsletter abonnieren und
-          über neue Termine, Stücke und Aktionen informiert werden. Abmeldung
-          jederzeit möglich.
+          über neue Termine informiert werden. Abmeldung jederzeit möglich.
         </span>
       </label>
 
-      {/* Honeypot — für Menschen unsichtbar */}
+      {/* Honeypot */}
       <div className="hidden" aria-hidden="true">
         <label>
           Website
