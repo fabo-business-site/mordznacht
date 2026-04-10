@@ -39,6 +39,35 @@ export function LoginForm({ providers }: { providers: ProviderFlags }) {
 
   const urlErrorMessage = urlError ? mapAuthError(urlError) : null
 
+  /**
+   * Leitet Nutzer nach dem Login basierend auf ihrer höchsten Rolle weiter.
+   * Wenn ein expliziter callbackUrl in der URL gesetzt ist, wird dieser
+   * bevorzugt (z.B. wenn Middleware den User auf Login umgeleitet hat).
+   */
+  async function resolvePostLoginTarget(): Promise<string> {
+    const explicit = searchParams.get('callbackUrl')
+    if (explicit && explicit !== '/') return explicit
+    try {
+      const res = await fetch('/api/auth/session', { cache: 'no-store' })
+      if (!res.ok) return '/'
+      const session = await res.json()
+      const rollen: string[] = session?.user?.rollen ?? []
+      if (
+        rollen.includes('super_admin') ||
+        rollen.includes('admin_event') ||
+        rollen.includes('admin_finanzen') ||
+        rollen.includes('admin_schauspieler')
+      ) {
+        return '/admin'
+      }
+      if (rollen.includes('schauspieler')) return '/schauspieler'
+      if (rollen.includes('kunde')) return '/dashboard'
+    } catch {
+      // Fallback unten
+    }
+    return '/'
+  }
+
   async function handleCredentials(e: React.FormEvent) {
     e.preventDefault()
     setFormError(null)
@@ -57,7 +86,8 @@ export function LoginForm({ providers }: { providers: ProviderFlags }) {
         setFormError('E-Mail oder Passwort ungültig.')
         return
       }
-      if (result.url) window.location.href = result.url
+      const target = await resolvePostLoginTarget()
+      window.location.href = target
     })
   }
 
