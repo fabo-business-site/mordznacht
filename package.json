@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "airtable:setup": "node scripts/airtable-setup.mjs",
+    "airtable:fix": "node scripts/airtable-fix-missing.mjs",
+    "airtable:seed": "node scripts/airtable-seed.mjs"
   },
   "dependencies": {
     "next": "14.2.35",

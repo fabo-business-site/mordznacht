@@ -1,14 +1,9 @@
 import { Container } from '@/components/ui/Container'
 import { Section } from '@/components/ui/Section'
-import { SPONSOREN } from '@/lib/content/static'
+import type { Sponsor } from '@/lib/airtable/content'
 
-/**
- * Dezenter Sponsoren-Strip. Nur wenn mindestens ein aktiver Sponsor vorhanden
- * ist, wird die Sektion gerendert.
- */
-export function SponsorenStrip() {
-  const items = SPONSOREN.filter((s) => s.aktiv)
-  if (items.length === 0) return null
+export function SponsorenStrip({ sponsoren }: { sponsoren: Sponsor[] }) {
+  if (sponsoren.length === 0) return null
 
   return (
     <Section tone="darker" spacing="sm">
@@ -18,7 +13,7 @@ export function SponsorenStrip() {
             Mit Unterstützung von
           </p>
           <ul className="flex flex-wrap items-center justify-center gap-8 sm:gap-12">
-            {items.map((sponsor) => {
+            {sponsoren.map((sponsor) => {
               const content = (
                 <span className="font-serif text-lg text-foreground/80 transition-colors hover:text-gold sm:text-xl">
                   {sponsor.name}

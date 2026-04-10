@@ -1,0 +1,3130 @@
+{
+  "tables": [
+    {
+      "id": "tblxA0kmyY3k2iDpn",
+      "name": "Events",
+      "description": "Organize and manage all event details, status, and ticket availability.",
+      "primaryFieldId": "fldGeq2TWolact7Hy",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fldGeq2TWolact7Hy",
+          "name": "Name"
+        },
+        {
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "european",
+              "format": "D/M/YYYY"
+            }
+          },
+          "id": "fld8RzWTrIxaDf9zo",
+          "name": "Datum"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldygIapZt5G7A8JC",
+          "name": "Uhrzeit"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldoPgq3RLTDCJj1p",
+          "name": "Einlass"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldv9yICffdtZu3xC",
+          "name": "Stueck_Name"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldm4LU2Fc5izGkIM",
+          "name": "Restaurant_Name"
+        },
+        {
+          "type": "currency",
+          "options": {
+            "precision": 2,
+            "symbol": "$"
+          },
+          "id": "fldysA11kXAOFI5YU",
+          "name": "Preis_pro_Person"
+        },
+        {
+          "type": "number",
+          "options": {
+            "precision": 0
+          },
+          "id": "fldMjwhMTmK3W2QYX",
+          "name": "Kontingent_gesamt"
+        },
+        {
+          "type": "number",
+          "options": {
+            "precision": 0
+          },
+          "id": "fldoHYU5aVwd2lxrn",
+          "name": "Kontingent_verfuegbar"
+        },
+        {
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "selOoYaLcGSNdnYcz",
+                "name": "Aktiv",
+                "color": "blueLight2"
+              },
+              {
+                "id": "sel4BsintBY9oe0A0",
+                "name": "Ausverkauft",
+                "color": "cyanLight2"
+              },
+              {
+                "id": "sel0RyoX2OUo5h8SP",
+                "name": "Abgesagt",
+                "color": "tealLight2"
+              },
+              {
+                "id": "selw8JmilsVIXw8cI",
+                "name": "Archiv",
+                "color": "greenLight2"
+              }
+            ]
+          },
+          "id": "fld7JA2BDov3We6IZ",
+          "name": "Status"
+        },
+        {
+          "type": "checkbox",
+          "options": {
+            "icon": "thumbsUp",
+            "color": "greenBright"
+          },
+          "id": "fldYwjcqvwN7WDwtA",
+          "name": "Schiff_Event"
+        },
+        {
+          "type": "number",
+          "options": {
+            "precision": 0
+          },
+          "id": "fldHilrKgECKQnT4P",
+          "name": "Stornofrist_Stunden"
+        },
+        {
+          "type": "multilineText",
+          "id": "fld4ITaPiNZyHknrW",
+          "name": "Notizen"
+        },
+        {
+          "type": "aiText",
+          "options": {
+            "referencedFieldIds": [
+              "fldGeq2TWolact7Hy",
+              "fld8RzWTrIxaDf9zo",
+              "fldygIapZt5G7A8JC",
+              "fldv9yICffdtZu3xC",
+              "fldm4LU2Fc5izGkIM"
+            ],
+            "prompt": [
+              "You are a professional marketing copywriter specializing in creating engaging, concise event descriptions for promotional use. Aim for a tone that is welcoming and informative, appealing to families and event-goers looking for enjoyable experiences.\n\nTask description:\nReview the provided event details and craft a brief description (2–3 sentences) that highlights the unique aspects of the event, including the name, date, time, any featured show or experience, and the restaurant if provided. Make the event sound enticing and suitable for an overview or marketing materials, ensuring clarity and appeal. The text should be clear, easy to read, and motivate attendance. Avoid mentioning any fields or internal notes.\n\nOutput format:\nA concise event description in plain text (2–3 sentences). Do not include any extra text, headings, or formatting—only the description itself. If you cannot generate a meaningful description, output \"Beschreibung nicht verfügbar.\" Example: \"Genießen Sie einen besonderen Abend mit dem Stück 'Winterzauber' am 12.12.2024 um 18:30 Uhr im Restaurant Seeblick. Kulinarische Highlights und beste Unterhaltung erwarten Sie. (Real examples should contain specific event, date, time, and venue information.)\"\n\nContext and Data:\nEventname: ",
+              {
+                "field": {
+                  "fieldId": "fldGeq2TWolact7Hy"
+                }
+              },
+              "\nDatum: ",
+              {
+                "field": {
+                  "fieldId": "fld8RzWTrIxaDf9zo"
+                }
+              },
+              "\nUhrzeit: ",
+              {
+                "field": {
+                  "fieldId": "fldygIapZt5G7A8JC"
+                }
+              },
+              "\nStueck (Show): ",
+              {
+                "field": {
+                  "fieldId": "fldv9yICffdtZu3xC"
+                }
+              },
+              "\nRestaurant: ",
+              {
+                "field": {
+                  "fieldId": "fldm4LU2Fc5izGkIM"
+                }
+              },
+              "\n\nOutput:\n"
+            ]
+          },
+          "id": "fldupYhhZF2trh2K6",
+          "name": "Eventbeschreibung (AI)"
+        },
+        {
+          "type": "aiText",
+          "options": {
+            "referencedFieldIds": [
+              "fld7JA2BDov3We6IZ",
+              "fldoHYU5aVwd2lxrn"
+            ],
+            "prompt": [
+              "You are an event operations analyst responsible for recommending booking availability based on event status and ticket inventory. Your advice should prioritize a clear, logical assessment for event coordinators and staff, using a neutral and precise tone.\n\nTask description:\nEvaluate the provided event status and the number of available tickets to determine if the event should currently be bookable. If the event is \"Aktiv\" and at least one ticket is available, recommend that it is bookable. If the status is not \"Aktiv\" or there are no tickets available, recommend that it is not bookable. Only use the data provided and do not make assumptions beyond that.\n\nOutput format:\nOutput a single word: either \"Buchbar\" if the event should be bookable or \"Nicht buchbar\" if it should not. Do not include any additional text or explanation. If the information is not sufficient, output \"Unklar\". Example: \"Buchbar\"\n\nContext and Data:\nStatus: ",
+              {
+                "field": {
+                  "fieldId": "fld7JA2BDov3We6IZ"
+                }
+              },
+              "\nKontingent verfügbar: ",
+              {
+                "field": {
+                  "fieldId": "fldoHYU5aVwd2lxrn"
+                }
+              },
+              "\n\nOutput:\n"
+            ]
+          },
+          "id": "fldD4T66rI0JWoVe2",
+          "name": "Buchbarkeitsempfehlung (AI)"
+        },
+        {
+          "type": "multipleAttachments",
+          "options": {
+            "isReversed": false
+          },
+          "id": "fldh1nIyhGEV8bOhr",
+          "name": "Bilder zum Event (AI Web Image)"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblfNE9d5zAWoo8X8",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fld9chddvFl2bwAG2"
+          },
+          "id": "fld0nIq9JYdl0REQN",
+          "name": "Buchungen"
+        },
+        {
+          "type": "url",
+          "id": "fldzMnpUCS3NETbcV",
+          "name": "LogoURL"
+        },
+        {
+          "type": "url",
+          "id": "fldyN2Ovt1wzgpnmQ",
+          "name": "BildURL"
+        },
+        {
+          "type": "multilineText",
+          "id": "fldix2y9QURVgaibS",
+          "name": "MenuOptionen",
+          "description": "JSON-Array mit verfügbaren Menüs"
+        },
+        {
+          "type": "number",
+          "options": {
+            "precision": 0
+          },
+          "id": "fldl8z7tZAX61ny1L",
+          "name": "Stornofrist_Stunden_neu",
+          "description": "ignore if already present"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblaZtIaJrJPCNZic",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fld8mXTxHffHZiY1n"
+          },
+          "id": "fldOyYEtuJB5WQEKg",
+          "name": "Stueck"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblw6ip6XyKc0saSQ",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldWkFu158yvppNEe"
+          },
+          "id": "fldhF1hekQLpYa5xD",
+          "name": "Restaurant"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblGdX64GergUOKVa",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldAqjxp8fVSJfmlb"
+          },
+          "id": "fldi9nk4XN3R5HpoV",
+          "name": "ErstelltVon"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblMtNkRt3o4jeX1v",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldCJb6bl8illLjyL"
+          },
+          "id": "fldMWODEzEE7Tf5px",
+          "name": "Event_Besetzung"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwzgu7WcO4fQVtX7",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tblFuAzEcSJRozgEn",
+      "name": "Kunden_legacy_DELETE_ME",
+      "description": "Verwalte Kundeninformationen für personalisierte Betreuung und gezieltes Marketing.",
+      "primaryFieldId": "fldDCyjjibn4tDqH5",
+      "fields": [
+        {
+          "type": "email",
+          "id": "fldDCyjjibn4tDqH5",
+          "name": "Email"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldCGD8rmAgZDmsxp",
+          "name": "Vorname"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldhFiQB2oJ78idvm",
+          "name": "Nachname"
+        },
+        {
+          "type": "phoneNumber",
+          "id": "fldnDlggH2NLvH0uY",
+          "name": "Telefon"
+        },
+        {
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "european",
+              "format": "D/M/YYYY"
+            }
+          },
+          "id": "fldJGsIFJhNbVLT1f",
+          "name": "Erstellt_am"
+        },
+        {
+          "type": "multilineText",
+          "id": "fldhvpcNfwJ3gw73w",
+          "name": "Notizen"
+        },
+        {
+          "type": "checkbox",
+          "options": {
+            "icon": "thumbsUp",
+            "color": "greenBright"
+          },
+          "id": "fldma25aDm7IG9KfX",
+          "name": "Newsletter"
+        },
+        {
+          "type": "checkbox",
+          "options": {
+            "icon": "thumbsUp",
+            "color": "greenBright"
+          },
+          "id": "fldonJ6mv1jvCiTIy",
+          "name": "DSGVO_Einwilligung"
+        },
+        {
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "european",
+              "format": "D/M/YYYY"
+            }
+          },
+          "id": "fld0ElKz0Yti6H5gr",
+          "name": "DSGVO_Datum"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblfNE9d5zAWoo8X8",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldAJueOraPzh3ds5"
+          },
+          "id": "fldMDFwWhaw0f5EQW",
+          "name": "Buchungen"
+        }
+      ],
+      "views": [
+        {
+          "id": "viw9nsO3I3ywmmRYj",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tblGdX64GergUOKVa",
+      "name": "Users",
+      "description": "Manage all user accounts, roles, and access for your event platform.",
+      "primaryFieldId": "fldiFdylo1xqjB5Fa",
+      "fields": [
+        {
+          "type": "email",
+          "id": "fldiFdylo1xqjB5Fa",
+          "name": "Email"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldBEaXToCxmuHS0U",
+          "name": "Vorname"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldOMVy1vNrSVXjlC",
+          "name": "Nachname"
+        },
+        {
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "selTljzaKIWKWz1Ix",
+                "name": "Kunde",
+                "color": "blueLight2"
+              },
+              {
+                "id": "selAthMiKopj8hQYk",
+                "name": "Eventmanager",
+                "color": "cyanLight2"
+              },
+              {
+                "id": "sel2Cpug5XVK8tRPd",
+                "name": "Admin",
+                "color": "tealLight2"
+              }
+            ]
+          },
+          "id": "flduQsBTfmdXxyQE8",
+          "name": "Rolle"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldIhQyVPUn8UEehv",
+          "name": "Passwort_Hash"
+        },
+        {
+          "type": "checkbox",
+          "options": {
+            "icon": "thumbsUp",
+            "color": "greenBright"
+          },
+          "id": "fldGI8ox3shvElnQB",
+          "name": "Aktiv"
+        },
+        {
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "european",
+              "format": "D/M/YYYY"
+            }
+          },
+          "id": "fldvN8qwKNN1NbMFt",
+          "name": "Erstellt_am"
+        },
+        {
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "european",
+              "format": "D/M/YYYY"
+            }
+          },
+          "id": "fldPsmKSa6tgh90ms",
+          "name": "Letzter_Login"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldj4tnJmiJLcVW68",
+          "name": "Reset_Token"
+        },
+        {
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "european",
+              "format": "D/M/YYYY"
+            }
+          },
+          "id": "fldCOKjUcDIWBwpsY",
+          "name": "Reset_Token_Ablauf"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldSxmcvKD6JyspCw",
+          "name": "Name",
+          "description": "Voller Name (alternative zu Vor/Nachname)"
+        },
+        {
+          "type": "multipleSelects",
+          "options": {
+            "choices": [
+              {
+                "id": "seleKZGN2r80Mioak",
+                "name": "super_admin",
+                "color": "redBright"
+              },
+              {
+                "id": "selsODVeQLWBOsERD",
+                "name": "admin_event",
+                "color": "purpleBright"
+              },
+              {
+                "id": "selJTFAT1MB83yNrj",
+                "name": "admin_finanzen",
+                "color": "cyanBright"
+              },
+              {
+                "id": "seltvCLaMVD7rXXns",
+                "name": "admin_schauspieler",
+                "color": "greenBright"
+              },
+              {
+                "id": "sel9X3pVDPsvmIw4k",
+                "name": "schauspieler",
+                "color": "yellowBright"
+              },
+              {
+                "id": "selBCLZ5D9Wr8rWj9",
+                "name": "kunde",
+                "color": "grayBright"
+              }
+            ]
+          },
+          "id": "fld2ogTi61evGOhwp",
+          "name": "Rollen"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldYxQu6D9RR3fh7h",
+          "name": "InviteToken"
+        },
+        {
+          "type": "dateTime",
+          "options": {
+            "dateFormat": {
+              "name": "iso",
+              "format": "YYYY-MM-DD"
+            },
+            "timeFormat": {
+              "name": "24hour",
+              "format": "HH:mm"
+            },
+            "timeZone": "Europe/Zurich"
+          },
+          "id": "fldt66GqPwzo6ZRvl",
+          "name": "InviteTokenExpiry"
+        },
+        {
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "selVEIWJOLYQ9RB4M",
+                "name": "pending",
+                "color": "yellowBright"
+              },
+              {
+                "id": "selfnG18i8OiRB2lG",
+                "name": "accepted",
+                "color": "greenBright"
+              },
+              {
+                "id": "selPeRjANUrC6FGbk",
+                "name": "expired",
+                "color": "grayBright"
+              }
+            ]
+          },
+          "id": "fldmNDsINBGgMMJAk",
+          "name": "InviteStatus"
+        },
+        {
+          "type": "dateTime",
+          "options": {
+            "dateFormat": {
+              "name": "iso",
+              "format": "YYYY-MM-DD"
+            },
+            "timeFormat": {
+              "name": "24hour",
+              "format": "HH:mm"
+            },
+            "timeZone": "Europe/Zurich"
+          },
+          "id": "fldaReOPdZ8zwJWsg",
+          "name": "EmailVerified"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblxA0kmyY3k2iDpn",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldi9nk4XN3R5HpoV"
+          },
+          "id": "fldAqjxp8fVSJfmlb",
+          "name": "Events"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblQpm3iHyXN3qCXB",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldn65pctUozEYrY3"
+          },
+          "id": "fld0To2EKSvxptlQp",
+          "name": "Schauspieler"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblv0XeRZ8FGwBrAT",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldKdFHMPQLTHkU5Z"
+          },
+          "id": "fldfI3wcwYNemvQ8o",
+          "name": "Verfuegbarkeits_Umfragen"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblg8i0xtPYfnLuQY",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldlTLDIXvIHgPJoU"
+          },
+          "id": "fldCGMv4gmALM5D6B",
+          "name": "Proben"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblbp2puWMXcddV7V",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldVQtXXf3PgWAmhx"
+          },
+          "id": "fldTTjHh3F4HF3KeW",
+          "name": "Einnahmen"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblpPhAtgizk4Rmyn",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldqeXEt0OMnOGWfP"
+          },
+          "id": "fldQ69grP4BtEL3IL",
+          "name": "Ausgaben"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblBIIDnXvyE2BSJq",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldmDV1Z3Yrr60mb1"
+          },
+          "id": "fldiiA3Ge6CsB1bHc",
+          "name": "News"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblsreK43DXCKm1qd",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldK4vxLyr0vnrXWq"
+          },
+          "id": "fldPdaBBnIku9I1zE",
+          "name": "Seiteninhalt"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblfNE9d5zAWoo8X8",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldFspivTeNFpC1t4"
+          },
+          "id": "fldUakWH405tHvozI",
+          "name": "Buchungen"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tbltttcs0NTp36oLX",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldB1kadyKcV3p7BA"
+          },
+          "id": "fldXMLMhVAzWLTNZC",
+          "name": "Rechtliche_Texte"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwglVHYB4P7aqfgL",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tblfNE9d5zAWoo8X8",
+      "name": "Buchungen",
+      "description": "Manage all event bookings, track payment status, and customer details efficiently.",
+      "primaryFieldId": "fldyg7Z4dlzPiBShg",
+      "fields": [
+        {
+          "type": "autoNumber",
+          "id": "fldyg7Z4dlzPiBShg",
+          "name": "Buchungsnummer"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldVShx2WAFI33ZzL",
+          "name": "Event_Name"
+        },
+        {
+          "type": "email",
+          "id": "fldjiJ4dtwhpJO6BE",
+          "name": "Kunde_Email"
+        },
+        {
+          "type": "number",
+          "options": {
+            "precision": 0
+          },
+          "id": "fldPYxD3Q4rTdeJPb",
+          "name": "Anzahl_Tickets"
+        },
+        {
+          "type": "currency",
+          "options": {
+            "precision": 2,
+            "symbol": "$"
+          },
+          "id": "fldLmlD9FdTKjwo1i",
+          "name": "Gesamtpreis"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldBnFnlkjjaGX7l4",
+          "name": "Gutschein_Code"
+        },
+        {
+          "type": "currency",
+          "options": {
+            "precision": 2,
+            "symbol": "$"
+          },
+          "id": "fldM7Elhvek1KHJXE",
+          "name": "Gutschein_Abzug"
+        },
+        {
+          "type": "currency",
+          "options": {
+            "precision": 2,
+            "symbol": "$"
+          },
+          "id": "fldQzSoIIYirryPlE",
+          "name": "Endbetrag"
+        },
+        {
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "sel9IUzHQj6R3cHSI",
+                "name": "Reserviert",
+                "color": "blueLight2"
+              },
+              {
+                "id": "seljvkVqVNm10Ec1K",
+                "name": "Bezahlt",
+                "color": "cyanLight2"
+              },
+              {
+                "id": "selRjTmnZxEGqmsos",
+                "name": "Storniert",
+                "color": "tealLight2"
+              },
+              {
+                "id": "selwppglB99hVE6S6",
+                "name": "Abgelaufen",
+                "color": "greenLight2"
+              }
+            ]
+          },
+          "id": "fld7GIHZPYqPWIAWL",
+          "name": "Status"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldLG7L3wi0hgKm6H",
+          "name": "Zahlungsreferenz"
+        },
+        {
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "european",
+              "format": "D/M/YYYY"
+            }
+          },
+          "id": "fld89xJ6qWERe0fuh",
+          "name": "Buchungsdatum"
+        },
+        {
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "european",
+              "format": "D/M/YYYY"
+            }
+          },
+          "id": "fldeapnEsiNPrlOQr",
+          "name": "Ablauf_Reservierung"
+        },
+        {
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "sel0UYu7R6l2NQ3ip",
+                "name": "Standard",
+                "color": "blueLight2"
+              },
+              {
+                "id": "selH2lpb0oQPNwZbB",
+                "name": "Vegetarisch",
+                "color": "cyanLight2"
+              },
+              {
+                "id": "selTAJdCsjuuCbtrx",
+                "name": "Allergie",
+                "color": "tealLight2"
+              }
+            ]
+          },
+          "id": "fldrvdcJ10m8fNnT9",
+          "name": "Menuoption"
+        },
+        {
+          "type": "multilineText",
+          "id": "fld6yDzg9y4NmhTLQ",
+          "name": "Allergie_Notiz"
+        },
+        {
+          "type": "checkbox",
+          "options": {
+            "icon": "thumbsUp",
+            "color": "greenBright"
+          },
+          "id": "fldkGhG0iLMInlcvM",
+          "name": "Reminder_3Tage_gesendet"
+        },
+        {
+          "type": "checkbox",
+          "options": {
+            "icon": "thumbsUp",
+            "color": "greenBright"
+          },
+          "id": "fldj40ijvNVl3vtH0",
+          "name": "Reminder_24h_gesendet"
+        },
+        {
+          "type": "multilineText",
+          "id": "fldNG77srID8GiQOW",
+          "name": "Notizen"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblxA0kmyY3k2iDpn",
+            "isReversed": false,
+            "prefersSingleRecordLink": true,
+            "inverseLinkFieldId": "fld0nIq9JYdl0REQN"
+          },
+          "id": "fld9chddvFl2bwAG2",
+          "name": "Event"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblFuAzEcSJRozgEn",
+            "isReversed": false,
+            "prefersSingleRecordLink": true,
+            "inverseLinkFieldId": "fldMDFwWhaw0f5EQW"
+          },
+          "id": "fldAJueOraPzh3ds5",
+          "name": "Kunde"
+        },
+        {
+          "type": "number",
+          "options": {
+            "precision": 0
+          },
+          "id": "fldOLHAQmQsEN9x2K",
+          "name": "Anzahl_Standard"
+        },
+        {
+          "type": "number",
+          "options": {
+            "precision": 0
+          },
+          "id": "fldyQpehwXef62XsQ",
+          "name": "Anzahl_Vegetarisch"
+        },
+        {
+          "type": "number",
+          "options": {
+            "precision": 0
+          },
+          "id": "flds8omOBWEkyB1YB",
+          "name": "Anzahl_Allergie"
+        },
+        {
+          "type": "multilineText",
+          "id": "fldlOed89XS6e7fM1",
+          "name": "Allergie_Notiz_Gesamt"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblaC3XifB3F9kyK1",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldwoQ4wkyFc7n0iA"
+          },
+          "id": "fldsSQ6euEkbLyRZ9",
+          "name": "Tickets"
+        },
+        {
+          "type": "multilineText",
+          "id": "fldiZVDuvFjT1yECT",
+          "name": "MenuOptionenJSON",
+          "description": "Pro Ticket: [{ticket:1, menu:\"vegan\"}, ...]"
+        },
+        {
+          "type": "multilineText",
+          "id": "fldDQbF4JIasWZqbx",
+          "name": "Allergien"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fld9N5uFf1CPewLni",
+          "name": "Strasse"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldrojp8CgEQFRyQ6",
+          "name": "Hausnummer"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldiM9CmjeRWG7kn7",
+          "name": "PLZ"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldz9Qqk3Bh8ysBut",
+          "name": "Ort"
+        },
+        {
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "selpXdbITMQSUHGFP",
+                "name": "CH",
+                "color": "redBright"
+              },
+              {
+                "id": "selZzF4jVVteNCmvM",
+                "name": "LI",
+                "color": "blueBright"
+              },
+              {
+                "id": "selrBGiFtvPZtlfgH",
+                "name": "DE",
+                "color": "grayBright"
+              },
+              {
+                "id": "selcxaecRzmByreNe",
+                "name": "AT",
+                "color": "grayLight1"
+              }
+            ]
+          },
+          "id": "fldUUOvdEETFIil2w",
+          "name": "Land"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldzOGt0vtDjAmX60",
+          "name": "AdresseZusatz"
+        },
+        {
+          "type": "checkbox",
+          "options": {
+            "icon": "check",
+            "color": "greenBright"
+          },
+          "id": "fldVdYxD1GjoTpwpq",
+          "name": "NewsletterAngemeldet"
+        },
+        {
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "sel8LBDaWaKHZgO5K",
+                "name": "stripe",
+                "color": "purpleBright"
+              },
+              {
+                "id": "selImCxAcXZSihFdA",
+                "name": "llb",
+                "color": "blueBright"
+              }
+            ]
+          },
+          "id": "fld78qrubRZPxEotM",
+          "name": "ZahlungsMethode"
+        },
+        {
+          "type": "currency",
+          "options": {
+            "precision": 2,
+            "symbol": "CHF "
+          },
+          "id": "fldi9TDtnTQD0SRAF",
+          "name": "MwStBetrag"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldLbjYpmv7LlfsQc",
+          "name": "StripeSessionID"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldQCGgQkV1MzDyBC",
+          "name": "LLBReferenz"
+        },
+        {
+          "type": "dateTime",
+          "options": {
+            "dateFormat": {
+              "name": "iso",
+              "format": "YYYY-MM-DD"
+            },
+            "timeFormat": {
+              "name": "24hour",
+              "format": "HH:mm"
+            },
+            "timeZone": "Europe/Zurich"
+          },
+          "id": "fldH3HynMXMEiXE0T",
+          "name": "BezahltAm"
+        },
+        {
+          "type": "dateTime",
+          "options": {
+            "dateFormat": {
+              "name": "iso",
+              "format": "YYYY-MM-DD"
+            },
+            "timeFormat": {
+              "name": "24hour",
+              "format": "HH:mm"
+            },
+            "timeZone": "Europe/Zurich"
+          },
+          "id": "fldBWYp3Ik0bxptE0",
+          "name": "StorniertAm"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblbp2puWMXcddV7V",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldsJuA6UdR8coyjK"
+          },
+          "id": "fldAToQmtWuUnu6oA",
+          "name": "Einnahmen"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblGdX64GergUOKVa",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldUakWH405tHvozI"
+          },
+          "id": "fldFspivTeNFpC1t4",
+          "name": "KundeUser"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwgXQxRnkKD5mL09",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tblxupVu8diuvYQAo",
+      "name": "Gutscheine",
+      "description": "Manage issued vouchers and track their status and usage easily.",
+      "primaryFieldId": "fldBkrGgKHLIkBCH8",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fldBkrGgKHLIkBCH8",
+          "name": "Code"
+        },
+        {
+          "type": "currency",
+          "options": {
+            "precision": 2,
+            "symbol": "$"
+          },
+          "id": "fldq6b7b82wnpDwVQ",
+          "name": "Wert_original"
+        },
+        {
+          "type": "currency",
+          "options": {
+            "precision": 2,
+            "symbol": "$"
+          },
+          "id": "fld4RVngczwChPoKS",
+          "name": "Wert_verbleibend"
+        },
+        {
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "selEXDa0bcJEYanfg",
+                "name": "Aktiv",
+                "color": "blueLight2"
+              },
+              {
+                "id": "selF6GdQ4b0WnHUgH",
+                "name": "Eingelöst",
+                "color": "cyanLight2"
+              },
+              {
+                "id": "selL5daCY8ATQWlIZ",
+                "name": "Abgelaufen",
+                "color": "tealLight2"
+              },
+              {
+                "id": "selPAGnhtg1m2RXIi",
+                "name": "Storniert",
+                "color": "greenLight2"
+              }
+            ]
+          },
+          "id": "fldeyiZQGDBwXVvQw",
+          "name": "Status"
+        },
+        {
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "european",
+              "format": "D/M/YYYY"
+            }
+          },
+          "id": "fldqF2mjdubm5hMhi",
+          "name": "Erstellt_am"
+        },
+        {
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "european",
+              "format": "D/M/YYYY"
+            }
+          },
+          "id": "fldUU7LPxuIiy1q0W",
+          "name": "Ablauf_am"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldWX6fnsfSr23k2u",
+          "name": "Kaeufer_Name"
+        },
+        {
+          "type": "email",
+          "id": "fldq8v7gjVgzIwF32",
+          "name": "Kaeufer_Email"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldKZxAvM5H9uHLyr",
+          "name": "Empfaenger_Name"
+        },
+        {
+          "type": "email",
+          "id": "fld53vrGJjKZ8nYtY",
+          "name": "Empfaenger_Email"
+        },
+        {
+          "type": "multilineText",
+          "id": "fldjlX0yOywgFZuJI",
+          "name": "Persoenliche_Nachricht"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldAvILBwFyQ0DN1W",
+          "name": "Zahlungsreferenz"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldbBszQH89aOdgYP",
+          "name": "Eingeloest_bei_Buchungsnummer"
+        },
+        {
+          "type": "currency",
+          "options": {
+            "precision": 2,
+            "symbol": "CHF "
+          },
+          "id": "fldiESwOZrgSNPBfr",
+          "name": "Wert",
+          "description": "Gutschein-Nennwert (wert_original Nachfolger)"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwtMPOUtVHCy5L4q",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tblaC3XifB3F9kyK1",
+      "name": "Tickets",
+      "description": "Organize all individual tickets per booking for streamlined management and reporting.",
+      "primaryFieldId": "fldU5YP2I6rS0mKat",
+      "fields": [
+        {
+          "type": "autoNumber",
+          "id": "fldU5YP2I6rS0mKat",
+          "name": "Ticket_ID"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldRCW8jH61zUEcF5",
+          "name": "Buchungsnummer"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldvg76dboDi6eXj1",
+          "name": "Vorname"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fld8xG80EPCCrGLJ8",
+          "name": "Nachname"
+        },
+        {
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "selAPz5noxXMRuYFZ",
+                "name": "Standard",
+                "color": "blueLight2"
+              },
+              {
+                "id": "selEbus1cyx458jTt",
+                "name": "Vegetarisch",
+                "color": "cyanLight2"
+              },
+              {
+                "id": "selY6jlOaRE78zXy3",
+                "name": "Allergie",
+                "color": "tealLight2"
+              }
+            ]
+          },
+          "id": "fldSc5fl0obNcksV9",
+          "name": "Menuoption"
+        },
+        {
+          "type": "multilineText",
+          "id": "fldNL1eVHq6EW4xWi",
+          "name": "Allergie_Notiz"
+        },
+        {
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "sel9lrdzcatN0y20N",
+                "name": "Aktiv",
+                "color": "blueLight2"
+              },
+              {
+                "id": "selEhkvRVyljYF39F",
+                "name": "Storniert",
+                "color": "cyanLight2"
+              }
+            ]
+          },
+          "id": "fldYQcISzvUA4IRks",
+          "name": "Status"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblfNE9d5zAWoo8X8",
+            "isReversed": false,
+            "prefersSingleRecordLink": true,
+            "inverseLinkFieldId": "fldsSQ6euEkbLyRZ9"
+          },
+          "id": "fldwoQ4wkyFc7n0iA",
+          "name": "Buchung"
+        },
+        {
+          "type": "dateTime",
+          "options": {
+            "dateFormat": {
+              "name": "iso",
+              "format": "YYYY-MM-DD"
+            },
+            "timeFormat": {
+              "name": "24hour",
+              "format": "HH:mm"
+            },
+            "timeZone": "utc"
+          },
+          "id": "flduKjohMa9lpuLJ5",
+          "name": "Erstellt_Am"
+        },
+        {
+          "type": "lastModifiedTime",
+          "options": {
+            "isValid": true,
+            "referencedFieldIds": [],
+            "result": {
+              "type": "date",
+              "options": {
+                "dateFormat": {
+                  "name": "us",
+                  "format": "M/D/YYYY"
+                }
+              }
+            }
+          },
+          "id": "fldlBu5KbBxgHYsN8",
+          "name": "Letzte_Aktualisierung"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldzBNVoOgF8ENkCq",
+          "name": "QRCode",
+          "description": "Unique QR-Code-Inhalt"
+        },
+        {
+          "type": "url",
+          "id": "fld109LpdidiPvrSP",
+          "name": "PDFUrl"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwM4KxLdpUVodNzq",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tblaZtIaJrJPCNZic",
+      "name": "Stuecke",
+      "description": "Theaterstücke im Repertoire. Brief Abschnitt 5 + CMS-Zusatz.",
+      "primaryFieldId": "fldulPuPZKehzLGlT",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fldulPuPZKehzLGlT",
+          "name": "Titel"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldv1DIJltJMsJfG8",
+          "name": "Slug"
+        },
+        {
+          "type": "multilineText",
+          "id": "fldOkwKD7fXDadmqZ",
+          "name": "Kurzbeschreibung"
+        },
+        {
+          "type": "richText",
+          "id": "fldFEYQnvKnwxC9in",
+          "name": "Beschreibung"
+        },
+        {
+          "type": "url",
+          "id": "fldEElABNQWJQfqM5",
+          "name": "BildURL"
+        },
+        {
+          "type": "multipleAttachments",
+          "options": {
+            "isReversed": false
+          },
+          "id": "fldZJivkSm6qIt49m",
+          "name": "GalerieBilder"
+        },
+        {
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "selEBDl2cFG5Us9XO",
+                "name": "Aktiv",
+                "color": "greenBright"
+              },
+              {
+                "id": "selsUPNAGGQireL50",
+                "name": "Archiv",
+                "color": "grayBright"
+              }
+            ]
+          },
+          "id": "fldHhFlK3kP3zIZg3",
+          "name": "Status"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fld0m11jcJ1rE07iE",
+          "name": "SeoTitel"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldcZHXSZH0zkrzPc",
+          "name": "SeoBeschreibung"
+        },
+        {
+          "type": "dateTime",
+          "options": {
+            "dateFormat": {
+              "name": "iso",
+              "format": "YYYY-MM-DD"
+            },
+            "timeFormat": {
+              "name": "24hour",
+              "format": "HH:mm"
+            },
+            "timeZone": "Europe/Zurich"
+          },
+          "id": "fldUw3dMooJiFHZq6",
+          "name": "ErstelltAm"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblxA0kmyY3k2iDpn",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldOyYEtuJB5WQEKg"
+          },
+          "id": "fld8mXTxHffHZiY1n",
+          "name": "Events"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tbls71sI3EH5A5Rvk",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldDryag8f7mXUUeH"
+          },
+          "id": "fldBYIVDPISaPPJbF",
+          "name": "Rollen_im_Stueck"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblg8i0xtPYfnLuQY",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldwXoz93eR1AgNbU"
+          },
+          "id": "fldqqKQ0NZIsxXw4u",
+          "name": "Proben"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwrgeVVp88LY48C9",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tbls71sI3EH5A5Rvk",
+      "name": "Rollen_im_Stueck",
+      "description": "Rollen pro Stück (Casting-Grundlage). Brief Abschnitt 5.",
+      "primaryFieldId": "fldPc8NhaF2VzlHZa",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fldPc8NhaF2VzlHZa",
+          "name": "RollenName"
+        },
+        {
+          "type": "multilineText",
+          "id": "fldEzvKYgWMwgcKhg",
+          "name": "Beschreibung"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblaZtIaJrJPCNZic",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldBYIVDPISaPPJbF"
+          },
+          "id": "fldDryag8f7mXUUeH",
+          "name": "Stueck"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblMtNkRt3o4jeX1v",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fld8gj7EvStxqXcI1"
+          },
+          "id": "fldypBHE2Rtikp4gJ",
+          "name": "Event_Besetzung"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwrf9pGwxvuWgjHT",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tblw6ip6XyKc0saSQ",
+      "name": "Restaurants",
+      "description": "Partner-Restaurants. Brief Abschnitt 5 + 11.",
+      "primaryFieldId": "fld0ZZxmA8xra9V8I",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fld0ZZxmA8xra9V8I",
+          "name": "Name"
+        },
+        {
+          "type": "url",
+          "id": "fldEKu9DZ9nAzAGBo",
+          "name": "LogoURL"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldKFKOdqGw0ugPyV",
+          "name": "Adresse"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldeKfqQKnWgnqqIc",
+          "name": "PLZ"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldzdP0sjpFkMAJj4",
+          "name": "Ort"
+        },
+        {
+          "type": "url",
+          "id": "fldAOEZijldnqVCE5",
+          "name": "Website"
+        },
+        {
+          "type": "checkbox",
+          "options": {
+            "icon": "check",
+            "color": "greenBright"
+          },
+          "id": "fldAIfzfeYKS0W9QF",
+          "name": "Aktiv"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblxA0kmyY3k2iDpn",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldhF1hekQLpYa5xD"
+          },
+          "id": "fldWkFu158yvppNEe",
+          "name": "Events"
+        }
+      ],
+      "views": [
+        {
+          "id": "viw49qq33XkzjknDg",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tblOnZeIn7ZoySG3H",
+      "name": "Sponsoren",
+      "description": "Sponsoren. Brief Abschnitt 5 + 11.",
+      "primaryFieldId": "fldLlofPCGOxDJSCM",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fldLlofPCGOxDJSCM",
+          "name": "Name"
+        },
+        {
+          "type": "url",
+          "id": "fldQW2lPBuwK6mNV9",
+          "name": "LogoURL"
+        },
+        {
+          "type": "url",
+          "id": "fldn3aeiObFAa02fn",
+          "name": "Website"
+        },
+        {
+          "type": "checkbox",
+          "options": {
+            "icon": "check",
+            "color": "greenBright"
+          },
+          "id": "fldfQ4FRTOvS71WIQ",
+          "name": "Aktiv"
+        }
+      ],
+      "views": [
+        {
+          "id": "viw6GfYvX0ulVHyHq",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tblQpm3iHyXN3qCXB",
+      "name": "Schauspieler",
+      "description": "Ensemble-Mitglieder mit öffentlichem Profil + interne Daten. Brief Abschnitt 5.",
+      "primaryFieldId": "fld5fReIPc3mohJk8",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fld5fReIPc3mohJk8",
+          "name": "Vorname"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldiXCsOsL45wbQ1f",
+          "name": "Nachname"
+        },
+        {
+          "type": "url",
+          "id": "fldKuVjcyJ63ytrBT",
+          "name": "ProfilbildURL"
+        },
+        {
+          "type": "multilineText",
+          "id": "fldVyeMR4Nns7Qbrr",
+          "name": "Bio",
+          "description": "Öffentlich, max 300 Zeichen"
+        },
+        {
+          "type": "multilineText",
+          "id": "fldHgPnpOvxaWkmoc",
+          "name": "RollenBeschreibung",
+          "description": "Öffentlich, max 200 Zeichen"
+        },
+        {
+          "type": "phoneNumber",
+          "id": "fld3JPfgIycEMwjmf",
+          "name": "Telefon"
+        },
+        {
+          "type": "multilineText",
+          "id": "fldl9ew5rknwofuIx",
+          "name": "Notizen",
+          "description": "Nur intern"
+        },
+        {
+          "type": "checkbox",
+          "options": {
+            "icon": "check",
+            "color": "greenBright"
+          },
+          "id": "fldBMD3n4GkfjWeS6",
+          "name": "Aktiv"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblGdX64GergUOKVa",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fld0To2EKSvxptlQp"
+          },
+          "id": "fldn65pctUozEYrY3",
+          "name": "User"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblloLzkDNVoN8Qzh",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fld4T0tDVsl9A2J2g"
+          },
+          "id": "fldocZSt7vpHfRQoo",
+          "name": "Verfuegbarkeits_Antworten"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblMtNkRt3o4jeX1v",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldZVlcPoJoHTHKKB"
+          },
+          "id": "fldZz7VrcfKQlE92U",
+          "name": "Event_Besetzung"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tbllnUEkJfafbXtOY",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "flda6Dz6EyB26eCKn"
+          },
+          "id": "fldYrVTsbdxkQCIFc",
+          "name": "Proben_Bestaetigung"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwMg3vUuciGzXj7K",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tblv0XeRZ8FGwBrAT",
+      "name": "Verfuegbarkeits_Umfragen",
+      "description": "Verfügbarkeits-Umfragen für Schauspieler. Brief Abschnitt 5.",
+      "primaryFieldId": "fldOCHeIgMzRD7iFM",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fldOCHeIgMzRD7iFM",
+          "name": "Titel"
+        },
+        {
+          "type": "multilineText",
+          "id": "fld8STbvKDsqRinec",
+          "name": "DatenJSON",
+          "description": "JSON-Array mit Terminen"
+        },
+        {
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "selS8gPxSTyzGHlSb",
+                "name": "offen",
+                "color": "greenBright"
+              },
+              {
+                "id": "selWlNslV9o6U8SAz",
+                "name": "geschlossen",
+                "color": "grayBright"
+              }
+            ]
+          },
+          "id": "fldZaijDrE9ua7fRX",
+          "name": "Status"
+        },
+        {
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "european",
+              "format": "D/M/YYYY"
+            }
+          },
+          "id": "fldbCooSoK2x42Evq",
+          "name": "Deadline"
+        },
+        {
+          "type": "dateTime",
+          "options": {
+            "dateFormat": {
+              "name": "iso",
+              "format": "YYYY-MM-DD"
+            },
+            "timeFormat": {
+              "name": "24hour",
+              "format": "HH:mm"
+            },
+            "timeZone": "Europe/Zurich"
+          },
+          "id": "flde5e7lO5AB1pjRs",
+          "name": "ErstelltAm"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblGdX64GergUOKVa",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldfI3wcwYNemvQ8o"
+          },
+          "id": "fldKdFHMPQLTHkU5Z",
+          "name": "ErstelltVon"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblloLzkDNVoN8Qzh",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldg4aPpbnhlcYcMR"
+          },
+          "id": "fldqBWf93bboIPN5T",
+          "name": "Verfuegbarkeits_Antworten"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwVKNY6p3mYBVeks",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tblloLzkDNVoN8Qzh",
+      "name": "Verfuegbarkeits_Antworten",
+      "description": "Antworten auf Verfügbarkeits-Umfragen. Brief Abschnitt 5.",
+      "primaryFieldId": "fldBAVtk87PHycx6x",
+      "fields": [
+        {
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "european",
+              "format": "D/M/YYYY"
+            }
+          },
+          "id": "fldBAVtk87PHycx6x",
+          "name": "Datum"
+        },
+        {
+          "type": "checkbox",
+          "options": {
+            "icon": "check",
+            "color": "greenBright"
+          },
+          "id": "fld8Z2Zvdsmd85NK1",
+          "name": "Verfuegbar"
+        },
+        {
+          "type": "dateTime",
+          "options": {
+            "dateFormat": {
+              "name": "iso",
+              "format": "YYYY-MM-DD"
+            },
+            "timeFormat": {
+              "name": "24hour",
+              "format": "HH:mm"
+            },
+            "timeZone": "Europe/Zurich"
+          },
+          "id": "fldLCqXOFDMPuu7IF",
+          "name": "ErstelltAm"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblv0XeRZ8FGwBrAT",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldqBWf93bboIPN5T"
+          },
+          "id": "fldg4aPpbnhlcYcMR",
+          "name": "Umfrage"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblQpm3iHyXN3qCXB",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldocZSt7vpHfRQoo"
+          },
+          "id": "fld4T0tDVsl9A2J2g",
+          "name": "Schauspieler"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwyHd243PW5pCIyb",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tblg8i0xtPYfnLuQY",
+      "name": "Proben",
+      "description": "Proben-Termine. Brief Abschnitt 5.",
+      "primaryFieldId": "fldnZoH5GW5XU7O9s",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fldnZoH5GW5XU7O9s",
+          "name": "Titel"
+        },
+        {
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "european",
+              "format": "D/M/YYYY"
+            }
+          },
+          "id": "fld7Wuar9SMHTCf8l",
+          "name": "Datum"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldUpr4lbZnDxsMSi",
+          "name": "Uhrzeit"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldyEwers3UxGLSNE",
+          "name": "Ort"
+        },
+        {
+          "type": "multilineText",
+          "id": "fldsDSmraqFHbVNWm",
+          "name": "Notizen"
+        },
+        {
+          "type": "dateTime",
+          "options": {
+            "dateFormat": {
+              "name": "iso",
+              "format": "YYYY-MM-DD"
+            },
+            "timeFormat": {
+              "name": "24hour",
+              "format": "HH:mm"
+            },
+            "timeZone": "Europe/Zurich"
+          },
+          "id": "fldgccIPvTdmT0HN1",
+          "name": "ErstelltAm"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblaZtIaJrJPCNZic",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldqqKQ0NZIsxXw4u"
+          },
+          "id": "fldwXoz93eR1AgNbU",
+          "name": "Stueck"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblGdX64GergUOKVa",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldCGMv4gmALM5D6B"
+          },
+          "id": "fldlTLDIXvIHgPJoU",
+          "name": "ErstelltVon"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblNkQyLrAypJHQY6",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fld2bBR927xTRfhiE"
+          },
+          "id": "fldkXlE0YSKfyMsba",
+          "name": "Proben_Dokumente"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tbllnUEkJfafbXtOY",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldPuPOpegpOMQWoU"
+          },
+          "id": "fldmNgDymksjwL5Gn",
+          "name": "Proben_Bestaetigung"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwQlFen6YqMkV3Ta",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tblNkQyLrAypJHQY6",
+      "name": "Proben_Dokumente",
+      "description": "Dokumente zu Proben (Skripte, Regieanweisungen etc.). Brief Abschnitt 5.",
+      "primaryFieldId": "fldridT6UxolPgP0L",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fldridT6UxolPgP0L",
+          "name": "Name"
+        },
+        {
+          "type": "url",
+          "id": "fldwhz3NlLwaMiicx",
+          "name": "DateiURL"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldojywyxvLvnzdSo",
+          "name": "DateiTyp"
+        },
+        {
+          "type": "dateTime",
+          "options": {
+            "dateFormat": {
+              "name": "iso",
+              "format": "YYYY-MM-DD"
+            },
+            "timeFormat": {
+              "name": "24hour",
+              "format": "HH:mm"
+            },
+            "timeZone": "Europe/Zurich"
+          },
+          "id": "fldYy3bNTrlY6rMp3",
+          "name": "ErstelltAm"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblg8i0xtPYfnLuQY",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldkXlE0YSKfyMsba"
+          },
+          "id": "fld2bBR927xTRfhiE",
+          "name": "Probe"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwlVwJ7wJRNc8mIc",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tblMtNkRt3o4jeX1v",
+      "name": "Event_Besetzung",
+      "description": "Rollen-Zuweisung pro Event (Casting). Brief Abschnitt 5.",
+      "primaryFieldId": "fldF5hnSHL7ffVDCu",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fldF5hnSHL7ffVDCu",
+          "name": "Label",
+          "description": "z.B. \"Event X — Detektiv\""
+        },
+        {
+          "type": "multilineText",
+          "id": "fldMwxTZhWXoiyrrO",
+          "name": "Notizen"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblxA0kmyY3k2iDpn",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldMWODEzEE7Tf5px"
+          },
+          "id": "fldCJb6bl8illLjyL",
+          "name": "Event"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tbls71sI3EH5A5Rvk",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldypBHE2Rtikp4gJ"
+          },
+          "id": "fld8gj7EvStxqXcI1",
+          "name": "Rolle"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblQpm3iHyXN3qCXB",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldZz7VrcfKQlE92U"
+          },
+          "id": "fldZVlcPoJoHTHKKB",
+          "name": "Schauspieler"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwyzXtmswgu5LlNg",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tblbp2puWMXcddV7V",
+      "name": "Einnahmen",
+      "description": "Einnahmen (automatisch aus Buchungen + manuell). Brief Abschnitt 5.",
+      "primaryFieldId": "fld5og8AkWGc1sWIf",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fld5og8AkWGc1sWIf",
+          "name": "Titel"
+        },
+        {
+          "type": "currency",
+          "options": {
+            "precision": 2,
+            "symbol": "CHF "
+          },
+          "id": "fldmOYwsMsAsLvHtT",
+          "name": "Betrag"
+        },
+        {
+          "type": "percent",
+          "options": {
+            "precision": 1
+          },
+          "id": "fldBAkSdnribN5Z2D",
+          "name": "MwStSatz"
+        },
+        {
+          "type": "currency",
+          "options": {
+            "precision": 2,
+            "symbol": "CHF "
+          },
+          "id": "fldNlvb2leWgNzemZ",
+          "name": "MwStBetrag"
+        },
+        {
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "selKwKE9uedT7J9xg",
+                "name": "Ticketverkauf",
+                "color": "greenBright"
+              },
+              {
+                "id": "selmpPEL23pt6mgOv",
+                "name": "Gutscheinverkauf",
+                "color": "cyanBright"
+              },
+              {
+                "id": "selLAh4f6o6UJz73S",
+                "name": "Sonstiges",
+                "color": "grayBright"
+              }
+            ]
+          },
+          "id": "fldeuwEEJG22r9QgT",
+          "name": "Kategorie"
+        },
+        {
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "european",
+              "format": "D/M/YYYY"
+            }
+          },
+          "id": "fldlfybEHr7BnPPnN",
+          "name": "Datum"
+        },
+        {
+          "type": "multilineText",
+          "id": "fldMVI9rnF9h2sgkB",
+          "name": "Beschreibung"
+        },
+        {
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "selEbR28Oz8JHCv6F",
+                "name": "stripe",
+                "color": "purpleBright"
+              },
+              {
+                "id": "seltVRLu02MI7j6f5",
+                "name": "llb",
+                "color": "blueBright"
+              },
+              {
+                "id": "seluxb29CLKtHt1bv",
+                "name": "bar",
+                "color": "grayBright"
+              },
+              {
+                "id": "selBnDKLvWEixVGQP",
+                "name": "sonstige",
+                "color": "grayLight1"
+              }
+            ]
+          },
+          "id": "fldccYbWJKVGwOK7r",
+          "name": "Zahlungsart"
+        },
+        {
+          "type": "dateTime",
+          "options": {
+            "dateFormat": {
+              "name": "iso",
+              "format": "YYYY-MM-DD"
+            },
+            "timeFormat": {
+              "name": "24hour",
+              "format": "HH:mm"
+            },
+            "timeZone": "Europe/Zurich"
+          },
+          "id": "fldcFIBefUuw4Stc1",
+          "name": "ErstelltAm"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblfNE9d5zAWoo8X8",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldAToQmtWuUnu6oA"
+          },
+          "id": "fldsJuA6UdR8coyjK",
+          "name": "Buchung"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblGdX64GergUOKVa",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldTTjHh3F4HF3KeW"
+          },
+          "id": "fldVQtXXf3PgWAmhx",
+          "name": "ErstelltVon"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwT6n8qsRml3uwgF",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tblL1PAwBtOUYnwuO",
+      "name": "Ausgaben_Kategorien",
+      "description": "Konfigurierbare Ausgaben-Kategorien. Brief Abschnitt 5.",
+      "primaryFieldId": "fldTr4SrZmgmRuclU",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fldTr4SrZmgmRuclU",
+          "name": "Name"
+        },
+        {
+          "type": "percent",
+          "options": {
+            "precision": 1
+          },
+          "id": "fldHjsAWKdpittEdj",
+          "name": "MwStSatzStandard"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldbwtLCmx5gNIjKS",
+          "name": "Farbe"
+        },
+        {
+          "type": "checkbox",
+          "options": {
+            "icon": "check",
+            "color": "greenBright"
+          },
+          "id": "fldduwEpE4qGub0p3",
+          "name": "Aktiv"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblpPhAtgizk4Rmyn",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fld45HFlhs0VX4FBo"
+          },
+          "id": "fldsDb0ofZU10dwhy",
+          "name": "Ausgaben"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwWCd73raz5Mue6M",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tblpPhAtgizk4Rmyn",
+      "name": "Ausgaben",
+      "description": "Ausgaben (manuell erfasst). Brief Abschnitt 5.",
+      "primaryFieldId": "fldvBRqFwQwldF08r",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fldvBRqFwQwldF08r",
+          "name": "Titel"
+        },
+        {
+          "type": "currency",
+          "options": {
+            "precision": 2,
+            "symbol": "CHF "
+          },
+          "id": "fldz62NjGd6RFMBWe",
+          "name": "Betrag"
+        },
+        {
+          "type": "percent",
+          "options": {
+            "precision": 1
+          },
+          "id": "fldns0460edTJogXp",
+          "name": "MwStSatz"
+        },
+        {
+          "type": "currency",
+          "options": {
+            "precision": 2,
+            "symbol": "CHF "
+          },
+          "id": "fldHY7fNAOILGr6qE",
+          "name": "MwStBetrag"
+        },
+        {
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "european",
+              "format": "D/M/YYYY"
+            }
+          },
+          "id": "fld7Tw6LtE6jT2O9r",
+          "name": "Datum"
+        },
+        {
+          "type": "multilineText",
+          "id": "fldlfI6AHzbIbJ1gJ",
+          "name": "Beschreibung"
+        },
+        {
+          "type": "url",
+          "id": "fldLE7ri8JCsmTJjK",
+          "name": "BelegURL"
+        },
+        {
+          "type": "dateTime",
+          "options": {
+            "dateFormat": {
+              "name": "iso",
+              "format": "YYYY-MM-DD"
+            },
+            "timeFormat": {
+              "name": "24hour",
+              "format": "HH:mm"
+            },
+            "timeZone": "Europe/Zurich"
+          },
+          "id": "fld7moWZDsEduqzME",
+          "name": "ErstelltAm"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblL1PAwBtOUYnwuO",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldsDb0ofZU10dwhy"
+          },
+          "id": "fld45HFlhs0VX4FBo",
+          "name": "Kategorie"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblGdX64GergUOKVa",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldQ69grP4BtEL3IL"
+          },
+          "id": "fldqeXEt0OMnOGWfP",
+          "name": "ErstelltVon"
+        }
+      ],
+      "views": [
+        {
+          "id": "viw82mENQxU68w88G",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tblBIIDnXvyE2BSJq",
+      "name": "News",
+      "description": "News / Blog-Artikel / Zeitungsartikel. CMS-Zusatz.",
+      "primaryFieldId": "fldKGkm8AjTqtcNPZ",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fldKGkm8AjTqtcNPZ",
+          "name": "Titel"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldRIHaAowGvi6NzR",
+          "name": "Slug"
+        },
+        {
+          "type": "multilineText",
+          "id": "fldltqrwOesCgZTH0",
+          "name": "Kurzbeschreibung"
+        },
+        {
+          "type": "richText",
+          "id": "fldCXEKmDaSfQjEuN",
+          "name": "Inhalt"
+        },
+        {
+          "type": "url",
+          "id": "fld74vcaZxSPovn7N",
+          "name": "TitelbildURL"
+        },
+        {
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "selAfFqbFAeZW98Ov",
+                "name": "news",
+                "color": "greenBright"
+              },
+              {
+                "id": "selv1DHQ3Pzhxqm2Y",
+                "name": "zeitungsartikel",
+                "color": "cyanBright"
+              },
+              {
+                "id": "selojFxBWv0QDGEDD",
+                "name": "pressemitteilung",
+                "color": "purpleBright"
+              }
+            ]
+          },
+          "id": "fldHURmd6iPfHo02t",
+          "name": "Kategorie"
+        },
+        {
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "selcpzgNPP7Ny92xH",
+                "name": "entwurf",
+                "color": "grayBright"
+              },
+              {
+                "id": "selx23FgWjP4chVso",
+                "name": "publiziert",
+                "color": "greenBright"
+              }
+            ]
+          },
+          "id": "fldZsyaTtJ2UwCYA9",
+          "name": "Status"
+        },
+        {
+          "type": "date",
+          "options": {
+            "dateFormat": {
+              "name": "european",
+              "format": "D/M/YYYY"
+            }
+          },
+          "id": "fldf1ogClRh7k6tnH",
+          "name": "PubliziertAm"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fld1JHkQYGYcvVXGx",
+          "name": "SeoTitel"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldhzHammsdWoGwgJ",
+          "name": "SeoBeschreibung"
+        },
+        {
+          "type": "dateTime",
+          "options": {
+            "dateFormat": {
+              "name": "iso",
+              "format": "YYYY-MM-DD"
+            },
+            "timeFormat": {
+              "name": "24hour",
+              "format": "HH:mm"
+            },
+            "timeZone": "Europe/Zurich"
+          },
+          "id": "fld37YSkikW93hjpO",
+          "name": "ErstelltAm"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblGdX64GergUOKVa",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldiiA3Ge6CsB1bHc"
+          },
+          "id": "fldmDV1Z3Yrr60mb1",
+          "name": "ErstelltVon"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwXUA6jvaJUiGc9b",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tblsreK43DXCKm1qd",
+      "name": "Seiteninhalt",
+      "description": "Key-Value Store fuer editierbare Seiten-Texte (Startseite, etc.). CMS-Zusatz.",
+      "primaryFieldId": "fldhZrx50369UZwEV",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fldhZrx50369UZwEV",
+          "name": "Key",
+          "description": "z.B. startseite_hero_titel, unique"
+        },
+        {
+          "type": "multilineText",
+          "id": "fld4tQydSQlULiKjA",
+          "name": "Value"
+        },
+        {
+          "type": "dateTime",
+          "options": {
+            "dateFormat": {
+              "name": "iso",
+              "format": "YYYY-MM-DD"
+            },
+            "timeFormat": {
+              "name": "24hour",
+              "format": "HH:mm"
+            },
+            "timeZone": "Europe/Zurich"
+          },
+          "id": "fldVWB5TnVGjAs4IZ",
+          "name": "BearbeitetAm"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblGdX64GergUOKVa",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldPdaBBnIku9I1zE"
+          },
+          "id": "fldK4vxLyr0vnrXWq",
+          "name": "BearbeitetVon"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwyENVG6JkzATFZm",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tblcOIcGw8HRrxYMb",
+      "name": "Team_Mitglieder",
+      "description": "Team-Personen die NICHT Schauspieler sind (Autoren, Vorstand, Organisatoren). CMS-Zusatz.",
+      "primaryFieldId": "fldoZNOA7szKpoXZF",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fldoZNOA7szKpoXZF",
+          "name": "Vorname"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldqnLFQgSaX4UDE4",
+          "name": "Nachname"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldwZytIGmA9nCEQB",
+          "name": "Funktion",
+          "description": "z.B. Autorin, Vorstandsmitglied"
+        },
+        {
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "selnxA3VE0pWxdrWb",
+                "name": "autor",
+                "color": "cyanBright"
+              },
+              {
+                "id": "seln4GXwfjecWe71J",
+                "name": "vorstand",
+                "color": "purpleBright"
+              },
+              {
+                "id": "selhqhdS6UNVhUsUj",
+                "name": "organisator",
+                "color": "greenBright"
+              }
+            ]
+          },
+          "id": "fldV4XFcrsCGfuPwF",
+          "name": "Kategorie"
+        },
+        {
+          "type": "richText",
+          "id": "fldgrS5itf5KaXEOO",
+          "name": "Bio"
+        },
+        {
+          "type": "url",
+          "id": "fldruBkN2ctd0KXdE",
+          "name": "FotoURL"
+        },
+        {
+          "type": "number",
+          "options": {
+            "precision": 0
+          },
+          "id": "fldFza64QDsjLkCG8",
+          "name": "Reihenfolge"
+        },
+        {
+          "type": "checkbox",
+          "options": {
+            "icon": "check",
+            "color": "greenBright"
+          },
+          "id": "fldYFzTzuzUHfuFHy",
+          "name": "Aktiv"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwQ3zXO8aqbkXYNO",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tbll4NoHGqCr7IBLp",
+      "name": "FAQ",
+      "description": "Häufig gestellte Fragen (Akkordeon auf /faq). CMS-Zusatz.",
+      "primaryFieldId": "fldo49XBh3xj88wg2",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fldo49XBh3xj88wg2",
+          "name": "Frage"
+        },
+        {
+          "type": "richText",
+          "id": "fldXSdbndDnuRRulX",
+          "name": "Antwort"
+        },
+        {
+          "type": "number",
+          "options": {
+            "precision": 0
+          },
+          "id": "fldEKwXcoQnk56Zhv",
+          "name": "Reihenfolge"
+        },
+        {
+          "type": "checkbox",
+          "options": {
+            "icon": "check",
+            "color": "greenBright"
+          },
+          "id": "fldwiNDJ7uGnvIdaJ",
+          "name": "Aktiv"
+        }
+      ],
+      "views": [
+        {
+          "id": "viw8cgCWJkvv6v6H1",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tbliijSCdg2BrqyCF",
+      "name": "Newsletter",
+      "description": "Newsletter-Abonnenten (aus Checkout Opt-In). Ticketing-Zusatz.",
+      "primaryFieldId": "fldZcHgpyhZgcdupF",
+      "fields": [
+        {
+          "type": "email",
+          "id": "fldZcHgpyhZgcdupF",
+          "name": "Email"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldnvVQjk45HLsOZl",
+          "name": "Vorname"
+        },
+        {
+          "type": "singleLineText",
+          "id": "fldekTtIlLNNYBi0z",
+          "name": "Nachname"
+        },
+        {
+          "type": "dateTime",
+          "options": {
+            "dateFormat": {
+              "name": "iso",
+              "format": "YYYY-MM-DD"
+            },
+            "timeFormat": {
+              "name": "24hour",
+              "format": "HH:mm"
+            },
+            "timeZone": "Europe/Zurich"
+          },
+          "id": "fldOtxyu7D9sHHzyF",
+          "name": "OptInDatum"
+        },
+        {
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "selAbzw9mRN1Sgj8m",
+                "name": "checkout",
+                "color": "greenBright"
+              },
+              {
+                "id": "selQSeKunde3DeUi6",
+                "name": "website",
+                "color": "cyanBright"
+              },
+              {
+                "id": "selD8qtxoOr3nQzus",
+                "name": "manuell",
+                "color": "grayBright"
+              }
+            ]
+          },
+          "id": "fldSMPo7Abefvpo6J",
+          "name": "Quelle"
+        },
+        {
+          "type": "checkbox",
+          "options": {
+            "icon": "check",
+            "color": "greenBright"
+          },
+          "id": "fldYBF645NreUSBgW",
+          "name": "Aktiv"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwoLsRZQwSkgQW8n",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tbl48wbfTF1Mdgr7d",
+      "name": "Produkte",
+      "description": "Merchandise-Produkte (v2, leer in v1). Ticketing-Zusatz.",
+      "primaryFieldId": "fldJkkW1G5ObM2iy7",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fldJkkW1G5ObM2iy7",
+          "name": "Name"
+        },
+        {
+          "type": "multilineText",
+          "id": "fldR2on95ilXe9GnT",
+          "name": "Beschreibung"
+        },
+        {
+          "type": "currency",
+          "options": {
+            "precision": 2,
+            "symbol": "CHF "
+          },
+          "id": "fldYFjuFzmtQ9zwmu",
+          "name": "Preis"
+        },
+        {
+          "type": "url",
+          "id": "fldA2fbCfhtQjyLxc",
+          "name": "BildURL"
+        },
+        {
+          "type": "number",
+          "options": {
+            "precision": 0
+          },
+          "id": "fldPURAGwFP4oR23Z",
+          "name": "Lagerbestand"
+        },
+        {
+          "type": "checkbox",
+          "options": {
+            "icon": "check",
+            "color": "greenBright"
+          },
+          "id": "fld4VqrkGoERtalGP",
+          "name": "Aktiv"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwfuSyNugTWcDWqy",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tbltUzsC08PxzfiwA",
+      "name": "Bestellungen",
+      "description": "Shop-Bestellungen (v2, leer in v1). Ticketing-Zusatz.",
+      "primaryFieldId": "fldbOtxgVQRqgvaFR",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fldbOtxgVQRqgvaFR",
+          "name": "Bestellnummer"
+        },
+        {
+          "type": "multilineText",
+          "id": "fldx6EZ8mhyR2ROTa",
+          "name": "ProdukteJSON"
+        },
+        {
+          "type": "currency",
+          "options": {
+            "precision": 2,
+            "symbol": "CHF "
+          },
+          "id": "fldt7j2TU1lnP0Jii",
+          "name": "Gesamtbetrag"
+        },
+        {
+          "type": "multilineText",
+          "id": "fld8VB612x5Ghe3gf",
+          "name": "LieferAdresse"
+        },
+        {
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "selPOOUfl7XnwlzDJ",
+                "name": "offen",
+                "color": "grayBright"
+              },
+              {
+                "id": "sel88eYcvChHdFIy0",
+                "name": "bezahlt",
+                "color": "cyanBright"
+              },
+              {
+                "id": "sel1RCSJ6LYzv9LU0",
+                "name": "versendet",
+                "color": "purpleBright"
+              },
+              {
+                "id": "selKFOpdQH8PkgaEG",
+                "name": "abgeschlossen",
+                "color": "greenBright"
+              },
+              {
+                "id": "selcAkBKwOAL3nsfK",
+                "name": "storniert",
+                "color": "redBright"
+              }
+            ]
+          },
+          "id": "fldIzhAJBUjQD4rJB",
+          "name": "Status"
+        },
+        {
+          "type": "dateTime",
+          "options": {
+            "dateFormat": {
+              "name": "iso",
+              "format": "YYYY-MM-DD"
+            },
+            "timeFormat": {
+              "name": "24hour",
+              "format": "HH:mm"
+            },
+            "timeZone": "Europe/Zurich"
+          },
+          "id": "fld10InFrJUI4eRcB",
+          "name": "ErstelltAm"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwVR5FyLH6W7eD58",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tbllnUEkJfafbXtOY",
+      "name": "Proben_Bestaetigung",
+      "description": "Zusagen/Absagen zu Proben pro Schauspieler. Brief Abschnitt 5.",
+      "primaryFieldId": "fldF9qOGbdTa4NQbL",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fldF9qOGbdTa4NQbL",
+          "name": "Label",
+          "description": "z.B. \"Probe X — Max Muster\""
+        },
+        {
+          "type": "singleSelect",
+          "options": {
+            "choices": [
+              {
+                "id": "selO6tdfg9nhf7z1C",
+                "name": "dabei",
+                "color": "greenBright"
+              },
+              {
+                "id": "sel6l79O6l6S8XLD7",
+                "name": "verhindert",
+                "color": "redBright"
+              }
+            ]
+          },
+          "id": "fldO1h6ZaMh6Amt83",
+          "name": "Status"
+        },
+        {
+          "type": "dateTime",
+          "options": {
+            "dateFormat": {
+              "name": "iso",
+              "format": "YYYY-MM-DD"
+            },
+            "timeFormat": {
+              "name": "24hour",
+              "format": "HH:mm"
+            },
+            "timeZone": "Europe/Zurich"
+          },
+          "id": "fldhemVkRLW8JEIYW",
+          "name": "ErstelltAm"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblg8i0xtPYfnLuQY",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldmNgDymksjwL5Gn"
+          },
+          "id": "fldPuPOpegpOMQWoU",
+          "name": "Probe"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblQpm3iHyXN3qCXB",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldYrVTsbdxkQCIFc"
+          },
+          "id": "flda6Dz6EyB26eCKn",
+          "name": "Schauspieler"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwyEhDzTTjh1t8K8",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    },
+    {
+      "id": "tbltttcs0NTp36oLX",
+      "name": "Rechtliche_Texte",
+      "description": "Impressum, Datenschutz, AGB, Stornierung. CMS-Zusatz.",
+      "primaryFieldId": "fldYPrgDAnTSokXtG",
+      "fields": [
+        {
+          "type": "singleLineText",
+          "id": "fldYPrgDAnTSokXtG",
+          "name": "Key",
+          "description": "impressum / datenschutz / agb / stornierung"
+        },
+        {
+          "type": "richText",
+          "id": "fld8qBXvden5kyhwb",
+          "name": "Inhalt"
+        },
+        {
+          "type": "dateTime",
+          "options": {
+            "dateFormat": {
+              "name": "iso",
+              "format": "YYYY-MM-DD"
+            },
+            "timeFormat": {
+              "name": "24hour",
+              "format": "HH:mm"
+            },
+            "timeZone": "Europe/Zurich"
+          },
+          "id": "fldWGtTUV2heo3AcV",
+          "name": "BearbeitetAm"
+        },
+        {
+          "type": "multipleRecordLinks",
+          "options": {
+            "linkedTableId": "tblGdX64GergUOKVa",
+            "isReversed": false,
+            "prefersSingleRecordLink": false,
+            "inverseLinkFieldId": "fldXMLMhVAzWLTNZC"
+          },
+          "id": "fldB1kadyKcV3p7BA",
+          "name": "BearbeitetVon"
+        }
+      ],
+      "views": [
+        {
+          "id": "viwztG3jkCU4oZJk1",
+          "name": "Grid view",
+          "type": "grid"
+        }
+      ]
+    }
+  ]
+}

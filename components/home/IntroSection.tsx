@@ -2,13 +2,24 @@ import { Container } from '@/components/ui/Container'
 import { Divider } from '@/components/ui/Divider'
 import { Heading } from '@/components/ui/Heading'
 import { Section } from '@/components/ui/Section'
-import { SHOW_TIMES } from '@/lib/content/static'
+
+type IntroProps = {
+  eyebrow: string
+  titel: string
+  text: string
+  einlass: string
+  einlassNote: string
+  beginn: string
+  beginnNote: string
+  dauer: string
+  dauerNote: string
+}
 
 /**
- * Einführungs-Sektion mit dem Ablauf des Abends (Einlass/Beginn/Dauer).
- * Zahlen stammen aus Brief Abschnitt 11.
+ * Einführungs-Sektion. Texte kommen aus der Seiteninhalt-Key-Value-Tabelle
+ * und werden von der Page via Props durchgereicht.
  */
-export function IntroSection() {
+export function IntroSection(props: IntroProps) {
   return (
     <Section tone="dark" spacing="md">
       <Container size="md">
@@ -16,23 +27,20 @@ export function IntroSection() {
           <Heading
             as="h2"
             size="lg"
-            eyebrow="Der Abend"
+            eyebrow={props.eyebrow}
             className="items-center"
           >
-            Dinner. Drama. Ein Mordfall.
+            {props.titel}
           </Heading>
           <Divider className="my-8" />
           <p className="mx-auto mb-12 max-w-2xl text-foreground/70">
-            Zwischen den Gängen entspinnt sich ein Theaterstück, an dessen Ende
-            ein Mord aufgeklärt werden will. Unsere Ensemble-Mitglieder
-            spielen direkt an Ihrem Tisch — Sie sind nicht nur Zuschauer,
-            sondern Teil des Abends.
+            {props.text}
           </p>
         </div>
         <dl className="grid gap-10 sm:grid-cols-3 sm:gap-6">
-          <InfoBlock label="Einlass" value={SHOW_TIMES.einlass} note="Empfang mit Apéro" />
-          <InfoBlock label="Beginn" value={SHOW_TIMES.beginn} note="Das Stück hebt an" />
-          <InfoBlock label="Dauer" value={SHOW_TIMES.dauer} note="Drei Gänge, drei Akte" />
+          <InfoBlock label="Einlass" value={props.einlass} note={props.einlassNote} />
+          <InfoBlock label="Beginn" value={props.beginn} note={props.beginnNote} />
+          <InfoBlock label="Dauer" value={props.dauer} note={props.dauerNote} />
         </dl>
       </Container>
     </Section>

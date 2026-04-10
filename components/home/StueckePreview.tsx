@@ -4,14 +4,16 @@ import { Container } from '@/components/ui/Container'
 import { Divider } from '@/components/ui/Divider'
 import { Heading } from '@/components/ui/Heading'
 import { Section } from '@/components/ui/Section'
-import { STUECKE } from '@/lib/content/static'
+import type { Stueck } from '@/lib/airtable/content'
 
 /**
- * Preview der sechs aktuellen Stücke. Jede Karte verlinkt auf die Stück-
- * Detailseite /stuecke/[slug] (Seite entsteht in Schritt 8).
+ * Preview der Stücke. Nimmt die Liste als Prop entgegen — die Page lädt
+ * aus Airtable und übergibt.
  */
-export function StueckePreview() {
-  const items = STUECKE.filter((s) => s.status === 'aktiv')
+export function StueckePreview({ stuecke }: { stuecke: Stueck[] }) {
+  if (stuecke.length === 0) {
+    return null
+  }
 
   return (
     <Section spacing="md">
@@ -20,7 +22,7 @@ export function StueckePreview() {
           <Heading
             as="h2"
             size="lg"
-            eyebrow="Sechs Stücke"
+            eyebrow={`${stuecke.length} Stücke`}
             className="items-center"
           >
             Das aktuelle Repertoire
@@ -29,7 +31,7 @@ export function StueckePreview() {
         </div>
 
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((stueck, index) => (
+          {stuecke.map((stueck, index) => (
             <li key={stueck.id}>
               <Link
                 href={`/stuecke/${stueck.slug}`}
@@ -42,6 +44,11 @@ export function StueckePreview() {
                   <h3 className="font-serif text-xl leading-snug text-foreground transition-colors group-hover:text-gold sm:text-2xl">
                     {stueck.titel}
                   </h3>
+                  {stueck.kurzbeschreibung ? (
+                    <p className="mt-3 line-clamp-3 text-sm text-foreground/70">
+                      {stueck.kurzbeschreibung}
+                    </p>
+                  ) : null}
                 </div>
                 <p className="mt-6 inline-flex items-center gap-2 font-sans text-sm text-foreground/60 transition-colors group-hover:text-gold">
                   Mehr erfahren
