@@ -1,0 +1,45 @@
+{
+  "name": "mordznacht",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "14.2.35",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "next-auth": "5.0.0-beta.30",
+    "@auth/core": "^0.37.2",
+    "airtable": "^0.12.2",
+    "zod": "^3.23.8",
+    "stripe": "^17.3.1",
+    "@stripe/stripe-js": "^4.9.0",
+    "@react-pdf/renderer": "^4.0.0",
+    "qrcode": "^1.5.4",
+    "resend": "^4.0.0",
+    "cloudinary": "^2.5.1",
+    "recharts": "^2.13.0",
+    "bcryptjs": "^2.4.3",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.5.4",
+    "date-fns": "^4.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "@types/node": "^22.7.5",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.1",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/qrcode": "^1.5.5",
+    "tailwindcss": "^3.4.14",
+    "postcss": "^8.4.47",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "14.2.35"
+  }
+}
