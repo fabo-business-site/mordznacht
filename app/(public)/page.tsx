@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { OrganizationJsonLd } from '@/components/seo/OrganizationJsonLd'
 import { HeroSection } from '@/components/home/HeroSection'
 import { IntroSection } from '@/components/home/IntroSection'
 import { StueckePreview } from '@/components/home/StueckePreview'
@@ -80,7 +79,6 @@ export default async function HomePage() {
 
   return (
     <>
-      <OrganizationJsonLd />
       <HeroSection
         eyebrow={get('startseite_hero_eyebrow', FALLBACK.heroEyebrow)}
         titel={get('startseite_hero_titel', FALLBACK.heroTitel)}

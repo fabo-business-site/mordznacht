@@ -6,6 +6,7 @@ import { PageHero } from '@/components/layout/PageHero'
 import { Section } from '@/components/ui/Section'
 import { Container } from '@/components/ui/Container'
 import { absoluteUrl, siteConfig } from '@/lib/seo/siteConfig'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 
 export const revalidate = 300
 
@@ -97,6 +98,13 @@ export default async function NewsDetailPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Start', path: '/' },
+          { name: 'News', path: '/news' },
+          { name: artikel.titel, path: `/news/${artikel.slug}` },
+        ]}
       />
 
       <PageHero

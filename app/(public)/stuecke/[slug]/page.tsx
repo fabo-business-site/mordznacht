@@ -7,6 +7,7 @@ import { Section } from '@/components/ui/Section'
 import { Container } from '@/components/ui/Container'
 import { Button } from '@/components/ui/Button'
 import { absoluteUrl, siteConfig } from '@/lib/seo/siteConfig'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 
 export const revalidate = 300
 
@@ -89,6 +90,13 @@ export default async function StueckDetailPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Start', path: '/' },
+          { name: 'Stücke', path: '/stuecke' },
+          { name: stueck.titel, path: `/stuecke/${stueck.slug}` },
+        ]}
       />
 
       <PageHero

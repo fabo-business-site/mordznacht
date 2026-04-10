@@ -7,6 +7,7 @@ import { Container } from '@/components/ui/Container'
 import { Button } from '@/components/ui/Button'
 import { getEventById } from '@/lib/airtable'
 import { absoluteUrl, siteConfig } from '@/lib/seo/siteConfig'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 
 export const revalidate = 120
 
@@ -91,6 +92,16 @@ export default async function EventDetailPage({ params }: Params) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Start', path: '/' },
+          { name: 'Tickets', path: '/tickets' },
+          {
+            name: event.stueckName ?? event.name,
+            path: `/tickets/${event.id}`,
+          },
+        ]}
       />
       <PageHero
         eyebrow={event.datum ? dateFmt.format(event.datum) : 'Termin folgt'}
