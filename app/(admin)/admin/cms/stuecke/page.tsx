@@ -31,7 +31,7 @@ export default async function AdminCmsStueckeListPage() {
         </Heading>
         <Link
           href="/admin/cms/stuecke/neu"
-          className="shrink-0 rounded-sm border border-gold/50 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/20"
+          className="shrink-0 rounded-sm border border-bordeaux-light/50 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/20"
         >
           + Neues Stück
         </Link>
@@ -43,9 +43,9 @@ export default async function AdminCmsStueckeListPage() {
           Noch keine Stücke angelegt.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-gold/15 bg-[#0c0c0c]">
+        <div className="overflow-x-auto rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c]">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-gold/10">
+            <thead className="border-b border-bordeaux-light/10">
               <tr className="font-sans text-xs uppercase tracking-wider text-foreground/50">
                 <th className="px-4 py-3">Titel</th>
                 <th className="px-4 py-3">Slug</th>
@@ -57,7 +57,7 @@ export default async function AdminCmsStueckeListPage() {
               {stuecke.map((s) => (
                 <tr
                   key={s.id}
-                  className="border-b border-gold/5 last:border-b-0 hover:bg-[#141414]"
+                  className="border-b border-bordeaux-light/5 last:border-b-0 hover:bg-[#141414]"
                 >
                   <td className="px-4 py-3 font-sans text-foreground">
                     {s.titel || '—'}

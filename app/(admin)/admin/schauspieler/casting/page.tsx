@@ -58,7 +58,7 @@ export default async function AdminCastingPage() {
       </Heading>
       <Divider className="my-8" align="left" />
 
-      <div className="mb-6 rounded-sm border border-gold/15 bg-gold/5 p-4 font-sans text-sm text-foreground/70">
+      <div className="mb-6 rounded-sm border border-bordeaux-light/15 bg-gold/5 p-4 font-sans text-sm text-foreground/70">
         Die detaillierte Event-Besetzung (welcher Schauspieler spielt welche
         Rolle) wird aktuell direkt in Airtable in der Tabelle{' '}
         <code className="text-bordeaux-light">Event_Besetzung</code> gepflegt. Diese
@@ -81,7 +81,7 @@ export default async function AdminCastingPage() {
           {events.map((e) => (
             <div
               key={e.id}
-              className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-5"
+              className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-5"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -98,11 +98,11 @@ export default async function AdminCastingPage() {
                     </div>
                   ) : null}
                 </div>
-                <span className="inline-block rounded-sm border border-gold/30 bg-gold/5 px-2 py-0.5 font-sans text-xs uppercase tracking-wider text-bordeaux-light">
+                <span className="inline-block rounded-sm border border-bordeaux-light/30 bg-gold/5 px-2 py-0.5 font-sans text-xs uppercase tracking-wider text-bordeaux-light">
                   {e.status}
                 </span>
               </div>
-              <div className="mt-4 flex items-center justify-between border-t border-gold/10 pt-3">
+              <div className="mt-4 flex items-center justify-between border-t border-bordeaux-light/10 pt-3">
                 <span className="font-sans text-xs text-foreground/50">
                   Restaurant: {e.restaurantName ?? '—'}
                 </span>

@@ -157,7 +157,7 @@ export function CheckoutForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-6 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6 sm:p-8"
+      className="flex flex-col gap-6 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6 sm:p-8"
     >
       {globalError ? (
         <div
@@ -168,7 +168,7 @@ export function CheckoutForm({
         </div>
       ) : null}
 
-      <div className="rounded-sm border border-gold/20 bg-[#101010] p-4">
+      <div className="rounded-sm border border-bordeaux-light/20 bg-[#101010] p-4">
         <p className="font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
           Buchung für
         </p>
@@ -244,7 +244,7 @@ export function CheckoutForm({
         />
       </FormField>
 
-      <fieldset className="grid gap-4 rounded-sm border border-gold/15 p-4 sm:grid-cols-3">
+      <fieldset className="grid gap-4 rounded-sm border border-bordeaux-light/15 p-4 sm:grid-cols-3">
         <legend className="px-2 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
           Menü-Verteilung
         </legend>
@@ -292,7 +292,7 @@ export function CheckoutForm({
             onChange={(e) => setAllergieNotiz(e.target.value)}
             rows={3}
             maxLength={2000}
-            className="w-full rounded-sm border border-gold/20 bg-[#0c0c0c] px-4 py-3 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="w-full rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-4 py-3 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           />
         </FormField>
       ) : null}
@@ -312,7 +312,7 @@ export function CheckoutForm({
             type="button"
             onClick={pruefeGutschein}
             disabled={gutschein.state === 'pending' || !gutscheinCode.trim()}
-            className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-gold/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10 disabled:opacity-50"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-bordeaux-light/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10 disabled:opacity-50"
           >
             {gutschein.state === 'pending' ? 'Prüfe …' : 'Prüfen'}
           </button>
@@ -329,7 +329,7 @@ export function CheckoutForm({
         ) : null}
       </FormField>
 
-      <fieldset className="grid gap-3 rounded-sm border border-gold/15 p-4">
+      <fieldset className="grid gap-3 rounded-sm border border-bordeaux-light/15 p-4">
         <legend className="px-2 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
           Zahlungsmethode
         </legend>
@@ -363,7 +363,7 @@ export function CheckoutForm({
         </label>
       </fieldset>
 
-      <div className="rounded-sm border border-gold/20 bg-[#101010] p-4 font-sans text-sm">
+      <div className="rounded-sm border border-bordeaux-light/20 bg-[#101010] p-4 font-sans text-sm">
         <div className="flex items-center justify-between text-foreground/80">
           <span>Tickets ({n} × {chf(preisProPerson)})</span>
           <span>{chf(gesamtpreis)}</span>
@@ -374,7 +374,7 @@ export function CheckoutForm({
             <span>− {chf(abzug)}</span>
           </div>
         ) : null}
-        <div className="mt-2 flex items-center justify-between border-t border-gold/15 pt-2 text-base font-medium text-foreground">
+        <div className="mt-2 flex items-center justify-between border-t border-bordeaux-light/15 pt-2 text-base font-medium text-foreground">
           <span>Total</span>
           <span>{chf(endbetrag)}</span>
         </div>

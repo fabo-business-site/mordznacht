@@ -51,7 +51,7 @@ export function ProbeBestaetigenButtons({ probeId, initialStatus }: Props) {
           className={`rounded-sm border px-3 py-1 font-sans text-xs uppercase tracking-wider transition ${
             status === 'dabei'
               ? 'border-green-500/60 bg-green-900/30 text-green-200'
-              : 'border-gold/20 text-foreground/70 hover:border-green-500/40 hover:text-green-200'
+              : 'border-bordeaux-light/20 text-foreground/70 hover:border-green-500/40 hover:text-green-200'
           }`}
         >
           ✓ Dabei
@@ -63,7 +63,7 @@ export function ProbeBestaetigenButtons({ probeId, initialStatus }: Props) {
           className={`rounded-sm border px-3 py-1 font-sans text-xs uppercase tracking-wider transition ${
             status === 'verhindert'
               ? 'border-bordeaux-light/60 bg-bordeaux/20 text-bordeaux-light'
-              : 'border-gold/20 text-foreground/70 hover:border-bordeaux-light/40 hover:text-bordeaux-light'
+              : 'border-bordeaux-light/20 text-foreground/70 hover:border-bordeaux-light/40 hover:text-bordeaux-light'
           }`}
         >
           ✗ Verhindert

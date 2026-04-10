@@ -64,7 +64,7 @@ export default async function BewertungenPage() {
       {stats.anzahl > 0 ? (
         <Section tone="default" spacing="sm" aria-labelledby="bewertungen-stats">
           <Container size="md">
-            <div className="grid gap-6 rounded-2xl border border-gold/20 bg-[#0c0c0c] p-8 text-center sm:grid-cols-3">
+            <div className="grid gap-6 rounded-2xl border border-bordeaux-light/20 bg-[#0c0c0c] p-8 text-center sm:grid-cols-3">
               <div>
                 <div className="font-serif text-4xl text-bordeaux-light">
                   {stats.durchschnitt.toFixed(1)}
@@ -100,7 +100,7 @@ export default async function BewertungenPage() {
             Bewertungen
           </h2>
           {bewertungen.length === 0 ? (
-            <div className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-8 text-center">
+            <div className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-8 text-center">
               <p className="font-serif text-xl text-foreground">
                 Noch keine öffentlichen Bewertungen.
               </p>
@@ -118,7 +118,7 @@ export default async function BewertungenPage() {
               {bewertungen.map((b) => (
                 <li
                   key={b.id}
-                  className="flex flex-col gap-3 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6"
+                  className="flex flex-col gap-3 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <Stars value={b.durchschnitt} />
@@ -134,7 +134,7 @@ export default async function BewertungenPage() {
                   <div className="mt-auto font-serif text-sm text-bordeaux-light">
                     — {b.oeffentlicherName ?? 'Anonym'}
                   </div>
-                  <div className="grid grid-cols-4 gap-2 border-t border-gold/10 pt-3 font-sans text-xs text-foreground/60">
+                  <div className="grid grid-cols-4 gap-2 border-t border-bordeaux-light/10 pt-3 font-sans text-xs text-foreground/60">
                     <div className="text-center">
                       <div className="text-bordeaux-light">{b.sterneShow}</div>
                       <div>Show</div>

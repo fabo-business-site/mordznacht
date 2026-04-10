@@ -72,7 +72,7 @@ export default async function AdminUmfragenPage() {
             <Link
               key={u.id}
               href={`/admin/schauspieler/umfragen/${u.id}`}
-              className="block rounded-2xl border border-gold/15 bg-[#0c0c0c] p-5 transition-colors hover:border-gold/40"
+              className="block rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-5 transition-colors hover:border-bordeaux-light/40"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">

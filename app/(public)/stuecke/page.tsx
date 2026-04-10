@@ -47,7 +47,7 @@ export default async function StueckeListePage() {
                 <li key={stueck.id}>
                   <Link
                     href={`/stuecke/${stueck.slug}`}
-                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gold/15 bg-[#0c0c0c] transition hover:border-gold/40 hover:shadow-[0_8px_32px_rgba(201,168,76,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] transition hover:border-bordeaux-light/40 hover:shadow-[0_8px_32px_rgba(201,168,76,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
                   >
                     {stueck.bildUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element

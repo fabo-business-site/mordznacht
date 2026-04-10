@@ -54,8 +54,8 @@ function StarRow({
               onClick={() => onChange(n)}
               className={`h-11 w-11 rounded-sm border text-2xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                 active
-                  ? 'border-gold bg-gold/10 text-bordeaux-light'
-                  : 'border-gold/20 text-foreground/40 hover:text-bordeaux-light/70'
+                  ? 'border-bordeaux-light bg-gold/10 text-bordeaux-light'
+                  : 'border-bordeaux-light/20 text-foreground/40 hover:text-bordeaux-light/70'
               }`}
             >
               {active ? '★' : '☆'}
@@ -145,7 +145,7 @@ export function BewertungForm({ eventId, buchungId, quelle = 'qr_code' }: Props)
     return (
       <div
         role="status"
-        className="rounded-2xl border border-gold/30 bg-[#0c0c0c] p-8 text-center"
+        className="rounded-2xl border border-bordeaux-light/30 bg-[#0c0c0c] p-8 text-center"
       >
         <h2 className="mb-3 font-serif text-2xl text-bordeaux-light">
           Danke für deine Bewertung!
@@ -162,7 +162,7 @@ export function BewertungForm({ eventId, buchungId, quelle = 'qr_code' }: Props)
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-6 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6 sm:p-8"
+      className="flex flex-col gap-6 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6 sm:p-8"
     >
       {globalError ? (
         <div
@@ -208,7 +208,7 @@ export function BewertungForm({ eventId, buchungId, quelle = 'qr_code' }: Props)
                 | 'nein',
             )
           }
-          className="w-full min-h-[48px] rounded-sm border border-gold/20 bg-[#0c0c0c] px-4 py-2 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="w-full min-h-[48px] rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-4 py-2 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
           <option value="">— optional —</option>
           <option value="ja_definitiv">Ja, definitiv</option>
@@ -229,7 +229,7 @@ export function BewertungForm({ eventId, buchungId, quelle = 'qr_code' }: Props)
           onChange={(e) => setKommentar(e.target.value)}
           rows={5}
           maxLength={2000}
-          className="w-full rounded-sm border border-gold/20 bg-[#0c0c0c] px-4 py-3 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="w-full rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-4 py-3 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         />
       </FormField>
 

@@ -96,7 +96,7 @@ export default async function SchauspielerDashboardPage() {
               return (
                 <li
                   key={p.id}
-                  className="flex items-center justify-between rounded-sm border border-gold/15 bg-[#0c0c0c] px-4 py-3 font-sans text-sm"
+                  className="flex items-center justify-between rounded-sm border border-bordeaux-light/15 bg-[#0c0c0c] px-4 py-3 font-sans text-sm"
                 >
                   <div>
                     <div className="text-foreground">{p.titel || 'Probe'}</div>
@@ -143,7 +143,7 @@ function KpiCard({
   return (
     <Link
       href={href}
-      className="block rounded-2xl border border-gold/15 bg-[#0c0c0c] p-5 transition hover:border-gold/40"
+      className="block rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-5 transition hover:border-bordeaux-light/40"
     >
       <div className="font-sans text-xs uppercase tracking-wider text-foreground/60">
         {label}

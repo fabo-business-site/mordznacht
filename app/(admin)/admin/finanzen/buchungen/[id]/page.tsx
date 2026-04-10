@@ -41,7 +41,7 @@ function fmtCHF(n: number): string {
 
 function statusBadge(status: BuchungStatus) {
   const toneMap: Record<BuchungStatus, string> = {
-    Reserviert: 'border-gold/40 bg-gold/10 text-bordeaux-light',
+    Reserviert: 'border-bordeaux-light/40 bg-gold/10 text-bordeaux-light',
     Bezahlt: 'border-green-600/40 bg-green-900/20 text-green-300',
     Storniert: 'border-bordeaux-light/40 bg-bordeaux/10 text-bordeaux-light',
     Abgelaufen: 'border-foreground/20 bg-foreground/5 text-foreground/50',
@@ -57,7 +57,7 @@ function statusBadge(status: BuchungStatus) {
 
 function DataRow({ label, value }: { label: string; value: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-1 border-b border-gold/10 py-3 last:border-0 sm:flex-row sm:items-center sm:gap-4">
+    <div className="flex flex-col gap-1 border-b border-bordeaux-light/10 py-3 last:border-0 sm:flex-row sm:items-center sm:gap-4">
       <div className="w-48 flex-shrink-0 font-sans text-xs uppercase tracking-wider text-foreground/50">
         {label}
       </div>
@@ -102,7 +102,7 @@ export default async function AdminBuchungDetailPage({
       <Divider className="my-8" align="left" />
 
       <div className="grid gap-6 lg:grid-cols-[2fr,1fr]">
-        <div className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6">
+        <div className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6">
           <h2 className="font-serif text-xl text-foreground">Details</h2>
           <div className="mt-4">
             <DataRow label="Event" value={buchung.eventName ?? '—'} />

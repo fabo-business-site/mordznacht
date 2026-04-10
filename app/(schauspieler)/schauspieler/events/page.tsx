@@ -79,7 +79,7 @@ export default async function MeineEventsPage() {
           {rows.map((r) => (
             <li
               key={r.besId}
-              className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-4 font-sans text-sm"
+              className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-4 font-sans text-sm"
             >
               <div className="font-display text-lg text-foreground">
                 {r.event?.name ?? r.label ?? 'Event'}

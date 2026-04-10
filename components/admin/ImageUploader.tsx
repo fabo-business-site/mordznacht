@@ -97,7 +97,7 @@ export function ImageUploader(props: Props) {
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={uploading || props.disabled}
-          className="inline-flex min-h-[36px] items-center justify-center rounded-sm border border-gold/40 px-4 font-sans text-xs uppercase tracking-[0.15em] text-bordeaux-light transition-colors hover:bg-gold/10 disabled:opacity-50"
+          className="inline-flex min-h-[36px] items-center justify-center rounded-sm border border-bordeaux-light/40 px-4 font-sans text-xs uppercase tracking-[0.15em] text-bordeaux-light transition-colors hover:bg-gold/10 disabled:opacity-50"
         >
           {uploading ? 'Lädt…' : 'Bild hochladen'}
         </button>
@@ -122,7 +122,7 @@ export function ImageUploader(props: Props) {
             <img
               src={props.value}
               alt="Vorschau"
-              className="h-32 w-auto rounded-sm border border-gold/20 bg-black object-contain"
+              className="h-32 w-auto rounded-sm border border-bordeaux-light/20 bg-black object-contain"
             />
             <button
               type="button"
@@ -143,7 +143,7 @@ export function ImageUploader(props: Props) {
           {props.value.map((url, idx) => (
             <li
               key={`${url}-${idx}`}
-              className="relative overflow-hidden rounded-sm border border-gold/20 bg-black"
+              className="relative overflow-hidden rounded-sm border border-bordeaux-light/20 bg-black"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

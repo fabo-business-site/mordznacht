@@ -45,7 +45,7 @@
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-sm border border-gold px-6 py-3 font-sans font-medium text-bordeaux-light transition hover:bg-gold hover:text-background focus:outline-none focus:ring-2 focus:ring-gold;
+    @apply inline-flex items-center justify-center rounded-sm border border-bordeaux-light px-6 py-3 font-sans font-medium text-bordeaux-light transition hover:bg-gold hover:text-background focus:outline-none focus:ring-2 focus:ring-gold;
   }
 
   .container-page {

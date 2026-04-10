@@ -28,7 +28,7 @@ function fmtDatum(d: Date | null): string {
 
 function roleBadge(role: string) {
   const toneMap: Record<string, string> = {
-    super_admin: 'border-gold/50 bg-gold/10 text-bordeaux-light',
+    super_admin: 'border-bordeaux-light/50 bg-gold/10 text-bordeaux-light',
     admin_event: 'border-green-600/40 bg-green-900/20 text-green-300',
     admin_finanzen: 'border-green-600/40 bg-green-900/20 text-green-300',
     admin_schauspieler: 'border-green-600/40 bg-green-900/20 text-green-300',
@@ -86,9 +86,9 @@ export default async function AdminUsersPage() {
           Noch keine User vorhanden.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-gold/15 bg-[#0c0c0c]">
+        <div className="overflow-x-auto rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c]">
           <table className="w-full min-w-[760px] text-left font-sans text-sm">
-            <thead className="border-b border-gold/15 text-xs uppercase tracking-wider text-foreground/60">
+            <thead className="border-b border-bordeaux-light/15 text-xs uppercase tracking-wider text-foreground/60">
               <tr>
                 <th className="px-4 py-3">Email</th>
                 <th className="px-4 py-3">Name</th>
@@ -100,7 +100,7 @@ export default async function AdminUsersPage() {
             </thead>
             <tbody>
               {users.map((u) => (
-                <tr key={u.id} className="border-b border-gold/10 last:border-0">
+                <tr key={u.id} className="border-b border-bordeaux-light/10 last:border-0">
                   <td className="px-4 py-3 font-mono text-xs text-foreground">
                     {u.email}
                   </td>

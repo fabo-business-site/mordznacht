@@ -40,7 +40,7 @@ export function EventsPreview({ events = [] }: { events?: EventItem[] }) {
         </div>
 
         {events.length === 0 ? (
-          <div className="mx-auto max-w-2xl border border-gold/15 bg-[#0c0c0c] px-6 py-10 text-center">
+          <div className="mx-auto max-w-2xl border border-bordeaux-light/15 bg-[#0c0c0c] px-6 py-10 text-center">
             <p className="mb-3 font-serif text-xl text-bordeaux-light">
               Neue Termine in Vorbereitung
             </p>
@@ -63,7 +63,7 @@ export function EventsPreview({ events = [] }: { events?: EventItem[] }) {
             {events.map((event) => (
               <li
                 key={event.id}
-                className="flex h-full flex-col border border-gold/15 bg-[#0c0c0c] p-6"
+                className="flex h-full flex-col border border-bordeaux-light/15 bg-[#0c0c0c] p-6"
               >
                 <p className="font-sans text-xs uppercase tracking-[0.25em] text-bordeaux-light">
                   {event.datum} · {event.uhrzeit}

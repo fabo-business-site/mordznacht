@@ -11,7 +11,7 @@ import { HeaderDesktopNav } from './HeaderDesktopNav'
  */
 export function Header() {
   return (
-    <header className="sticky top-0 z-30 border-b border-gold/10 bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-bordeaux-light/10 bg-background/85 backdrop-blur-md">
       <Container size="xl">
         <div className="flex h-16 items-center justify-between gap-4 sm:h-20">
           {/* Logo */}
@@ -31,7 +31,7 @@ export function Header() {
           <div className="hidden lg:flex">
             <Link
               href="/login"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-gold/60 px-5 font-sans text-sm font-medium text-bordeaux-light transition hover:bg-gold hover:text-background focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-bordeaux-light/60 px-5 font-sans text-sm font-medium text-bordeaux-light transition hover:bg-gold hover:text-background focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               Anmelden
             </Link>

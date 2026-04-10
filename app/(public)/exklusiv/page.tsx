@@ -69,7 +69,7 @@ export default function ExklusivPage() {
             {HIGHLIGHTS.map((h) => (
               <li
                 key={h.titel}
-                className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6"
+                className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6"
               >
                 <h3 className="mb-2 font-serif text-xl text-bordeaux-light">{h.titel}</h3>
                 <p className="font-sans text-sm leading-relaxed text-foreground/80">

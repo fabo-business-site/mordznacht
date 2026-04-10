@@ -176,7 +176,7 @@ export function EinstellungenForm({
       {SECTIONS.map((section) => (
         <section
           key={section.title}
-          className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-5"
+          className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-5"
         >
           <h2 className="mb-4 font-display text-xl text-foreground">
             {section.title}
@@ -190,7 +190,7 @@ export function EinstellungenForm({
                 return (
                   <label
                     key={key}
-                    className="flex items-start gap-3 rounded-sm border border-gold/10 bg-[#141414] px-3 py-2 text-sm"
+                    className="flex items-start gap-3 rounded-sm border border-bordeaux-light/10 bg-[#141414] px-3 py-2 text-sm"
                   >
                     <input
                       type="checkbox"
@@ -229,7 +229,7 @@ export function EinstellungenForm({
                     min={meta.min}
                     value={values[key] ?? ''}
                     onChange={(e) => setValue(key, e.target.value)}
-                    className="w-full rounded-sm border border-gold/20 bg-[#141414] px-3 py-2 font-mono text-sm text-foreground focus:border-gold/50 focus:outline-none"
+                    className="w-full rounded-sm border border-bordeaux-light/20 bg-[#141414] px-3 py-2 font-mono text-sm text-foreground focus:border-bordeaux-light/50 focus:outline-none"
                   />
                   {meta.hint ? (
                     <span className="font-sans text-xs text-foreground/40">
@@ -261,7 +261,7 @@ export function EinstellungenForm({
         <button
           type="submit"
           disabled={pending}
-          className="rounded-sm border border-gold/50 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/20 disabled:opacity-50"
+          className="rounded-sm border border-bordeaux-light/50 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/20 disabled:opacity-50"
         >
           {pending ? 'Speichert …' : 'Einstellungen speichern'}
         </button>

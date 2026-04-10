@@ -93,7 +93,7 @@ export function KontaktForm() {
     return (
       <div
         role="status"
-        className="rounded-2xl border border-gold/30 bg-[#0c0c0c] p-8 text-center"
+        className="rounded-2xl border border-bordeaux-light/30 bg-[#0c0c0c] p-8 text-center"
       >
         <h2 className="mb-3 font-serif text-2xl text-bordeaux-light">
           Vielen Dank für deine Nachricht!
@@ -110,7 +110,7 @@ export function KontaktForm() {
       id="kontakt-formular"
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-6 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6 sm:p-8"
+      className="flex flex-col gap-6 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6 sm:p-8"
     >
       {globalError ? (
         <div
@@ -128,7 +128,7 @@ export function KontaktForm() {
           onChange={(e) =>
             setAnrede(e.target.value as '' | 'Herr' | 'Frau' | 'Divers')
           }
-          className="w-full min-h-[48px] rounded-sm border border-gold/20 bg-[#0c0c0c] px-4 py-2 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="w-full min-h-[48px] rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-4 py-2 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
           <option value="">— optional —</option>
           <option value="Herr">Herr</option>
@@ -190,7 +190,7 @@ export function KontaktForm() {
           onChange={(e) =>
             setBetreff(e.target.value as (typeof BETREFF_OPTIONEN)[number])
           }
-          className="w-full min-h-[48px] rounded-sm border border-gold/20 bg-[#0c0c0c] px-4 py-2 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="w-full min-h-[48px] rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-4 py-2 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
           {BETREFF_OPTIONEN.map((b) => (
             <option key={b} value={b}>
@@ -217,7 +217,7 @@ export function KontaktForm() {
           className={`w-full rounded-sm border bg-[#0c0c0c] px-4 py-3 font-sans text-base text-foreground placeholder:text-foreground/40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
             errors.nachricht
               ? 'border-bordeaux-light'
-              : 'border-gold/20 focus:border-gold/60'
+              : 'border-bordeaux-light/20 focus:border-bordeaux-light/60'
           }`}
         />
       </FormField>

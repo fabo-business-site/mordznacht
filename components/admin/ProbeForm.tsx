@@ -138,7 +138,7 @@ export function ProbeForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-6 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6 sm:p-8"
+      className="flex flex-col gap-6 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6 sm:p-8"
     >
       {globalError ? (
         <div
@@ -208,7 +208,7 @@ export function ProbeForm({
           id="p-stueck"
           value={values.stueckId}
           onChange={(e) => set('stueckId', e.target.value)}
-          className="w-full min-h-[48px] rounded-sm border border-gold/20 bg-[#0c0c0c] px-4 py-2 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="w-full min-h-[48px] rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-4 py-2 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
           <option value="">— kein Stück —</option>
           {stuecke.map((s) => (
@@ -230,7 +230,7 @@ export function ProbeForm({
           onChange={(e) => set('notizen', e.target.value)}
           rows={5}
           maxLength={2000}
-          className="w-full rounded-sm border border-gold/20 bg-[#0c0c0c] px-4 py-3 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="w-full rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-4 py-3 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         />
       </FormField>
 

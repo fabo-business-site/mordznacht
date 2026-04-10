@@ -117,7 +117,7 @@ export default async function StueckDetailPage({
       {stueck.bildUrl ? (
         <Section tone="dark" spacing="sm">
           <Container size="lg">
-            <div className="overflow-hidden rounded-2xl border border-gold/15">
+            <div className="overflow-hidden rounded-2xl border border-bordeaux-light/15">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={stueck.bildUrl}
@@ -154,7 +154,7 @@ export default async function StueckDetailPage({
                 {stueck.galerieBilder.map((url, i) => (
                   <li
                     key={i}
-                    className="overflow-hidden rounded-xl border border-gold/10"
+                    className="overflow-hidden rounded-xl border border-bordeaux-light/10"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -169,7 +169,7 @@ export default async function StueckDetailPage({
             </div>
           ) : null}
 
-          <div className="mt-14 flex flex-wrap items-center gap-4 border-t border-gold/10 pt-8">
+          <div className="mt-14 flex flex-wrap items-center gap-4 border-t border-bordeaux-light/10 pt-8">
             <Button href="/tickets" variant="primary">
               Jetzt Tickets sichern
             </Button>

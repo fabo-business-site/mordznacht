@@ -32,7 +32,7 @@ export function HeaderDesktopNav({ items }: { items: NavItem[] }) {
               >
                 <span>{item.label}</span>
                 {item.badge ? (
-                  <span className="inline-flex items-center rounded-sm border border-gold/40 px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-bordeaux-light/90">
+                  <span className="inline-flex items-center rounded-sm border border-bordeaux-light/40 px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-bordeaux-light/90">
                     {item.badge}
                   </span>
                 ) : null}

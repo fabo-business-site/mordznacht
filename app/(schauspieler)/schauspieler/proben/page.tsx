@@ -70,7 +70,7 @@ export default async function SchauspielerProbenPage() {
             return (
               <li
                 key={p.id}
-                className="flex flex-col gap-3 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-4 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-3 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-4 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
                   <div className="font-display text-lg text-foreground">

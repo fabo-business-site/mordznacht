@@ -38,7 +38,7 @@ const sizeClasses: Record<Size, string> = {
 const variantClasses: Record<Variant, string> = {
   primary: 'bg-bordeaux text-foreground hover:bg-bordeaux-light',
   secondary:
-    'border border-gold text-bordeaux-light hover:bg-gold hover:text-background',
+    'border border-bordeaux-light text-bordeaux-light hover:bg-gold hover:text-background',
   ghost: 'text-foreground/90 hover:text-bordeaux-light',
 }
 

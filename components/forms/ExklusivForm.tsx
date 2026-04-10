@@ -119,7 +119,7 @@ export function ExklusivForm() {
     return (
       <div
         role="status"
-        className="rounded-2xl border border-gold/30 bg-[#0c0c0c] p-8 text-center"
+        className="rounded-2xl border border-bordeaux-light/30 bg-[#0c0c0c] p-8 text-center"
       >
         <h2 className="mb-3 font-serif text-2xl text-bordeaux-light">
           Anfrage erhalten!
@@ -137,7 +137,7 @@ export function ExklusivForm() {
       id="exklusiv-formular"
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-6 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6 sm:p-8"
+      className="flex flex-col gap-6 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6 sm:p-8"
     >
       {globalError ? (
         <div
@@ -210,7 +210,7 @@ export function ExklusivForm() {
           id="e-anlass"
           value={anlass}
           onChange={(ev) => setAnlass(ev.target.value as (typeof ANLASS)[number])}
-          className="w-full min-h-[48px] rounded-sm border border-gold/20 bg-[#0c0c0c] px-4 py-2 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="w-full min-h-[48px] rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-4 py-2 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
           {ANLASS.map((a) => (
             <option key={a} value={a}>
@@ -286,7 +286,7 @@ export function ExklusivForm() {
           id="e-budget"
           value={budget}
           onChange={(ev) => setBudget(ev.target.value as (typeof BUDGET)[number] | '')}
-          className="w-full min-h-[48px] rounded-sm border border-gold/20 bg-[#0c0c0c] px-4 py-2 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="w-full min-h-[48px] rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-4 py-2 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
           <option value="">— optional —</option>
           {BUDGET.map((b) => (
@@ -304,7 +304,7 @@ export function ExklusivForm() {
           onChange={(ev) => setWuensche(ev.target.value)}
           rows={4}
           maxLength={2000}
-          className="w-full rounded-sm border border-gold/20 bg-[#0c0c0c] px-4 py-3 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="w-full rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-4 py-3 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         />
       </FormField>
 
@@ -313,7 +313,7 @@ export function ExklusivForm() {
           id="e-quelle"
           value={quelle}
           onChange={(ev) => setQuelle(ev.target.value as (typeof QUELLEN)[number] | '')}
-          className="w-full min-h-[48px] rounded-sm border border-gold/20 bg-[#0c0c0c] px-4 py-2 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="w-full min-h-[48px] rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-4 py-2 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
           <option value="">— optional —</option>
           {QUELLEN.map((q) => (

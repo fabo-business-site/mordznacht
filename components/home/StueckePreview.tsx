@@ -35,7 +35,7 @@ export function StueckePreview({ stuecke }: { stuecke: Stueck[] }) {
             <li key={stueck.id}>
               <Link
                 href={`/stuecke/${stueck.slug}`}
-                className="group flex h-full flex-col justify-between border border-gold/15 bg-[#0c0c0c] p-6 transition-colors hover:border-gold/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="group flex h-full flex-col justify-between border border-bordeaux-light/15 bg-[#0c0c0c] p-6 transition-colors hover:border-bordeaux-light/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 <div>
                   <p className="mb-4 font-sans text-xs uppercase tracking-[0.25em] text-bordeaux-light/70">

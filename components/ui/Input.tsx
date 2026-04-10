@@ -22,7 +22,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         'disabled:cursor-not-allowed disabled:opacity-50',
         error
           ? 'border-bordeaux-light focus:border-bordeaux-light'
-          : 'border-gold/20 focus:border-gold/60',
+          : 'border-bordeaux-light/20 focus:border-bordeaux-light/60',
         className,
       )}
       {...props}

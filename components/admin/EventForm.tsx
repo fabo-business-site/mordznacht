@@ -181,7 +181,7 @@ export function EventForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-6 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6 sm:p-8"
+      className="flex flex-col gap-6 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6 sm:p-8"
     >
       {globalError ? (
         <div
@@ -224,7 +224,7 @@ export function EventForm({
             onChange={(e) =>
               set('restaurantId', e.target.value === '' ? null : e.target.value)
             }
-            className="w-full rounded-sm border border-gold/20 bg-[#0c0c0c] px-4 py-3 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="w-full rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-4 py-3 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             <option value="">— kein Restaurant zugeordnet —</option>
             {restaurants.map((r) => (
@@ -238,7 +238,7 @@ export function EventForm({
             href="/admin/restaurants/neu"
             target="_blank"
             rel="noopener"
-            className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-gold/40 px-4 font-sans text-xs uppercase tracking-[0.15em] text-bordeaux-light transition-colors hover:bg-gold/10"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-bordeaux-light/40 px-4 font-sans text-xs uppercase tracking-[0.15em] text-bordeaux-light transition-colors hover:bg-gold/10"
           >
             + Neues Restaurant
           </a>
@@ -346,7 +346,7 @@ export function EventForm({
             onChange={(e) =>
               set('status', e.target.value as EventFormValues['status'])
             }
-            className="w-full rounded-sm border border-gold/20 bg-[#0c0c0c] px-4 py-3 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="w-full rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-4 py-3 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             {STATUS_OPTIONS.map((s) => (
               <option key={s} value={s}>
@@ -398,7 +398,7 @@ export function EventForm({
           onChange={(e) => set('notizen', e.target.value)}
           rows={4}
           maxLength={1000}
-          className="w-full rounded-sm border border-gold/20 bg-[#0c0c0c] px-4 py-3 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="w-full rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-4 py-3 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         />
       </FormField>
 

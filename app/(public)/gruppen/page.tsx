@@ -62,7 +62,7 @@ export default function GruppenPage() {
             {VORTEILE.map((v) => (
               <li
                 key={v.titel}
-                className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6"
+                className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6"
               >
                 <h3 className="mb-2 font-serif text-xl text-bordeaux-light">{v.titel}</h3>
                 <p className="font-sans text-sm leading-relaxed text-foreground/80">
@@ -91,7 +91,7 @@ export default function GruppenPage() {
 
       <Section tone="default" spacing="sm" aria-labelledby="gruppen-exklusiv">
         <Container size="md">
-          <div className="rounded-2xl border border-gold/30 bg-[#0c0c0c] p-8 text-center">
+          <div className="rounded-2xl border border-bordeaux-light/30 bg-[#0c0c0c] p-8 text-center">
             <h2
               id="gruppen-exklusiv"
               className="mb-3 font-sans text-xs uppercase tracking-[0.3em] text-bordeaux-light"
@@ -107,7 +107,7 @@ export default function GruppenPage() {
             </p>
             <Link
               href="/exklusiv"
-              className="inline-flex items-center gap-2 rounded-sm border border-gold/40 px-6 py-3 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10"
+              className="inline-flex items-center gap-2 rounded-sm border border-bordeaux-light/40 px-6 py-3 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10"
             >
               Mehr erfahren <span aria-hidden="true">→</span>
             </Link>

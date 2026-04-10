@@ -67,7 +67,7 @@ export function NewUserForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex max-w-2xl flex-col gap-5 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-5"
+      className="flex max-w-2xl flex-col gap-5 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-5"
     >
       <Field id="email" label="Email" error={fieldErrors.email}>
         <input
@@ -76,7 +76,7 @@ export function NewUserForm() {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-sm border border-gold/20 bg-[#141414] px-3 py-2 font-mono text-sm text-foreground focus:border-gold/50 focus:outline-none"
+          className="w-full rounded-sm border border-bordeaux-light/20 bg-[#141414] px-3 py-2 font-mono text-sm text-foreground focus:border-bordeaux-light/50 focus:outline-none"
         />
       </Field>
 
@@ -87,7 +87,7 @@ export function NewUserForm() {
             type="text"
             value={vorname}
             onChange={(e) => setVorname(e.target.value)}
-            className="w-full rounded-sm border border-gold/20 bg-[#141414] px-3 py-2 font-sans text-sm text-foreground focus:border-gold/50 focus:outline-none"
+            className="w-full rounded-sm border border-bordeaux-light/20 bg-[#141414] px-3 py-2 font-sans text-sm text-foreground focus:border-bordeaux-light/50 focus:outline-none"
           />
         </Field>
         <Field id="nachname" label="Nachname" error={fieldErrors.nachname}>
@@ -96,7 +96,7 @@ export function NewUserForm() {
             type="text"
             value={nachname}
             onChange={(e) => setNachname(e.target.value)}
-            className="w-full rounded-sm border border-gold/20 bg-[#141414] px-3 py-2 font-sans text-sm text-foreground focus:border-gold/50 focus:outline-none"
+            className="w-full rounded-sm border border-bordeaux-light/20 bg-[#141414] px-3 py-2 font-sans text-sm text-foreground focus:border-bordeaux-light/50 focus:outline-none"
           />
         </Field>
       </div>
@@ -114,7 +114,7 @@ export function NewUserForm() {
           minLength={8}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full rounded-sm border border-gold/20 bg-[#141414] px-3 py-2 font-mono text-sm text-foreground focus:border-gold/50 focus:outline-none"
+          className="w-full rounded-sm border border-bordeaux-light/20 bg-[#141414] px-3 py-2 font-mono text-sm text-foreground focus:border-bordeaux-light/50 focus:outline-none"
         />
       </Field>
 
@@ -126,7 +126,7 @@ export function NewUserForm() {
           {ROLE_OPTIONS.map((r) => (
             <label
               key={r.value}
-              className="flex items-center gap-3 rounded-sm border border-gold/10 bg-[#141414] px-3 py-2 text-sm"
+              className="flex items-center gap-3 rounded-sm border border-bordeaux-light/10 bg-[#141414] px-3 py-2 text-sm"
             >
               <input
                 type="checkbox"
@@ -153,7 +153,7 @@ export function NewUserForm() {
         <button
           type="submit"
           disabled={pending}
-          className="rounded-sm border border-gold/50 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/20 disabled:opacity-50"
+          className="rounded-sm border border-bordeaux-light/50 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/20 disabled:opacity-50"
         >
           {pending ? 'Lege an …' : 'User anlegen'}
         </button>

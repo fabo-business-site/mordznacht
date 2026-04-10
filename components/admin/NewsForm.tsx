@@ -106,7 +106,7 @@ export function NewsForm({ mode, initial }: Props) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex max-w-3xl flex-col gap-5 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-5"
+      className="flex max-w-3xl flex-col gap-5 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-5"
     >
       <Field id="titel" label="Titel" error={fieldErrors.titel}>
         <input
@@ -229,7 +229,7 @@ export function NewsForm({ mode, initial }: Props) {
         <button
           type="submit"
           disabled={pending}
-          className="rounded-sm border border-gold/50 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/20 disabled:opacity-50"
+          className="rounded-sm border border-bordeaux-light/50 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/20 disabled:opacity-50"
         >
           {pending
             ? 'Speichert …'
@@ -243,7 +243,7 @@ export function NewsForm({ mode, initial }: Props) {
 }
 
 const inputClass =
-  'w-full rounded-sm border border-gold/20 bg-[#141414] px-3 py-2 font-sans text-sm text-foreground focus:border-gold/50 focus:outline-none'
+  'w-full rounded-sm border border-bordeaux-light/20 bg-[#141414] px-3 py-2 font-sans text-sm text-foreground focus:border-bordeaux-light/50 focus:outline-none'
 
 function Field({
   id,

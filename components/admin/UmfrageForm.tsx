@@ -85,7 +85,7 @@ export function UmfrageForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-6 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6 sm:p-8"
+      className="flex flex-col gap-6 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6 sm:p-8"
     >
       {globalError ? (
         <div
@@ -126,7 +126,7 @@ export function UmfrageForm() {
         />
       </FormField>
 
-      <fieldset className="flex flex-col gap-3 rounded-sm border border-gold/15 p-4">
+      <fieldset className="flex flex-col gap-3 rounded-sm border border-bordeaux-light/15 p-4">
         <legend className="px-2 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
           Datums-Vorschläge
         </legend>
@@ -135,12 +135,12 @@ export function UmfrageForm() {
             type="date"
             value={neuerDatum}
             onChange={(e) => setNeuerDatum(e.target.value)}
-            className="flex-1 min-h-[44px] rounded-sm border border-gold/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground"
+            className="flex-1 min-h-[44px] rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground"
           />
           <button
             type="button"
             onClick={addDatum}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-gold/40 bg-gold/10 px-5 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light hover:bg-gold/20"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-bordeaux-light/40 bg-gold/10 px-5 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light hover:bg-gold/20"
           >
             Hinzufügen
           </button>
@@ -160,7 +160,7 @@ export function UmfrageForm() {
             {daten.map((d) => (
               <li
                 key={d}
-                className="inline-flex items-center gap-2 rounded-sm border border-gold/30 bg-gold/5 px-3 py-1 font-sans text-xs text-foreground"
+                className="inline-flex items-center gap-2 rounded-sm border border-bordeaux-light/30 bg-gold/5 px-3 py-1 font-sans text-xs text-foreground"
               >
                 <span>{d}</span>
                 <button

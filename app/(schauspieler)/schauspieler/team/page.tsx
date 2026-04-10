@@ -48,9 +48,9 @@ export default async function TeamPage() {
           {ensemble.map((p) => (
             <div
               key={p.id}
-              className="flex gap-4 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-4"
+              className="flex gap-4 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-4"
             >
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-gold/20 bg-[#141414]">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-bordeaux-light/20 bg-[#141414]">
                 {p.profilbildUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img

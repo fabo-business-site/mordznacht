@@ -54,7 +54,7 @@ export default function GutscheinePage() {
             {VORTEILE.map((v) => (
               <div
                 key={v.titel}
-                className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6"
+                className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6"
               >
                 <h3 className="font-serif text-xl text-foreground">
                   {v.titel}

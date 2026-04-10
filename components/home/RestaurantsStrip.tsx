@@ -33,7 +33,7 @@ export function RestaurantsStrip({
           <Divider className="mt-6" width="sm" />
         </div>
 
-        <ul className="grid grid-cols-2 gap-px border border-gold/10 bg-gold/10 sm:grid-cols-3 lg:grid-cols-5">
+        <ul className="grid grid-cols-2 gap-px border border-bordeaux-light/10 bg-gold/10 sm:grid-cols-3 lg:grid-cols-5">
           {restaurants.map((restaurant) => (
             <li
               key={restaurant.id}

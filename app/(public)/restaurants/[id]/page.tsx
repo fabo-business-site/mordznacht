@@ -101,7 +101,7 @@ export default async function RestaurantDetailPage({ params }: Params) {
 
       <Section tone="dark" spacing="md">
         <Container size="md">
-          <div className="grid gap-8 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-8 md:grid-cols-[minmax(0,1fr)_220px]">
+          <div className="grid gap-8 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-8 md:grid-cols-[minmax(0,1fr)_220px]">
             <div className="flex flex-col gap-4 font-sans text-sm text-foreground/80">
               {restaurant.beschreibung ? (
                 <p className="whitespace-pre-line font-sans text-base leading-relaxed text-foreground/85">
@@ -189,7 +189,7 @@ export default async function RestaurantDetailPage({ params }: Params) {
                 {restaurant.fotos.map((url, idx) => (
                   <li
                     key={`${url}-${idx}`}
-                    className="overflow-hidden rounded-2xl border border-gold/15 bg-[#0c0c0c]"
+                    className="overflow-hidden rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c]"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -220,7 +220,7 @@ export default async function RestaurantDetailPage({ params }: Params) {
                 return (
                   <li
                     key={ev.id}
-                    className="flex flex-col gap-3 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6 sm:flex-row sm:items-center sm:justify-between"
+                    className="flex flex-col gap-3 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div>
                       <p className="font-serif text-xl text-foreground">
@@ -248,7 +248,7 @@ export default async function RestaurantDetailPage({ params }: Params) {
           <div className="mt-10 flex">
             <Link
               href="/tickets"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-gold/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-bordeaux-light/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10"
             >
               Alle Termine
             </Link>

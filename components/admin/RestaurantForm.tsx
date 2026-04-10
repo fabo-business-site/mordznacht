@@ -171,7 +171,7 @@ export function RestaurantForm({
       className={
         compact
           ? 'flex flex-col gap-6'
-          : 'flex flex-col gap-6 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6 sm:p-8'
+          : 'flex flex-col gap-6 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6 sm:p-8'
       }
     >
       {globalError ? (
@@ -271,7 +271,7 @@ export function RestaurantForm({
           onChange={(e) => set('beschreibung', e.target.value)}
           rows={5}
           maxLength={4000}
-          className="w-full rounded-sm border border-gold/20 bg-[#0c0c0c] px-4 py-3 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="w-full rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-4 py-3 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         />
       </FormField>
 

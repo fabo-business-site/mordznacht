@@ -118,7 +118,7 @@ export default async function EventDetailPage({ params }: Params) {
 
       <Section tone="dark" spacing="md">
         <Container size="md">
-          <div className="grid gap-8 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-8 sm:grid-cols-2">
+          <div className="grid gap-8 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-8 sm:grid-cols-2">
             <dl className="space-y-4 font-sans text-sm text-foreground/80">
               <div>
                 <dt className="text-xs uppercase tracking-[0.2em] text-bordeaux-light">
@@ -187,7 +187,7 @@ export default async function EventDetailPage({ params }: Params) {
           </div>
 
           {event.notizen ? (
-            <div className="mt-6 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6">
+            <div className="mt-6 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6">
               <h2 className="mb-3 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
                 Hinweise
               </h2>
@@ -214,7 +214,7 @@ export default async function EventDetailPage({ params }: Params) {
             )}
             <Link
               href="/tickets"
-              className="inline-flex min-h-[56px] items-center justify-center rounded-sm border border-gold/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10"
+              className="inline-flex min-h-[56px] items-center justify-center rounded-sm border border-bordeaux-light/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10"
             >
               Alle Termine
             </Link>

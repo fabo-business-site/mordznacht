@@ -62,7 +62,7 @@ export default async function NewsListePage() {
                 <li key={artikel.id}>
                   <Link
                     href={`/news/${artikel.slug}`}
-                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gold/15 bg-[#0c0c0c] transition hover:border-gold/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] transition hover:border-bordeaux-light/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
                   >
                     {artikel.titelbildUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element

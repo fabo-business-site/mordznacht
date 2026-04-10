@@ -117,19 +117,19 @@ export function UserForm({ userId, initial, ensemble }: Props) {
 
   return (
     <div className="flex max-w-2xl flex-col gap-6">
-      <section className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-5">
+      <section className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-5">
         <h2 className="mb-4 font-display text-xl text-foreground">Stammdaten</h2>
         <ReadOnlyRow label="Email" value={initial.email} mono />
         <ReadOnlyRow label="Name" value={initial.name || '—'} />
       </section>
 
-      <section className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-5">
+      <section className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-5">
         <h2 className="mb-4 font-display text-xl text-foreground">Rollen</h2>
         <div className="flex flex-col gap-2">
           {ROLE_OPTIONS.map((r) => (
             <label
               key={r.value}
-              className="flex items-start gap-3 rounded-sm border border-gold/10 bg-[#141414] px-3 py-2 text-sm"
+              className="flex items-start gap-3 rounded-sm border border-bordeaux-light/10 bg-[#141414] px-3 py-2 text-sm"
             >
               <input
                 type="checkbox"
@@ -150,7 +150,7 @@ export function UserForm({ userId, initial, ensemble }: Props) {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-5">
+      <section className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-5">
         <h2 className="mb-4 font-display text-xl text-foreground">
           Schauspieler-Verlinkung
         </h2>
@@ -162,7 +162,7 @@ export function UserForm({ userId, initial, ensemble }: Props) {
         <select
           value={linkedId}
           onChange={(e) => setLinkedId(e.target.value)}
-          className="w-full rounded-sm border border-gold/20 bg-[#141414] px-3 py-2 font-sans text-sm text-foreground focus:border-gold/50 focus:outline-none"
+          className="w-full rounded-sm border border-bordeaux-light/20 bg-[#141414] px-3 py-2 font-sans text-sm text-foreground focus:border-bordeaux-light/50 focus:outline-none"
         >
           <option value="">— Keine Verknüpfung —</option>
           {ensemble.map((s) => (
@@ -175,7 +175,7 @@ export function UserForm({ userId, initial, ensemble }: Props) {
         </select>
       </section>
 
-      <section className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-5">
+      <section className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-5">
         <h2 className="mb-4 font-display text-xl text-foreground">Status</h2>
         <label className="flex items-center gap-3 text-sm">
           <input
@@ -210,7 +210,7 @@ export function UserForm({ userId, initial, ensemble }: Props) {
           type="button"
           onClick={handleSave}
           disabled={pending}
-          className="rounded-sm border border-gold/50 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/20 disabled:opacity-50"
+          className="rounded-sm border border-bordeaux-light/50 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/20 disabled:opacity-50"
         >
           {pending ? 'Speichert …' : 'Speichern'}
         </button>
@@ -230,7 +230,7 @@ export function UserForm({ userId, initial, ensemble }: Props) {
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             placeholder="Neues Passwort (min. 8 Zeichen)"
-            className="flex-1 rounded-sm border border-gold/20 bg-[#141414] px-3 py-2 font-mono text-sm text-foreground focus:border-gold/50 focus:outline-none"
+            className="flex-1 rounded-sm border border-bordeaux-light/20 bg-[#141414] px-3 py-2 font-mono text-sm text-foreground focus:border-bordeaux-light/50 focus:outline-none"
           />
           <button
             type="button"

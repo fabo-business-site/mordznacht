@@ -122,7 +122,7 @@ export function LoginForm({ providers }: { providers: ProviderFlags }) {
       {sent ? (
         <div
           role="status"
-          className="rounded-sm border border-gold/40 bg-[#0c0c0c] px-4 py-5 text-sm text-foreground/90"
+          className="rounded-sm border border-bordeaux-light/40 bg-[#0c0c0c] px-4 py-5 text-sm text-foreground/90"
         >
           <p className="font-serif text-lg text-bordeaux-light">E-Mail versendet</p>
           <p className="mt-1">
@@ -225,7 +225,7 @@ export function LoginForm({ providers }: { providers: ProviderFlags }) {
               <button
                 type="button"
                 onClick={() => signIn('google', { callbackUrl })}
-                className="inline-flex min-h-[48px] items-center justify-center gap-3 rounded-sm border border-gold/25 bg-[#0c0c0c] px-6 font-sans text-sm text-foreground transition hover:border-gold/60 hover:text-bordeaux-light focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="inline-flex min-h-[48px] items-center justify-center gap-3 rounded-sm border border-bordeaux-light/25 bg-[#0c0c0c] px-6 font-sans text-sm text-foreground transition hover:border-bordeaux-light/60 hover:text-bordeaux-light focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
                 Mit Google anmelden
               </button>
@@ -234,7 +234,7 @@ export function LoginForm({ providers }: { providers: ProviderFlags }) {
               <button
                 type="button"
                 onClick={() => signIn('facebook', { callbackUrl })}
-                className="inline-flex min-h-[48px] items-center justify-center gap-3 rounded-sm border border-gold/25 bg-[#0c0c0c] px-6 font-sans text-sm text-foreground transition hover:border-gold/60 hover:text-bordeaux-light focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="inline-flex min-h-[48px] items-center justify-center gap-3 rounded-sm border border-bordeaux-light/25 bg-[#0c0c0c] px-6 font-sans text-sm text-foreground transition hover:border-bordeaux-light/60 hover:text-bordeaux-light focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
                 Mit Facebook anmelden
               </button>

@@ -33,7 +33,7 @@ export function ComingSoon({
       </PageHero>
       <Section tone="default" spacing="md">
         <Container size="md">
-          <div className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-8 text-center">
+          <div className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-8 text-center">
             <p className="font-sans text-base leading-relaxed text-foreground/80">
               {hinweis ??
                 'Dieser Bereich befindet sich in Vorbereitung. Bleib in Kontakt — wir informieren dich, sobald es losgeht.'}

@@ -82,7 +82,7 @@ export function SeiteninhaltManager({ initial }: Props) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-4">
+      <div className="flex flex-col gap-3 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-4">
         {sortedKeys.length === 0 ? (
           <p className="font-sans text-sm text-foreground/60">
             Noch keine Einträge.
@@ -111,7 +111,7 @@ export function SeiteninhaltManager({ initial }: Props) {
         )}
       </div>
 
-      <div className="flex flex-col gap-3 rounded-2xl border border-gold/10 bg-[#0c0c0c] p-4">
+      <div className="flex flex-col gap-3 rounded-2xl border border-bordeaux-light/10 bg-[#0c0c0c] p-4">
         <h3 className="font-sans text-xs uppercase tracking-wider text-foreground/60">
           Neuen Key anlegen
         </h3>
@@ -133,7 +133,7 @@ export function SeiteninhaltManager({ initial }: Props) {
           <button
             type="button"
             onClick={handleAddNew}
-            className="shrink-0 rounded-sm border border-gold/40 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/10"
+            className="shrink-0 rounded-sm border border-bordeaux-light/40 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/10"
           >
             Hinzufügen
           </button>
@@ -162,7 +162,7 @@ export function SeiteninhaltManager({ initial }: Props) {
           type="button"
           onClick={handleSaveAll}
           disabled={pending}
-          className="rounded-sm border border-gold/50 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/20 disabled:opacity-50"
+          className="rounded-sm border border-bordeaux-light/50 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/20 disabled:opacity-50"
         >
           {pending ? 'Speichert …' : 'Alle Änderungen speichern'}
         </button>
@@ -172,4 +172,4 @@ export function SeiteninhaltManager({ initial }: Props) {
 }
 
 const inputClass =
-  'w-full rounded-sm border border-gold/20 bg-[#141414] px-3 py-2 font-sans text-sm text-foreground focus:border-gold/50 focus:outline-none'
+  'w-full rounded-sm border border-bordeaux-light/20 bg-[#141414] px-3 py-2 font-sans text-sm text-foreground focus:border-bordeaux-light/50 focus:outline-none'

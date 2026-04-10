@@ -80,11 +80,11 @@ export function MobileNav({ items, siteName }: MobileNavProps) {
         aria-modal="true"
         aria-label="Hauptnavigation"
         className={cn(
-          'fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col border-l border-gold/20 bg-background shadow-2xl transition-transform duration-300 ease-out lg:hidden',
+          'fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col border-l border-bordeaux-light/20 bg-background shadow-2xl transition-transform duration-300 ease-out lg:hidden',
           open ? 'translate-x-0' : 'translate-x-full',
         )}
       >
-        <div className="flex items-center justify-between border-b border-gold/20 px-6 py-5">
+        <div className="flex items-center justify-between border-b border-bordeaux-light/20 px-6 py-5">
           <span className="font-serif text-xl text-foreground">
             {siteName}
           </span>
@@ -109,7 +109,7 @@ export function MobileNav({ items, siteName }: MobileNavProps) {
                   <Link
                     href={item.href}
                     className={cn(
-                      'flex min-h-[52px] items-center gap-3 border-b border-gold/10 font-serif text-2xl transition-colors',
+                      'flex min-h-[52px] items-center gap-3 border-b border-bordeaux-light/10 font-serif text-2xl transition-colors',
                       active
                         ? 'text-bordeaux-light'
                         : 'text-foreground/90 hover:text-bordeaux-light',
@@ -117,7 +117,7 @@ export function MobileNav({ items, siteName }: MobileNavProps) {
                   >
                     <span>{item.label}</span>
                     {item.badge ? (
-                      <span className="inline-flex items-center rounded-sm border border-gold/40 px-2 py-0.5 font-sans text-[10px] uppercase tracking-wider text-bordeaux-light/90">
+                      <span className="inline-flex items-center rounded-sm border border-bordeaux-light/40 px-2 py-0.5 font-sans text-[10px] uppercase tracking-wider text-bordeaux-light/90">
                         {item.badge}
                       </span>
                     ) : null}
@@ -128,7 +128,7 @@ export function MobileNav({ items, siteName }: MobileNavProps) {
           </ul>
         </nav>
 
-        <div className="border-t border-gold/20 px-6 py-5">
+        <div className="border-t border-bordeaux-light/20 px-6 py-5">
           <Link
             href="/login"
             className="flex min-h-[48px] items-center justify-center rounded-sm bg-bordeaux px-6 font-sans text-base font-medium text-foreground transition hover:bg-bordeaux-light focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"

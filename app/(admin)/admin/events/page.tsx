@@ -39,7 +39,7 @@ function fmtCHF(n: number): string {
 function statusBadge(status: Event['status']) {
   const toneMap: Record<Event['status'], string> = {
     Aktiv: 'border-green-600/40 bg-green-900/20 text-green-300',
-    Ausverkauft: 'border-gold/40 bg-gold/10 text-bordeaux-light',
+    Ausverkauft: 'border-bordeaux-light/40 bg-gold/10 text-bordeaux-light',
     Abgesagt: 'border-bordeaux-light/40 bg-bordeaux/10 text-bordeaux-light',
     Archiv: 'border-foreground/20 bg-foreground/5 text-foreground/50',
   }
@@ -102,9 +102,9 @@ export default async function AdminEventsPage() {
           Noch keine Events vorhanden. Lege den ersten an.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-gold/15 bg-[#0c0c0c]">
+        <div className="overflow-x-auto rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c]">
           <table className="w-full min-w-[720px] text-left font-sans text-sm">
-            <thead className="border-b border-gold/15 text-xs uppercase tracking-wider text-foreground/60">
+            <thead className="border-b border-bordeaux-light/15 text-xs uppercase tracking-wider text-foreground/60">
               <tr>
                 <th className="px-4 py-3">Datum</th>
                 <th className="px-4 py-3">Name</th>
@@ -119,7 +119,7 @@ export default async function AdminEventsPage() {
               {events.map((e) => (
                 <tr
                   key={e.id}
-                  className="border-b border-gold/10 last:border-0"
+                  className="border-b border-bordeaux-light/10 last:border-0"
                 >
                   <td className="px-4 py-3 text-foreground/80">
                     <div>{fmtDatum(e.datum)}</div>

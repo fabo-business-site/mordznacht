@@ -51,7 +51,7 @@ export default async function CheckoutPendingPage({ params }: Params) {
       />
       <Section tone="dark" spacing="md">
         <Container size="md">
-          <div className="rounded-2xl border border-gold/20 bg-[#0c0c0c] p-8">
+          <div className="rounded-2xl border border-bordeaux-light/20 bg-[#0c0c0c] p-8">
             <p className="font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
               Buchungsnummer
             </p>
@@ -104,7 +104,7 @@ export default async function CheckoutPendingPage({ params }: Params) {
           </div>
 
           {istStripe ? (
-            <div className="mt-6 rounded-2xl border border-gold/20 bg-[#0c0c0c] p-8 text-center">
+            <div className="mt-6 rounded-2xl border border-bordeaux-light/20 bg-[#0c0c0c] p-8 text-center">
               <h2 className="font-serif text-2xl text-bordeaux-light">
                 Karten-Zahlung
               </h2>
@@ -119,33 +119,33 @@ export default async function CheckoutPendingPage({ params }: Params) {
                 </Button>
                 <Link
                   href="/tickets"
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-gold/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-bordeaux-light/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10"
                 >
                   Zurück zum Spielplan
                 </Link>
               </div>
             </div>
           ) : (
-            <div className="mt-6 rounded-2xl border border-gold/20 bg-[#0c0c0c] p-8">
+            <div className="mt-6 rounded-2xl border border-bordeaux-light/20 bg-[#0c0c0c] p-8">
               <h2 className="font-serif text-2xl text-bordeaux-light">Zahlungsdaten</h2>
               <p className="mt-2 font-sans text-sm text-foreground/70">
                 Bitte überweise den Betrag innerhalb von 5 Tagen unter
                 Angabe der Referenznummer.
               </p>
               <dl className="mt-6 space-y-3 font-sans text-sm">
-                <div className="flex items-start justify-between gap-4 border-b border-gold/10 pb-2">
+                <div className="flex items-start justify-between gap-4 border-b border-bordeaux-light/10 pb-2">
                   <dt className="text-foreground/60">Empfänger</dt>
                   <dd className="text-right text-foreground">
                     {accountOwner}
                   </dd>
                 </div>
-                <div className="flex items-start justify-between gap-4 border-b border-gold/10 pb-2">
+                <div className="flex items-start justify-between gap-4 border-b border-bordeaux-light/10 pb-2">
                   <dt className="text-foreground/60">IBAN</dt>
                   <dd className="text-right font-mono text-foreground">
                     {iban}
                   </dd>
                 </div>
-                <div className="flex items-start justify-between gap-4 border-b border-gold/10 pb-2">
+                <div className="flex items-start justify-between gap-4 border-b border-bordeaux-light/10 pb-2">
                   <dt className="text-foreground/60">Betrag</dt>
                   <dd className="text-right text-foreground">
                     {chf(buchung.endbetrag)}

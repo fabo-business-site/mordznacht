@@ -113,7 +113,7 @@ export function GutscheinKaufForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-6 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6 sm:p-8"
+      className="flex flex-col gap-6 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6 sm:p-8"
     >
       {globalError ? (
         <div
@@ -139,8 +139,8 @@ export function GutscheinKaufForm() {
               }}
               className={`min-h-[48px] rounded-sm border px-4 font-sans text-sm transition-colors ${
                 wert === n && wertCustom.trim().length === 0
-                  ? 'border-gold bg-gold/10 text-bordeaux-light'
-                  : 'border-gold/30 text-foreground/80 hover:bg-gold/5'
+                  ? 'border-bordeaux-light bg-gold/10 text-bordeaux-light'
+                  : 'border-bordeaux-light/30 text-foreground/80 hover:bg-gold/5'
               }`}
             >
               {chf(n)}
@@ -226,7 +226,7 @@ export function GutscheinKaufForm() {
       </label>
 
       {!fuerMichSelbst ? (
-        <fieldset className="flex flex-col gap-6 rounded-sm border border-gold/15 p-4">
+        <fieldset className="flex flex-col gap-6 rounded-sm border border-bordeaux-light/15 p-4">
           <legend className="px-2 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
             Geschenk für
           </legend>
@@ -263,18 +263,18 @@ export function GutscheinKaufForm() {
               onChange={(e) => setNachricht(e.target.value)}
               rows={4}
               maxLength={500}
-              className="w-full rounded-sm border border-gold/20 bg-[#0c0c0c] px-4 py-3 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="w-full rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-4 py-3 font-sans text-base text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             />
           </FormField>
         </fieldset>
       ) : null}
 
-      <div className="rounded-sm border border-gold/20 bg-[#101010] p-4 font-sans text-sm">
+      <div className="rounded-sm border border-bordeaux-light/20 bg-[#101010] p-4 font-sans text-sm">
         <div className="flex items-center justify-between text-foreground/80">
           <span>Gutschein-Wert</span>
           <span className="text-bordeaux-light">{chf(effektiverWert)}</span>
         </div>
-        <div className="mt-2 flex items-center justify-between border-t border-gold/15 pt-2 text-base font-medium text-foreground">
+        <div className="mt-2 flex items-center justify-between border-t border-bordeaux-light/15 pt-2 text-base font-medium text-foreground">
           <span>Total</span>
           <span>{chf(effektiverWert)}</span>
         </div>

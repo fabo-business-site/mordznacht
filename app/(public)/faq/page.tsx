@@ -64,7 +64,7 @@ export default async function FaqPage() {
             <ul className="flex flex-col gap-3">
               {faq.map((item) => (
                 <li key={item.id}>
-                  <details className="group rounded-2xl border border-gold/15 bg-[#0c0c0c] transition-colors open:border-gold/40">
+                  <details className="group rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] transition-colors open:border-bordeaux-light/40">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-serif text-lg text-foreground transition-colors hover:text-bordeaux-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60">
                       <span>{item.frage}</span>
                       <span
@@ -74,7 +74,7 @@ export default async function FaqPage() {
                         +
                       </span>
                     </summary>
-                    <div className="border-t border-gold/10 px-5 pb-5 pt-4 font-sans text-sm leading-relaxed text-foreground/80">
+                    <div className="border-t border-bordeaux-light/10 px-5 pb-5 pt-4 font-sans text-sm leading-relaxed text-foreground/80">
                       <p className="whitespace-pre-line">{item.antwort}</p>
                     </div>
                   </details>

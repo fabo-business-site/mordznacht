@@ -40,7 +40,7 @@ function fmtCHF(n: number): string {
 
 function statusBadge(status: BuchungStatus) {
   const toneMap: Record<BuchungStatus, string> = {
-    Reserviert: 'border-gold/40 bg-gold/10 text-bordeaux-light',
+    Reserviert: 'border-bordeaux-light/40 bg-gold/10 text-bordeaux-light',
     Bezahlt: 'border-green-600/40 bg-green-900/20 text-green-300',
     Storniert: 'border-bordeaux-light/40 bg-bordeaux/10 text-bordeaux-light',
     Abgelaufen: 'border-foreground/20 bg-foreground/5 text-foreground/50',
@@ -132,14 +132,14 @@ export default async function AdminBuchungenPage({
 
       <form
         method="get"
-        className="mb-8 grid gap-4 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-4 sm:p-6 md:grid-cols-5"
+        className="mb-8 grid gap-4 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-4 sm:p-6 md:grid-cols-5"
       >
         <label className="flex flex-col gap-1 font-sans text-xs uppercase tracking-wider text-foreground/60">
           Status
           <select
             name="status"
             defaultValue={statusParam}
-            className="min-h-[44px] rounded-sm border border-gold/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground"
+            className="min-h-[44px] rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground"
           >
             {STATUS_WERTE.map((s) => (
               <option key={s} value={s}>
@@ -153,7 +153,7 @@ export default async function AdminBuchungenPage({
           <select
             name="zahlung"
             defaultValue={zahlungParam}
-            className="min-h-[44px] rounded-sm border border-gold/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground"
+            className="min-h-[44px] rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground"
           >
             {ZAHLUNGS_WERTE.map((z) => (
               <option key={z} value={z}>
@@ -168,7 +168,7 @@ export default async function AdminBuchungenPage({
             type="date"
             name="von"
             defaultValue={searchParams.von ?? ''}
-            className="min-h-[44px] rounded-sm border border-gold/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground"
+            className="min-h-[44px] rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground"
           />
         </label>
         <label className="flex flex-col gap-1 font-sans text-xs uppercase tracking-wider text-foreground/60">
@@ -177,7 +177,7 @@ export default async function AdminBuchungenPage({
             type="date"
             name="bis"
             defaultValue={searchParams.bis ?? ''}
-            className="min-h-[44px] rounded-sm border border-gold/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground"
+            className="min-h-[44px] rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground"
           />
         </label>
         <label className="flex flex-col gap-1 font-sans text-xs uppercase tracking-wider text-foreground/60">
@@ -187,13 +187,13 @@ export default async function AdminBuchungenPage({
             name="q"
             defaultValue={searchParams.q ?? ''}
             placeholder="Email, Event, Nr"
-            className="min-h-[44px] rounded-sm border border-gold/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground placeholder:text-foreground/40"
+            className="min-h-[44px] rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground placeholder:text-foreground/40"
           />
         </label>
         <div className="md:col-span-5">
           <button
             type="submit"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-gold/40 bg-gold/10 px-6 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light hover:bg-gold/20"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-bordeaux-light/40 bg-gold/10 px-6 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light hover:bg-gold/20"
           >
             Filter anwenden
           </button>
@@ -207,7 +207,7 @@ export default async function AdminBuchungenPage({
       </form>
 
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-4">
+        <div className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-4">
           <div className="font-sans text-xs uppercase tracking-wider text-foreground/60">
             Treffer
           </div>
@@ -223,7 +223,7 @@ export default async function AdminBuchungenPage({
             {fmtCHF(summe)}
           </div>
         </div>
-        <div className="rounded-2xl border border-gold/30 bg-gold/5 p-4">
+        <div className="rounded-2xl border border-bordeaux-light/30 bg-gold/5 p-4">
           <div className="font-sans text-xs uppercase tracking-wider text-bordeaux-light/70">
             Offen (Reserviert)
           </div>
@@ -245,9 +245,9 @@ export default async function AdminBuchungenPage({
           Keine Buchungen für diese Filter-Kombination.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-gold/15 bg-[#0c0c0c]">
+        <div className="overflow-x-auto rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c]">
           <table className="w-full min-w-[820px] text-left font-sans text-sm">
-            <thead className="border-b border-gold/15 text-xs uppercase tracking-wider text-foreground/60">
+            <thead className="border-b border-bordeaux-light/15 text-xs uppercase tracking-wider text-foreground/60">
               <tr>
                 <th className="px-4 py-3">Nr</th>
                 <th className="px-4 py-3">Datum</th>
@@ -263,7 +263,7 @@ export default async function AdminBuchungenPage({
               {buchungen.map((b) => (
                 <tr
                   key={b.id}
-                  className="border-b border-gold/10 last:border-0 hover:bg-gold/5"
+                  className="border-b border-bordeaux-light/10 last:border-0 hover:bg-gold/5"
                 >
                   <td className="px-4 py-3 font-mono text-xs text-foreground/80">
                     <Link

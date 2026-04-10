@@ -57,7 +57,7 @@ export default async function TeamPage() {
               {schauspieler.map((person) => (
                 <li
                   key={person.id}
-                  className="flex flex-col overflow-hidden rounded-2xl border border-gold/15 bg-[#0c0c0c]"
+                  className="flex flex-col overflow-hidden rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c]"
                 >
                   {person.profilbildUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -171,7 +171,7 @@ function TeamCard({
   }
 }) {
   return (
-    <li className="flex flex-col gap-4 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6">
+    <li className="flex flex-col gap-4 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6">
       <div className="flex items-center gap-4">
         {person.fotoUrl ? (
           // eslint-disable-next-line @next/next/no-img-element

@@ -100,9 +100,9 @@ export default async function UmfrageDetailPage({
           Keine Datums-Vorschläge.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-gold/15 bg-[#0c0c0c]">
+        <div className="overflow-x-auto rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c]">
           <table className="w-full min-w-[600px] text-left font-sans text-sm">
-            <thead className="border-b border-gold/15 text-xs uppercase tracking-wider text-foreground/60">
+            <thead className="border-b border-bordeaux-light/15 text-xs uppercase tracking-wider text-foreground/60">
               <tr>
                 <th className="px-4 py-3">Person</th>
                 {umfrage.daten.map((d) => (
@@ -128,7 +128,7 @@ export default async function UmfrageDetailPage({
                   return (
                     <tr
                       key={p.id}
-                      className="border-b border-gold/10 last:border-0"
+                      className="border-b border-bordeaux-light/10 last:border-0"
                     >
                       <td className="px-4 py-3 text-foreground">
                         {p.vorname} {p.nachname}

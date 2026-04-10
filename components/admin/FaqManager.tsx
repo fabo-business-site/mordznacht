@@ -137,7 +137,7 @@ export function FaqManager({ initial }: { initial: CmsFaq[] }) {
       {items.map((item, idx) => (
         <div
           key={item.id ?? `new-${idx}`}
-          className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-4"
+          className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-4"
         >
           <div className="mb-3 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_auto]">
             <input
@@ -195,7 +195,7 @@ export function FaqManager({ initial }: { initial: CmsFaq[] }) {
                 type="button"
                 onClick={() => saveItem(idx)}
                 disabled={pending || (!item.dirty && Boolean(item.id))}
-                className="rounded-sm border border-gold/50 bg-gold/10 px-3 py-1.5 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/20 disabled:opacity-50"
+                className="rounded-sm border border-bordeaux-light/50 bg-gold/10 px-3 py-1.5 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/20 disabled:opacity-50"
               >
                 Speichern
               </button>
@@ -222,7 +222,7 @@ export function FaqManager({ initial }: { initial: CmsFaq[] }) {
         <button
           type="button"
           onClick={addNew}
-          className="rounded-sm border border-gold/40 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/10"
+          className="rounded-sm border border-bordeaux-light/40 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/10"
         >
           + Neue Frage
         </button>
@@ -232,4 +232,4 @@ export function FaqManager({ initial }: { initial: CmsFaq[] }) {
 }
 
 const inputClass =
-  'w-full rounded-sm border border-gold/20 bg-[#141414] px-3 py-2 font-sans text-sm text-foreground focus:border-gold/50 focus:outline-none'
+  'w-full rounded-sm border border-bordeaux-light/20 bg-[#141414] px-3 py-2 font-sans text-sm text-foreground focus:border-bordeaux-light/50 focus:outline-none'

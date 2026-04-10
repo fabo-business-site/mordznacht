@@ -243,7 +243,7 @@ export function ScannerClient({ events }: Props) {
   return (
     <div className="flex flex-col gap-6">
       {/* Erwarteter Event */}
-      <div className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-4">
+      <div className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-4">
         <label
           htmlFor="expectedEvent"
           className="mb-2 block font-sans text-xs uppercase tracking-wider text-foreground/60"
@@ -254,7 +254,7 @@ export function ScannerClient({ events }: Props) {
           id="expectedEvent"
           value={expectedEventId}
           onChange={(e) => setExpectedEventId(e.target.value)}
-          className="w-full rounded-sm border border-gold/20 bg-[#141414] px-3 py-2 font-sans text-sm text-foreground focus:border-gold/50 focus:outline-none"
+          className="w-full rounded-sm border border-bordeaux-light/20 bg-[#141414] px-3 py-2 font-sans text-sm text-foreground focus:border-bordeaux-light/50 focus:outline-none"
         >
           <option value="">— Alle Events —</option>
           {events.map((e) => (
@@ -267,14 +267,14 @@ export function ScannerClient({ events }: Props) {
       </div>
 
       {/* Kamera */}
-      <div className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-4">
+      <div className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-4">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="font-display text-lg text-foreground">Kamera-Scanner</h2>
           {cameraActive ? (
             <button
               type="button"
               onClick={stopCamera}
-              className="rounded-sm border border-gold/30 px-3 py-1 font-sans text-xs uppercase tracking-wider text-foreground hover:bg-gold/10"
+              className="rounded-sm border border-bordeaux-light/30 px-3 py-1 font-sans text-xs uppercase tracking-wider text-foreground hover:bg-gold/10"
             >
               Stoppen
             </button>
@@ -283,7 +283,7 @@ export function ScannerClient({ events }: Props) {
               type="button"
               onClick={() => void startCamera()}
               disabled={!barcodeSupported}
-              className="rounded-sm border border-gold/40 bg-gold/10 px-3 py-1 font-sans text-xs uppercase tracking-wider text-bordeaux-light hover:bg-gold/20 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-sm border border-bordeaux-light/40 bg-gold/10 px-3 py-1 font-sans text-xs uppercase tracking-wider text-bordeaux-light hover:bg-gold/20 disabled:cursor-not-allowed disabled:opacity-40"
             >
               Kamera starten
             </button>
@@ -304,7 +304,7 @@ export function ScannerClient({ events }: Props) {
           </div>
         ) : null}
 
-        <div className="mt-3 aspect-video w-full overflow-hidden rounded-sm border border-gold/10 bg-black">
+        <div className="mt-3 aspect-video w-full overflow-hidden rounded-sm border border-bordeaux-light/10 bg-black">
           <video
             ref={videoRef}
             className="h-full w-full object-cover"
@@ -317,7 +317,7 @@ export function ScannerClient({ events }: Props) {
       {/* Manuelle Eingabe */}
       <form
         onSubmit={handleManualSubmit}
-        className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-4"
+        className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-4"
       >
         <label
           htmlFor="manualToken"
@@ -334,11 +334,11 @@ export function ScannerClient({ events }: Props) {
             value={manualToken}
             onChange={(e) => setManualToken(e.target.value)}
             placeholder="MZNT-..."
-            className="flex-1 rounded-sm border border-gold/20 bg-[#141414] px-3 py-2 font-mono text-sm text-foreground focus:border-gold/50 focus:outline-none"
+            className="flex-1 rounded-sm border border-bordeaux-light/20 bg-[#141414] px-3 py-2 font-mono text-sm text-foreground focus:border-bordeaux-light/50 focus:outline-none"
           />
           <button
             type="submit"
-            className="rounded-sm border border-gold/40 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light hover:bg-gold/20"
+            className="rounded-sm border border-bordeaux-light/40 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light hover:bg-gold/20"
           >
             Prüfen
           </button>
@@ -374,7 +374,7 @@ export function ScannerClient({ events }: Props) {
               : isStorniert
                 ? 'border-bordeaux-light/50 bg-bordeaux/20 text-bordeaux-light'
                 : hasWarnings || !buchungOk
-                  ? 'border-gold/50 bg-gold/10 text-bordeaux-light'
+                  ? 'border-bordeaux-light/50 bg-gold/10 text-bordeaux-light'
                   : 'border-green-600/50 bg-green-900/20 text-green-300'
           }`}
         >

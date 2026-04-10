@@ -66,9 +66,9 @@ export default async function AdminRestaurantsPage() {
           Noch keine Restaurants vorhanden.
         </p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-gold/15 bg-[#0c0c0c]">
+        <div className="overflow-x-auto rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c]">
           <table className="w-full min-w-[720px] text-left font-sans text-sm">
-            <thead className="border-b border-gold/15 text-xs uppercase tracking-wider text-foreground/60">
+            <thead className="border-b border-bordeaux-light/15 text-xs uppercase tracking-wider text-foreground/60">
               <tr>
                 <th className="px-4 py-3">Logo</th>
                 <th className="px-4 py-3">Name</th>
@@ -82,7 +82,7 @@ export default async function AdminRestaurantsPage() {
               {restaurants.map((r) => (
                 <tr
                   key={r.id}
-                  className="border-b border-gold/10 last:border-0"
+                  className="border-b border-bordeaux-light/10 last:border-0"
                 >
                   <td className="px-4 py-3">
                     {r.logoUrl ? (
@@ -90,10 +90,10 @@ export default async function AdminRestaurantsPage() {
                       <img
                         src={r.logoUrl}
                         alt={r.name}
-                        className="h-10 w-10 rounded-sm border border-gold/20 bg-black object-contain"
+                        className="h-10 w-10 rounded-sm border border-bordeaux-light/20 bg-black object-contain"
                       />
                     ) : (
-                      <div className="flex h-10 w-10 items-center justify-center rounded-sm border border-gold/15 font-sans text-xs text-foreground/40">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-sm border border-bordeaux-light/15 font-sans text-xs text-foreground/40">
                         —
                       </div>
                     )}

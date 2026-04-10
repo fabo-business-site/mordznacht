@@ -12,7 +12,7 @@ export function NoLinkNotice() {
       <Heading as="h1" size="lg" eyebrow="Bühne">
         Willkommen
       </Heading>
-      <div className="mt-6 rounded-2xl border border-gold/20 bg-[#0c0c0c] p-6 font-sans text-sm text-foreground/80">
+      <div className="mt-6 rounded-2xl border border-bordeaux-light/20 bg-[#0c0c0c] p-6 font-sans text-sm text-foreground/80">
         <p>
           Dein Konto ist noch nicht mit einem Ensemble-Eintrag verknüpft. Der
           Schauspieler-Manager muss dich zuerst im Ensemble hinterlegen —

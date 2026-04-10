@@ -16,7 +16,7 @@ type PageHeroProps = {
  */
 export function PageHero({ eyebrow, titel, lead, children }: PageHeroProps) {
   return (
-    <header className="relative overflow-hidden border-b border-gold/10 bg-[#0c0c0c]">
+    <header className="relative overflow-hidden border-b border-bordeaux-light/10 bg-[#0c0c0c]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-60"

@@ -116,7 +116,7 @@ function ProbeBlock({
           <Link
             key={p.id}
             href={`/admin/schauspieler/proben/${p.id}`}
-            className={`block rounded-2xl border border-gold/15 bg-[#0c0c0c] p-5 transition-colors hover:border-gold/40 ${
+            className={`block rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-5 transition-colors hover:border-bordeaux-light/40 ${
               dimmed ? 'opacity-60' : ''
             }`}
           >

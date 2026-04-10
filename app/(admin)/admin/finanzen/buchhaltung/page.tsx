@@ -124,7 +124,7 @@ export default async function AdminBuchhaltungPage() {
                 {bezahlt.length} bezahlte Buchungen
               </div>
             </div>
-            <div className="rounded-2xl border border-gold/30 bg-gold/5 p-5">
+            <div className="rounded-2xl border border-bordeaux-light/30 bg-gold/5 p-5">
               <div className="font-sans text-xs uppercase tracking-wider text-bordeaux-light/70">
                 Offene Forderungen
               </div>
@@ -135,7 +135,7 @@ export default async function AdminBuchhaltungPage() {
                 {reserviert.length} Reservationen
               </div>
             </div>
-            <div className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-5">
+            <div className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-5">
               <div className="font-sans text-xs uppercase tracking-wider text-foreground/60">
                 Stripe vs LLB
               </div>
@@ -150,7 +150,7 @@ export default async function AdminBuchhaltungPage() {
                 </div>
               </div>
             </div>
-            <div className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-5">
+            <div className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-5">
               <div className="font-sans text-xs uppercase tracking-wider text-foreground/60">
                 Gutschein-Abzüge
               </div>
@@ -180,9 +180,9 @@ export default async function AdminBuchhaltungPage() {
               Noch keine bezahlten Buchungen.
             </p>
           ) : (
-            <div className="mt-4 overflow-x-auto rounded-2xl border border-gold/15 bg-[#0c0c0c]">
+            <div className="mt-4 overflow-x-auto rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c]">
               <table className="w-full min-w-[520px] text-left font-sans text-sm">
-                <thead className="border-b border-gold/15 text-xs uppercase tracking-wider text-foreground/60">
+                <thead className="border-b border-bordeaux-light/15 text-xs uppercase tracking-wider text-foreground/60">
                   <tr>
                     <th className="px-4 py-3">Monat</th>
                     <th className="px-4 py-3 text-right">Buchungen</th>
@@ -194,7 +194,7 @@ export default async function AdminBuchhaltungPage() {
                   {monate.map((m) => (
                     <tr
                       key={m.key}
-                      className="border-b border-gold/10 last:border-0"
+                      className="border-b border-bordeaux-light/10 last:border-0"
                     >
                       <td className="px-4 py-3 capitalize text-foreground">
                         {m.label}

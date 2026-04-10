@@ -95,12 +95,12 @@ function PersonGrid({
           <Link
             key={p.id}
             href={`/admin/schauspieler/ensemble/${p.id}`}
-            className={`block rounded-2xl border border-gold/15 bg-[#0c0c0c] p-5 transition-colors hover:border-gold/40 ${
+            className={`block rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-5 transition-colors hover:border-bordeaux-light/40 ${
               dimmed ? 'opacity-60' : ''
             }`}
           >
             <div className="flex items-center gap-4">
-              <div className="h-14 w-14 flex-shrink-0 overflow-hidden rounded-full border border-gold/20 bg-[#1a1a1a]">
+              <div className="h-14 w-14 flex-shrink-0 overflow-hidden rounded-full border border-bordeaux-light/20 bg-[#1a1a1a]">
                 {p.profilbildUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img

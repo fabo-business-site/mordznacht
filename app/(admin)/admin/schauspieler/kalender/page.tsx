@@ -125,7 +125,7 @@ export default async function AdminKalenderPage() {
                     key={`${it.typ}-${it.id}`}
                     className={`rounded-2xl border p-4 ${
                       it.typ === 'event'
-                        ? 'border-gold/25 bg-[#0c0c0c]'
+                        ? 'border-bordeaux-light/25 bg-[#0c0c0c]'
                         : 'border-bordeaux-light/25 bg-[#0c0809]'
                     }`}
                   >
@@ -148,7 +148,7 @@ export default async function AdminKalenderPage() {
                       <span
                         className={`inline-block rounded-sm border px-2 py-0.5 font-sans text-xs uppercase tracking-wider ${
                           it.typ === 'event'
-                            ? 'border-gold/40 bg-gold/10 text-bordeaux-light'
+                            ? 'border-bordeaux-light/40 bg-gold/10 text-bordeaux-light'
                             : 'border-bordeaux-light/40 bg-bordeaux/10 text-bordeaux-light'
                         }`}
                       >

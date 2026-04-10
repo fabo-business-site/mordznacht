@@ -49,7 +49,7 @@ export function CloseUmfrageButton({ umfrageId }: { umfrageId: string }) {
         type="button"
         onClick={handleClose}
         disabled={pending}
-        className="inline-flex min-h-[48px] w-fit items-center justify-center rounded-sm border border-gold/40 bg-gold/10 px-6 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light hover:bg-gold/20 disabled:opacity-50"
+        className="inline-flex min-h-[48px] w-fit items-center justify-center rounded-sm border border-bordeaux-light/40 bg-gold/10 px-6 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light hover:bg-gold/20 disabled:opacity-50"
       >
         {pending ? 'Wird geschlossen …' : 'Umfrage schliessen'}
       </button>

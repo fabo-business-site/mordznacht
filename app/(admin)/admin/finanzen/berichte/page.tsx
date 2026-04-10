@@ -37,7 +37,7 @@ export default async function AdminBerichtePage() {
       </Heading>
       <Divider className="my-8" align="left" />
 
-      <div className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6 sm:p-8">
+      <div className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6 sm:p-8">
         <h2 className="font-serif text-xl text-foreground">
           Buchungen als CSV exportieren
         </h2>
@@ -58,7 +58,7 @@ export default async function AdminBerichtePage() {
               type="date"
               name="von"
               defaultValue={erstesJahr}
-              className="min-h-[44px] rounded-sm border border-gold/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground"
+              className="min-h-[44px] rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground"
             />
           </label>
           <label className="flex flex-col gap-1 font-sans text-xs uppercase tracking-wider text-foreground/60">
@@ -67,7 +67,7 @@ export default async function AdminBerichtePage() {
               type="date"
               name="bis"
               defaultValue={jetzt}
-              className="min-h-[44px] rounded-sm border border-gold/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground"
+              className="min-h-[44px] rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground"
             />
           </label>
           <label className="flex flex-col gap-1 font-sans text-xs uppercase tracking-wider text-foreground/60">
@@ -75,7 +75,7 @@ export default async function AdminBerichtePage() {
             <select
               name="status"
               defaultValue="Bezahlt"
-              className="min-h-[44px] rounded-sm border border-gold/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground"
+              className="min-h-[44px] rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground"
             >
               <option value="Alle">Alle</option>
               <option value="Bezahlt">Nur Bezahlt</option>
@@ -86,7 +86,7 @@ export default async function AdminBerichtePage() {
           <div className="sm:col-span-3">
             <button
               type="submit"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-gold/40 bg-gold/10 px-6 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light hover:bg-gold/20"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-bordeaux-light/40 bg-gold/10 px-6 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light hover:bg-gold/20"
             >
               CSV herunterladen
             </button>

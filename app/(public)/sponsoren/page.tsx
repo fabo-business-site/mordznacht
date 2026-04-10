@@ -51,7 +51,7 @@ export default async function SponsorenPage() {
               {restaurants.map((r) => (
                 <li
                   key={r.id}
-                  className="flex flex-col gap-4 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6"
+                  className="flex flex-col gap-4 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6"
                 >
                   {r.logoUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -117,7 +117,7 @@ export default async function SponsorenPage() {
               {sponsoren.map((s) => (
                 <li
                   key={s.id}
-                  className="flex items-center justify-center rounded-2xl border border-gold/10 bg-[#0a0a0a] p-6"
+                  className="flex items-center justify-center rounded-2xl border border-bordeaux-light/10 bg-[#0a0a0a] p-6"
                 >
                   {s.website ? (
                     <a

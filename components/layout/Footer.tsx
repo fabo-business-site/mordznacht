@@ -39,7 +39,7 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="border-t border-gold/20 bg-[#080808] text-foreground/80">
+    <footer className="border-t border-bordeaux-light/20 bg-[#080808] text-foreground/80">
       <Container size="xl" className="py-14 sm:py-20">
         {/* Brand + Claim */}
         <div className="mb-10 text-center sm:mb-14">
@@ -87,7 +87,7 @@ export function Footer() {
         </div>
 
         {/* Social + Region */}
-        <div className="mt-12 flex flex-col items-center gap-4 border-t border-gold/10 pt-8 text-center sm:flex-row sm:justify-between sm:text-left">
+        <div className="mt-12 flex flex-col items-center gap-4 border-t border-bordeaux-light/10 pt-8 text-center sm:flex-row sm:justify-between sm:text-left">
           <p className="font-sans text-xs text-foreground/60">
             © {year} {siteConfig.name} · Ostschweiz · Liechtenstein · Rheintal
           </p>

@@ -63,7 +63,7 @@ export function VerfuegbarkeitForm({
   }
 
   return (
-    <div className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-5">
+    <div className="rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-5">
       <div className="mb-4 flex flex-col gap-1">
         <h2 className="font-display text-xl text-foreground">{titel}</h2>
         {deadline ? (
@@ -80,7 +80,7 @@ export function VerfuegbarkeitForm({
           return (
             <li
               key={d.iso}
-              className="flex flex-col gap-2 rounded-sm border border-gold/10 bg-[#141414] px-3 py-2 sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-2 rounded-sm border border-bordeaux-light/10 bg-[#141414] px-3 py-2 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="font-mono text-sm text-foreground">{d.label}</div>
               <div className="flex items-center gap-2">
@@ -125,10 +125,10 @@ function ToggleButton({
     tone === 'ok'
       ? active
         ? 'border-green-500/60 bg-green-900/30 text-green-200'
-        : 'border-gold/20 text-foreground/70 hover:border-green-500/40 hover:text-green-200'
+        : 'border-bordeaux-light/20 text-foreground/70 hover:border-green-500/40 hover:text-green-200'
       : active
         ? 'border-bordeaux-light/60 bg-bordeaux/20 text-bordeaux-light'
-        : 'border-gold/20 text-foreground/70 hover:border-bordeaux-light/40 hover:text-bordeaux-light'
+        : 'border-bordeaux-light/20 text-foreground/70 hover:border-bordeaux-light/40 hover:text-bordeaux-light'
   return (
     <button type="button" onClick={onClick} className={`${base} ${toneClasses}`}>
       {children}

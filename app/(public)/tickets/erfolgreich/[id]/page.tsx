@@ -51,7 +51,7 @@ export default async function CheckoutSuccessPage({ params }: Params) {
       />
       <Section tone="dark" spacing="md">
         <Container size="md">
-          <div className="rounded-2xl border border-gold/20 bg-[#0c0c0c] p-8 text-center">
+          <div className="rounded-2xl border border-bordeaux-light/20 bg-[#0c0c0c] p-8 text-center">
             <p className="font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
               Buchungsnummer
             </p>
@@ -101,7 +101,7 @@ export default async function CheckoutSuccessPage({ params }: Params) {
               </Button>
               <Link
                 href="/kontakt"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-gold/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-bordeaux-light/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10"
               >
                 Kontakt
               </Link>

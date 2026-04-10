@@ -74,7 +74,7 @@ export function RegisterForm() {
     return (
       <div
         role="status"
-        className="rounded-sm border border-gold/40 bg-[#0c0c0c] px-6 py-8 text-center"
+        className="rounded-sm border border-bordeaux-light/40 bg-[#0c0c0c] px-6 py-8 text-center"
       >
         <p className="font-serif text-2xl text-bordeaux-light">Fast geschafft</p>
         <p className="mt-3 text-foreground/80">

@@ -109,7 +109,7 @@ export function BuchungActions({ buchungId, status, zahlungsmethode }: Props) {
       ) : null}
 
       {canConfirmLlb ? (
-        <div className="rounded-2xl border border-gold/20 bg-[#0c0c0c] p-5">
+        <div className="rounded-2xl border border-bordeaux-light/20 bg-[#0c0c0c] p-5">
           <h3 className="font-serif text-lg text-foreground">
             LLB-Zahlung bestätigen
           </h3>
@@ -124,7 +124,7 @@ export function BuchungActions({ buchungId, status, zahlungsmethode }: Props) {
               value={llbReferenz}
               onChange={(e) => setLlbReferenz(e.target.value)}
               placeholder="LLB-Referenz (optional)"
-              className="flex-1 min-h-[44px] rounded-sm border border-gold/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground placeholder:text-foreground/40"
+              className="flex-1 min-h-[44px] rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground placeholder:text-foreground/40"
             />
             <button
               type="button"
@@ -153,7 +153,7 @@ export function BuchungActions({ buchungId, status, zahlungsmethode }: Props) {
               value={stornoGrund}
               onChange={(e) => setStornoGrund(e.target.value)}
               placeholder="Grund (optional, wird in Notizen vermerkt)"
-              className="flex-1 min-h-[44px] rounded-sm border border-gold/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground placeholder:text-foreground/40"
+              className="flex-1 min-h-[44px] rounded-sm border border-bordeaux-light/20 bg-[#0c0c0c] px-3 py-2 font-sans text-sm text-foreground placeholder:text-foreground/40"
             />
             <button
               type="button"

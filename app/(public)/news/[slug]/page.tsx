@@ -118,7 +118,7 @@ export default async function NewsDetailPage({
       {artikel.titelbildUrl ? (
         <Section tone="dark" spacing="sm">
           <Container size="lg">
-            <div className="overflow-hidden rounded-2xl border border-gold/15">
+            <div className="overflow-hidden rounded-2xl border border-bordeaux-light/15">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={artikel.titelbildUrl}
@@ -139,7 +139,7 @@ export default async function NewsDetailPage({
               </p>
             ))}
           </div>
-          <div className="mt-14 border-t border-gold/10 pt-8">
+          <div className="mt-14 border-t border-bordeaux-light/10 pt-8">
             <Link
               href="/news"
               className="font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light hover:text-bordeaux-light/80"
