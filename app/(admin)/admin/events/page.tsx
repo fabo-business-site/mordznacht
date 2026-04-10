@@ -8,6 +8,7 @@ import { Divider } from '@/components/ui/Divider'
 import { Button } from '@/components/ui/Button'
 import { hasRole, ROLES } from '@/lib/auth/roles'
 import { getAlleEventsFuerAdmin, type Event } from '@/lib/airtable/events'
+import { getRestaurantsMap } from '@/lib/airtable/restaurants'
 
 export const metadata: Metadata = {
   title: 'Events — Admin',
@@ -58,9 +59,20 @@ export default async function AdminEventsPage() {
   }
 
   let events: Event[] = []
+  let restaurantMap = new Map<string, { name: string; ort: string | null }>()
   let loadError: string | null = null
   try {
-    events = await getAlleEventsFuerAdmin()
+    const [eventList, rMap] = await Promise.all([
+      getAlleEventsFuerAdmin(),
+      getRestaurantsMap().catch(() => new Map()),
+    ])
+    events = eventList
+    restaurantMap = new Map(
+      Array.from(rMap.entries()).map(([id, r]) => [
+        id,
+        { name: r.name, ort: r.ort },
+      ]),
+    )
   } catch (err) {
     loadError =
       err instanceof Error ? err.message : 'Events konnten nicht geladen werden.'
@@ -120,11 +132,19 @@ export default async function AdminEventsPage() {
                   <td className="px-4 py-3 text-foreground">{e.name || '—'}</td>
                   <td className="px-4 py-3 text-foreground/70">
                     <div>{e.stueckName ?? '—'}</div>
-                    {e.restaurantName ? (
-                      <div className="text-xs text-foreground/50">
-                        {e.restaurantName}
-                      </div>
-                    ) : null}
+                    {(() => {
+                      const linked = e.restaurantId
+                        ? restaurantMap.get(e.restaurantId)
+                        : null
+                      const name = linked?.name ?? e.restaurantName
+                      if (!name) return null
+                      return (
+                        <div className="text-xs text-foreground/50">
+                          {name}
+                          {linked?.ort ? ` · ${linked.ort}` : ''}
+                        </div>
+                      )
+                    })()}
                   </td>
                   <td className="px-4 py-3 text-right text-foreground/80">
                     {fmtCHF(e.preisProPerson)}

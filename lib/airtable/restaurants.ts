@@ -105,6 +105,21 @@ function inputToFields(input: RestaurantInput): Partial<RestaurantFields> {
 }
 
 /**
+ * Hilfs-Lookup: Map von Restaurant-ID auf Restaurant-Record.
+ * Wird von Event-Views verwendet, um den Restaurant-Namen aus dem verlinkten
+ * Record zu holen (weil wir den singleLineText `Restaurant_Name` in Events
+ * nicht mehr pflegen).
+ */
+export async function getRestaurantsMap(): Promise<Map<string, Restaurant>> {
+  const all = await listAll<RestaurantFields>(TABLES.Restaurants, {})
+  const map = new Map<string, Restaurant>()
+  for (const r of all) {
+    map.set(r.id, rowToRestaurant(r))
+  }
+  return map
+}
+
+/**
  * Admin-View: alle Restaurants, auch inaktive.
  */
 export async function getAlleRestaurantsAdmin(): Promise<Restaurant[]> {

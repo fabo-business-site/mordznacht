@@ -6,6 +6,7 @@ import { Section } from '@/components/ui/Section'
 import { Container } from '@/components/ui/Container'
 import { Button } from '@/components/ui/Button'
 import { getEventById } from '@/lib/airtable'
+import { getRestaurantById } from '@/lib/airtable/restaurants'
 import { absoluteUrl, siteConfig } from '@/lib/seo/siteConfig'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 
@@ -52,6 +53,12 @@ function chf(n: number): string {
 export default async function EventDetailPage({ params }: Params) {
   const event = await getEventById(params.id).catch(() => null)
   if (!event) notFound()
+
+  const linkedRestaurant = event.restaurantId
+    ? await getRestaurantById(event.restaurantId).catch(() => null)
+    : null
+  const restaurantDisplayName =
+    linkedRestaurant?.name ?? event.restaurantName ?? null
 
   const ausverkauft =
     event.status === 'Ausverkauft' || event.kontingentVerfuegbar <= 0
@@ -139,10 +146,10 @@ export default async function EventDetailPage({ params }: Params) {
                       href={`/restaurants/${event.restaurantId}`}
                       className="text-gold hover:underline"
                     >
-                      {event.restaurantName ?? 'Zur Spielstätte'}
+                      {restaurantDisplayName ?? 'Zur Spielstätte'}
                     </Link>
                   ) : (
-                    (event.restaurantName ?? '—')
+                    (restaurantDisplayName ?? '—')
                   )}
                 </dd>
               </div>

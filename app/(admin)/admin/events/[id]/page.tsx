@@ -40,9 +40,12 @@ export default async function AdminEventEditPage({
   const event = await getEventById(params.id)
   if (!event) notFound()
 
-  const restaurants = (await getAlleRestaurantsAdmin().catch(() => []))
+  const allRestaurants = await getAlleRestaurantsAdmin().catch(() => [])
+  const restaurants = allRestaurants
     .filter((r) => r.aktiv || r.id === event.restaurantId)
     .map((r) => ({ id: r.id, name: r.name, ort: r.ort }))
+  const linkedRestaurantName =
+    allRestaurants.find((r) => r.id === event.restaurantId)?.name ?? null
 
   return (
     <Container size="lg" className="py-10 sm:py-14">
@@ -56,6 +59,11 @@ export default async function AdminEventEditPage({
         <Heading as="h1" size="lg" eyebrow="Eventmanager">
           {event.name || 'Event bearbeiten'}
         </Heading>
+        {linkedRestaurantName ? (
+          <p className="mt-2 font-sans text-sm text-foreground/60">
+            Verknüpfte Spielstätte: <span className="text-gold">{linkedRestaurantName}</span>
+          </p>
+        ) : null}
       </div>
       <Divider className="my-8" align="left" />
       <EventForm
