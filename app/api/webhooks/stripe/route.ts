@@ -7,6 +7,7 @@ import {
   markGutscheinEingeloest,
   validateGutschein,
 } from '@/lib/airtable'
+import { fulfillBuchung } from '@/lib/tickets/fulfill'
 
 /**
  * POST /api/webhooks/stripe
@@ -107,7 +108,21 @@ export async function POST(req: Request) {
           }
         }
 
-        // TODO Schritt 12: Tickets-Records anlegen + PDF generieren.
+        // Schritt 12: Tickets-Records anlegen + PDF generieren + Cloudinary-Upload.
+        try {
+          await fulfillBuchung(buchungId)
+        } catch (err) {
+          console.error(
+            '[webhooks/stripe] fulfillBuchung fehlgeschlagen',
+            buchungId,
+            err,
+          )
+          // Wir geben trotzdem 200 zurück — der Webhook darf nicht
+          // endlos retrien, nur weil der PDF-Build klemmt. Der Finanzadmin
+          // sieht die Buchung als "Bezahlt" und kann den Fulfillment
+          // später manuell erneut antriggern.
+        }
+
         // TODO Schritt 13: Buchungsbestätigungs-Mail mit Ticket-PDF versenden.
         break
       }

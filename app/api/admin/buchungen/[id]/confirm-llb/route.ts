@@ -8,6 +8,7 @@ import {
   validateGutschein,
 } from '@/lib/airtable'
 import { formatZahlungsreferenz } from '@/lib/llb/client'
+import { fulfillBuchung } from '@/lib/tickets/fulfill'
 
 /**
  * POST /api/admin/buchungen/[id]/confirm-llb
@@ -105,8 +106,16 @@ export async function POST(
     }
   }
 
-  // TODO Schritt 12: Tickets-Records + PDF generieren.
+  // Schritt 12: Tickets + PDF + Cloudinary-Upload.
+  let pdfUrl: string | null = null
+  try {
+    const result = await fulfillBuchung(params.id)
+    pdfUrl = result.pdfUrl
+  } catch (err) {
+    console.error('[admin/confirm-llb] fulfillBuchung fehlgeschlagen', err)
+  }
+
   // TODO Schritt 13: Bestätigungsmail mit Ticket-PDF versenden.
 
-  return NextResponse.json({ ok: true, buchung: updated })
+  return NextResponse.json({ ok: true, buchung: updated, pdfUrl })
 }

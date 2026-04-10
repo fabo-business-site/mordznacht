@@ -30,6 +30,11 @@ export type Buchung = {
   zahlungsmethode: ZahlungsMethode | null
   buchungsdatum: Date | null
   ablaufReservierung: Date | null
+  anzahlStandard: number
+  anzahlVegetarisch: number
+  anzahlAllergie: number
+  allergieNotizGesamt: string | null
+  notizen: string | null
 }
 
 type BuchungFields = {
@@ -84,7 +89,35 @@ function rowToBuchung(r: { id: string; fields: BuchungFields }): Buchung {
     ablaufReservierung: r.fields.Ablauf_Reservierung
       ? new Date(r.fields.Ablauf_Reservierung)
       : null,
+    anzahlStandard: r.fields.Anzahl_Standard ?? 0,
+    anzahlVegetarisch: r.fields.Anzahl_Vegetarisch ?? 0,
+    anzahlAllergie: r.fields.Anzahl_Allergie ?? 0,
+    allergieNotizGesamt: r.fields.Allergie_Notiz_Gesamt ?? null,
+    notizen: r.fields.Notizen ?? null,
   }
+}
+
+/**
+ * Parst Vor-/Nachname aus dem Notizen-Feld, das wir beim Checkout
+ * im Format `${vorname} ${nachname} | Tel: ${telefon}` ablegen.
+ * Fällt auf den Kunden-Email-Localpart zurück, wenn nichts zu parsen ist.
+ */
+export function parseKundenName(
+  notizen: string | null | undefined,
+  fallbackEmail: string | null | undefined,
+): { vorname: string; nachname: string } {
+  if (notizen) {
+    const head = notizen.split('|')[0]?.trim() ?? ''
+    if (head) {
+      const parts = head.split(/\s+/)
+      const vorname = parts[0] ?? ''
+      const nachname = parts.slice(1).join(' ')
+      if (vorname && nachname) return { vorname, nachname }
+      if (vorname) return { vorname, nachname: '' }
+    }
+  }
+  const local = (fallbackEmail ?? '').split('@')[0] ?? 'Gast'
+  return { vorname: local || 'Gast', nachname: '' }
 }
 
 export async function createReservation(input: {
