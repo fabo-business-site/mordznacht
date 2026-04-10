@@ -53,6 +53,12 @@ export const adminNav: NavItem[] = [
     href: '/admin/medien',
     requiresRole: [ROLES.SUPER_ADMIN, ROLES.ADMIN_EVENT],
   },
+  // Scanner / Einlass
+  {
+    label: 'Scanner',
+    href: '/admin/scanner',
+    requiresRole: [ROLES.SUPER_ADMIN, ROLES.ADMIN_EVENT],
+  },
   // CMS (aus CMS-Zusatz) — super_admin + admin_event
   {
     label: 'CMS',

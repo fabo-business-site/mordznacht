@@ -12,7 +12,8 @@
       "Bash(npx tsx:*)",
       "Bash(npm run:*)",
       "Bash(node scripts/airtable-schema-v2.mjs)",
-      "Bash(node scripts/airtable-schema-v4.mjs)"
+      "Bash(node scripts/airtable-schema-v4.mjs)",
+      "Bash(grep -iE \"projekt|brief|plan|md$\")"
     ]
   }
 }

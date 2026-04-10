@@ -7,11 +7,11 @@
  * Platz bestätigt (Schritt 18).
  */
 
-import { createMany, findOne, listAll, updateOne } from './client'
+import { createMany, findOne, getById, listAll, updateOne } from './client'
 import { TABLES } from './tables'
 
 export type TicketMenuOption = 'Standard' | 'Vegetarisch' | 'Allergie'
-export type TicketStatus = 'Aktiv' | 'Storniert'
+export type TicketStatus = 'Aktiv' | 'Storniert' | 'Entwertet'
 
 export type Ticket = {
   id: string
@@ -26,6 +26,8 @@ export type Ticket = {
   qrCode: string | null
   pdfUrl: string | null
   erstelltAm: Date | null
+  entwertetAm: Date | null
+  entwertetVonId: string | null
 }
 
 type TicketFields = {
@@ -40,6 +42,8 @@ type TicketFields = {
   QRCode?: string
   PDFUrl?: string
   Erstellt_Am?: string
+  EntwertetAm?: string
+  EntwertetVon?: string[]
 }
 
 function rowToTicket(r: { id: string; fields: TicketFields }): Ticket {
@@ -56,7 +60,35 @@ function rowToTicket(r: { id: string; fields: TicketFields }): Ticket {
     qrCode: r.fields.QRCode ?? null,
     pdfUrl: r.fields.PDFUrl ?? null,
     erstelltAm: r.fields.Erstellt_Am ? new Date(r.fields.Erstellt_Am) : null,
+    entwertetAm: r.fields.EntwertetAm ? new Date(r.fields.EntwertetAm) : null,
+    entwertetVonId: r.fields.EntwertetVon?.[0] ?? null,
   }
+}
+
+export async function getTicketById(id: string): Promise<Ticket | null> {
+  const record = await getById<TicketFields>(TABLES.Tickets, id)
+  return record ? rowToTicket(record) : null
+}
+
+/**
+ * Entwertet ein Ticket am Einlass (Schritt 18).
+ * - Status wird auf "Entwertet" gesetzt.
+ * - EntwertetAm bekommt den aktuellen Zeitpunkt.
+ * - EntwertetVon verlinkt den Scanner-User (Airtable-Record-ID).
+ */
+export async function entwerteTicket(
+  ticketId: string,
+  scannerUserId: string | null,
+): Promise<Ticket> {
+  const fields: Partial<TicketFields> = {
+    Status: 'Entwertet',
+    EntwertetAm: new Date().toISOString(),
+  }
+  if (scannerUserId) {
+    fields.EntwertetVon = [scannerUserId]
+  }
+  const updated = await updateOne<TicketFields>(TABLES.Tickets, ticketId, fields)
+  return rowToTicket(updated)
 }
 
 export type CreateTicketInput = {
