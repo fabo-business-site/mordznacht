@@ -1,0 +1,75 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound, redirect } from 'next/navigation'
+import { auth } from '@/auth'
+import { Container } from '@/components/ui/Container'
+import { Heading } from '@/components/ui/Heading'
+import { Divider } from '@/components/ui/Divider'
+import { EventForm } from '@/components/admin/EventForm'
+import { hasRole, ROLES } from '@/lib/auth/roles'
+import { getEventById } from '@/lib/airtable/events'
+
+export const metadata: Metadata = {
+  title: 'Event bearbeiten — Admin',
+  robots: { index: false, follow: false },
+}
+
+export const dynamic = 'force-dynamic'
+
+function toDateInput(d: Date | null): string {
+  if (!d) return ''
+  // Wir wollen das Datum in Europe/Zurich darstellen. Für den <input type=date>
+  // reicht YYYY-MM-DD; der Airtable-Wert ist bereits ein ISO-Date.
+  const year = d.getUTCFullYear()
+  const month = String(d.getUTCMonth() + 1).padStart(2, '0')
+  const day = String(d.getUTCDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+export default async function AdminEventEditPage({
+  params,
+}: {
+  params: { id: string }
+}) {
+  const session = await auth()
+  if (!hasRole(session, [ROLES.SUPER_ADMIN, ROLES.ADMIN_EVENT])) {
+    redirect('/admin')
+  }
+
+  const event = await getEventById(params.id)
+  if (!event) notFound()
+
+  return (
+    <Container size="lg" className="py-10 sm:py-14">
+      <Link
+        href="/admin/events"
+        className="font-sans text-xs uppercase tracking-[0.2em] text-gold hover:underline"
+      >
+        ← Zurück zur Übersicht
+      </Link>
+      <div className="mt-4">
+        <Heading as="h1" size="lg" eyebrow="Eventmanager">
+          {event.name || 'Event bearbeiten'}
+        </Heading>
+      </div>
+      <Divider className="my-8" align="left" />
+      <EventForm
+        mode="edit"
+        eventId={event.id}
+        initial={{
+          name: event.name,
+          datum: toDateInput(event.datum),
+          uhrzeit: event.uhrzeit ?? '',
+          einlass: event.einlass ?? '',
+          preisProPerson: event.preisProPerson,
+          kontingentGesamt: event.kontingentGesamt,
+          kontingentVerfuegbar: event.kontingentVerfuegbar,
+          status: event.status,
+          schiffEvent: event.schiffEvent,
+          stornofristStunden: event.stornofristStunden,
+          notizen: event.notizen ?? '',
+        }}
+      />
+    </Container>
+  )
+}

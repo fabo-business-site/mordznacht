@@ -5,7 +5,13 @@
  * Checkout-Route — diese Datei ist primär für Reads aus Server Components.
  */
 
-import { listAll, getById, updateOne, AirtableError } from './client'
+import {
+  listAll,
+  getById,
+  updateOne,
+  createOne,
+  AirtableError,
+} from './client'
 import { TABLES } from './tables'
 
 export type EventStatus = 'Aktiv' | 'Ausverkauft' | 'Abgesagt' | 'Archiv'
@@ -96,6 +102,90 @@ export async function getEventById(id: string): Promise<Event | null> {
  * Bestellungen gleichzeitig durchgereicht, kann es zu Überbuchung um 1–2
  * Tickets kommen — der Admin sieht das im Dashboard und kann reagieren.
  */
+/**
+ * Admin-Variante: listet ALLE Events — auch vergangene und archivierte.
+ * Sortierung nach Datum absteigend (neueste zuerst).
+ */
+export async function getAlleEventsFuerAdmin(): Promise<Event[]> {
+  const records = await listAll<EventFields>(TABLES.Events, {
+    sort: [{ field: 'Datum', direction: 'desc' }],
+  })
+  return records.map(rowToEvent)
+}
+
+/**
+ * Eingabe für createEvent/updateEvent aus dem Admin-Formular.
+ * Alle Felder sind optional — updateEvent schreibt nur gesetzte Felder,
+ * createEvent validiert auf Vollständigkeit in der API-Route.
+ */
+export type EventInput = {
+  name?: string
+  datum?: string // ISO YYYY-MM-DD
+  uhrzeit?: string | null
+  einlass?: string | null
+  preisProPerson?: number
+  kontingentGesamt?: number
+  kontingentVerfuegbar?: number
+  status?: EventStatus
+  schiffEvent?: boolean
+  stornofristStunden?: number | null
+  notizen?: string | null
+}
+
+function inputToFields(input: EventInput): Partial<EventFields> {
+  const fields: Partial<EventFields> = {}
+  if (input.name !== undefined) fields.Name = input.name
+  if (input.datum !== undefined) fields.Datum = input.datum
+  if (input.uhrzeit !== undefined) fields.Uhrzeit = input.uhrzeit ?? undefined
+  if (input.einlass !== undefined) fields.Einlass = input.einlass ?? undefined
+  if (input.preisProPerson !== undefined)
+    fields.Preis_pro_Person = input.preisProPerson
+  if (input.kontingentGesamt !== undefined)
+    fields.Kontingent_gesamt = input.kontingentGesamt
+  if (input.kontingentVerfuegbar !== undefined)
+    fields.Kontingent_verfuegbar = input.kontingentVerfuegbar
+  if (input.status !== undefined) fields.Status = input.status
+  if (input.schiffEvent !== undefined) fields.Schiff_Event = input.schiffEvent
+  if (input.stornofristStunden !== undefined)
+    fields.Stornofrist_Stunden = input.stornofristStunden ?? undefined
+  if (input.notizen !== undefined) fields.Notizen = input.notizen ?? undefined
+  return fields
+}
+
+/**
+ * Legt einen neuen Event an. Die API-Route prüft Pflichtfelder vorher per Zod.
+ */
+export async function createEvent(input: EventInput): Promise<Event> {
+  const record = await createOne<EventFields>(
+    TABLES.Events,
+    inputToFields(input),
+  )
+  return rowToEvent(record)
+}
+
+/**
+ * Aktualisiert einzelne Felder eines Events (PATCH).
+ */
+export async function updateEvent(
+  id: string,
+  input: EventInput,
+): Promise<Event> {
+  const record = await updateOne<EventFields>(
+    TABLES.Events,
+    id,
+    inputToFields(input),
+  )
+  return rowToEvent(record)
+}
+
+/**
+ * Weiches Löschen: setzt Status auf Archiv. Ein Hart-Delete ist nicht
+ * vorgesehen, weil bereits verknüpfte Buchungen sonst ins Leere zeigen.
+ */
+export async function archiveEvent(id: string): Promise<Event> {
+  return updateEvent(id, { status: 'Archiv' })
+}
+
 export async function decrementKontingent(
   eventId: string,
   anzahl: number,
