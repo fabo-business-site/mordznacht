@@ -93,6 +93,7 @@ export type SchauspielerInput = {
   telefon?: string | null
   notizen?: string | null
   aktiv?: boolean
+  userIds?: string[]
 }
 
 function inputToFields(
@@ -109,6 +110,7 @@ function inputToFields(
   if (input.telefon !== undefined) f.Telefon = input.telefon ?? undefined
   if (input.notizen !== undefined) f.Notizen = input.notizen ?? undefined
   if (input.aktiv !== undefined) f.Aktiv = input.aktiv
+  if (input.userIds !== undefined) f.User = input.userIds
   return f
 }
 

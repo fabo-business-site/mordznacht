@@ -30,6 +30,7 @@ import {
   eq,
   findOne,
   getById,
+  listAll,
   updateOne,
 } from './client'
 import { TABLES } from './tables'
@@ -188,5 +189,66 @@ export async function updateUserRollen(
   rollen: Role[],
 ): Promise<DbUser> {
   const record = await updateOne<UserFields>(TABLES.Users, id, { Rollen: rollen })
+  return toDbUser(record)
+}
+
+/**
+ * Listet alle User, sortiert nach Erstellungsdatum (neueste zuerst).
+ * Wird vom Admin-Users-Bereich genutzt (Schritt 20).
+ */
+export async function getAlleUsers(): Promise<DbUser[]> {
+  const records = await listAll<UserFields>(TABLES.Users, {
+    sort: [{ field: 'Erstellt_am', direction: 'desc' }],
+  })
+  return records.map(toDbUser)
+}
+
+/** Setzt den Aktiv-Status eines Users (Soft-Deaktivierung). */
+export async function updateUserAktiv(
+  id: string,
+  aktiv: boolean,
+): Promise<DbUser> {
+  const record = await updateOne<UserFields>(TABLES.Users, id, { Aktiv: aktiv })
+  return toDbUser(record)
+}
+
+/**
+ * Legt einen neuen User durch den Admin an (nicht Self-Service).
+ * Der Admin übergibt ein Temp-Passwort — der User kann sich damit ab
+ * sofort einloggen und sollte es möglichst bald ändern.
+ */
+export type CreateAdminUserInput = {
+  email: string
+  name: string
+  vorname?: string
+  nachname?: string
+  rollen: Role[]
+  passwordHash: string
+}
+
+export async function createAdminUser(
+  input: CreateAdminUserInput,
+): Promise<DbUser> {
+  const email = input.email.trim().toLowerCase()
+  const existing = await getUserByEmail(email)
+  if (existing) {
+    throw new AirtableError(
+      409,
+      { error: 'DUPLICATE_EMAIL' },
+      `Email bereits registriert: ${email}`,
+    )
+  }
+  const fields: UserFields = {
+    Email: email,
+    Name: input.name,
+    Vorname: input.vorname,
+    Nachname: input.nachname,
+    Rollen: input.rollen,
+    Passwort_Hash: input.passwordHash,
+    Aktiv: true,
+    Erstellt_am: new Date().toISOString().slice(0, 10),
+    InviteStatus: 'accepted',
+  }
+  const record = await createOne<UserFields>(TABLES.Users, fields)
   return toDbUser(record)
 }
