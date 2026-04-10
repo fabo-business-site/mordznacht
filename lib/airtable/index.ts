@@ -31,3 +31,8 @@ export * from './events'
 export * from './gutscheine'
 export * from './buchungen'
 export * from './tickets'
+// Hinweis: './schauspieler', './proben', './umfragen' werden NICHT hier
+// re-exportiert — './content' exportiert bereits einen öffentlichen
+// `Schauspieler`-Typ für die Team-Seite, und die Admin-Module sollen
+// bewusst direkt aus ihrem Dateipfad importiert werden, um Kollisionen
+// und versehentliche Browser-Bundles zu vermeiden.
