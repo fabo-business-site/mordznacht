@@ -8,7 +8,7 @@
  * deshalb aus dem create-Response zurück.
  */
 
-import { createOne, getById, updateOne } from './client'
+import { createOne, getById, listAll, updateOne } from './client'
 import { TABLES } from './tables'
 
 export type BuchungStatus = 'Reserviert' | 'Bezahlt' | 'Storniert' | 'Abgelaufen'
@@ -166,6 +166,82 @@ export async function createReservation(input: {
 export async function getBuchungById(id: string): Promise<Buchung | null> {
   const record = await getById<BuchungFields>(TABLES.Buchungen, id)
   return record ? rowToBuchung(record) : null
+}
+
+/**
+ * Admin-Listing aller Buchungen. Die Filterung (Status, Zahlungsmethode,
+ * Datum, Suchtext) passiert bewusst im Application-Layer nach dem Fetch —
+ * Airtable-Formeln für Status-Kombinationen + Free-Text-Suche wären fragil
+ * und der Datenmix klein genug (< einige hundert Einträge pro Jahr).
+ */
+export type BuchungenFilter = {
+  status?: BuchungStatus | 'Alle'
+  zahlungsmethode?: ZahlungsMethode | 'Alle'
+  vonDatum?: string // YYYY-MM-DD inkl.
+  bisDatum?: string // YYYY-MM-DD inkl.
+  suche?: string // matcht Email, Buchungsnummer, Event_Name
+}
+
+export async function getAlleBuchungen(
+  filter: BuchungenFilter = {},
+): Promise<Buchung[]> {
+  const records = await listAll<BuchungFields>(TABLES.Buchungen, {
+    sort: [{ field: 'Buchungsdatum', direction: 'desc' }],
+  })
+  let rows = records.map(rowToBuchung)
+
+  if (filter.status && filter.status !== 'Alle') {
+    rows = rows.filter((b) => b.status === filter.status)
+  }
+  if (filter.zahlungsmethode && filter.zahlungsmethode !== 'Alle') {
+    rows = rows.filter((b) => b.zahlungsmethode === filter.zahlungsmethode)
+  }
+  if (filter.vonDatum) {
+    const von = new Date(filter.vonDatum + 'T00:00:00Z').getTime()
+    rows = rows.filter(
+      (b) => b.buchungsdatum && b.buchungsdatum.getTime() >= von,
+    )
+  }
+  if (filter.bisDatum) {
+    const bis = new Date(filter.bisDatum + 'T23:59:59Z').getTime()
+    rows = rows.filter(
+      (b) => b.buchungsdatum && b.buchungsdatum.getTime() <= bis,
+    )
+  }
+  if (filter.suche) {
+    const q = filter.suche.toLowerCase()
+    rows = rows.filter((b) => {
+      return (
+        (b.kundeEmail ?? '').toLowerCase().includes(q) ||
+        (b.eventName ?? '').toLowerCase().includes(q) ||
+        String(b.buchungsnummer ?? '').includes(q)
+      )
+    })
+  }
+
+  return rows
+}
+
+/**
+ * Storniert eine Buchung (Status=Storniert, StorniertAm=heute).
+ * Das Kontingent wird NICHT automatisch wieder erhöht — das soll der Admin
+ * bewusst entscheiden (Drag&Drop Ersatz, manuell nachtragen).
+ */
+export async function stornoBuchung(
+  id: string,
+  grund?: string,
+): Promise<Buchung> {
+  const heute = new Date().toISOString()
+  const existing = await getBuchungById(id)
+  const neueNotiz = grund
+    ? `${existing?.notizen ? existing.notizen + '\n' : ''}[Storno ${heute.slice(0, 10)}] ${grund}`
+    : existing?.notizen ?? undefined
+  const updated = await updateOne<BuchungFields>(TABLES.Buchungen, id, {
+    Status: 'Storniert',
+    StorniertAm: heute,
+    ...(neueNotiz !== undefined ? { Notizen: neueNotiz } : {}),
+  })
+  return rowToBuchung(updated)
 }
 
 export async function setBuchungStatus(
