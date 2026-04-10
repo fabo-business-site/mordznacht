@@ -5,16 +5,20 @@ export type NavItem = {
   href: string
   /** Wenn gesetzt, wird der Eintrag nur angezeigt wenn der User eine dieser Rollen hat (super_admin sieht alles). */
   requiresRole?: Role[]
+  /** Optionales kleines Badge (z.B. "Bald") — wird im Header/Mobile-Menu dezent gerendert. */
+  badge?: string
 }
 
 /**
  * Öffentliche Navigation — sichtbar für alle Besucher.
- * Reihenfolge gemäss Projektbrief Abschnitt 6 + FAQ aus CMS-Zusatz.
+ * Reihenfolge gemäss Projektbrief Abschnitt 6 + FAQ aus CMS-Zusatz +
+ * Shop-Platzhalter aus Ticketing-Zusatz.
  */
 export const publicNav: NavItem[] = [
   { label: 'Stücke', href: '/stuecke' },
   { label: 'Tickets', href: '/tickets' },
   { label: 'Gutscheine', href: '/gutscheine' },
+  { label: 'Shop', href: '/shop', badge: 'Bald' },
   { label: 'Team', href: '/team' },
   { label: 'Fotos', href: '/fotos' },
   { label: 'News', href: '/news' },

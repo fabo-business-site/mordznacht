@@ -24,13 +24,18 @@ export function HeaderDesktopNav({ items }: { items: NavItem[] }) {
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'inline-flex min-h-[44px] items-center px-3 font-sans text-sm font-medium transition-colors',
+                  'inline-flex min-h-[44px] items-center gap-2 px-3 font-sans text-sm font-medium transition-colors',
                   active
                     ? 'text-gold'
                     : 'text-foreground/80 hover:text-gold',
                 )}
               >
-                {item.label}
+                <span>{item.label}</span>
+                {item.badge ? (
+                  <span className="inline-flex items-center rounded-sm border border-gold/40 px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-gold/90">
+                    {item.badge}
+                  </span>
+                ) : null}
               </Link>
             </li>
           )

@@ -109,13 +109,18 @@ export function MobileNav({ items, siteName }: MobileNavProps) {
                   <Link
                     href={item.href}
                     className={cn(
-                      'flex min-h-[52px] items-center border-b border-gold/10 font-serif text-2xl transition-colors',
+                      'flex min-h-[52px] items-center gap-3 border-b border-gold/10 font-serif text-2xl transition-colors',
                       active
                         ? 'text-gold'
                         : 'text-foreground/90 hover:text-gold',
                     )}
                   >
-                    {item.label}
+                    <span>{item.label}</span>
+                    {item.badge ? (
+                      <span className="inline-flex items-center rounded-sm border border-gold/40 px-2 py-0.5 font-sans text-[10px] uppercase tracking-wider text-gold/90">
+                        {item.badge}
+                      </span>
+                    ) : null}
                   </Link>
                 </li>
               )
