@@ -1,0 +1,140 @@
+import { NextResponse } from 'next/server'
+import type Stripe from 'stripe'
+import { getStripe, isStripeConfigured } from '@/lib/stripe/client'
+import {
+  setBuchungStatus,
+  getBuchungById,
+  markGutscheinEingeloest,
+  validateGutschein,
+} from '@/lib/airtable'
+
+/**
+ * POST /api/webhooks/stripe
+ *
+ * Verifiziert Stripes Signatur und reagiert auf checkout.session.completed:
+ * setzt die Airtable-Buchung auf "Bezahlt" und löst optional einen
+ * Gutschein ein. PDF-/Ticket-Generierung folgt in Schritt 12, der
+ * Mailversand in Schritt 13 — der Webhook bleibt deshalb idempotent
+ * und schmal.
+ *
+ * Wichtig: Next.js darf den Body NICHT vorab parsen, sonst stimmt die
+ * Signatur nicht. Wir lesen ihn deshalb manuell als Text.
+ */
+
+export const runtime = 'nodejs'
+// Body unverändert empfangen (kein JSON-Parsing durch das Framework).
+export const dynamic = 'force-dynamic'
+
+export async function POST(req: Request) {
+  if (!isStripeConfigured()) {
+    return NextResponse.json(
+      { error: 'Stripe nicht konfiguriert.' },
+      { status: 503 },
+    )
+  }
+
+  const secret = process.env.STRIPE_WEBHOOK_SECRET
+  if (!secret) {
+    console.error('[webhooks/stripe] STRIPE_WEBHOOK_SECRET fehlt')
+    return NextResponse.json(
+      { error: 'Webhook-Secret fehlt.' },
+      { status: 503 },
+    )
+  }
+
+  const sig = req.headers.get('stripe-signature')
+  if (!sig) {
+    return NextResponse.json(
+      { error: 'Stripe-Signatur fehlt.' },
+      { status: 400 },
+    )
+  }
+
+  const stripe = getStripe()
+  let event: Stripe.Event
+  try {
+    const raw = await req.text()
+    event = stripe.webhooks.constructEvent(raw, sig, secret)
+  } catch (err) {
+    console.error('[webhooks/stripe] Signatur-Verifikation fehlgeschlagen', err)
+    return NextResponse.json(
+      { error: 'Ungültige Signatur.' },
+      { status: 400 },
+    )
+  }
+
+  try {
+    switch (event.type) {
+      case 'checkout.session.completed': {
+        const session = event.data.object as Stripe.Checkout.Session
+        const buchungId = session.metadata?.buchungId
+        if (!buchungId) {
+          console.warn('[webhooks/stripe] checkout.session.completed ohne buchungId')
+          break
+        }
+        const buchung = await getBuchungById(buchungId)
+        if (!buchung) {
+          console.error(
+            '[webhooks/stripe] Buchung nicht gefunden:',
+            buchungId,
+          )
+          break
+        }
+        if (buchung.status === 'Bezahlt') {
+          // Idempotent — nichts zu tun.
+          break
+        }
+        await setBuchungStatus(buchungId, 'Bezahlt', {
+          BezahltAm: new Date().toISOString(),
+          Zahlungsreferenz: session.payment_intent
+            ? String(session.payment_intent)
+            : session.id,
+        })
+
+        // Gutschein einlösen, falls einer mit der Buchung verknüpft war.
+        if (buchung.gutscheinCode) {
+          try {
+            const g = await validateGutschein(buchung.gutscheinCode)
+            if (g.ok) {
+              const label =
+                buchung.buchungsnummer != null
+                  ? `MZN-${new Date().getFullYear()}-${String(buchung.buchungsnummer).padStart(4, '0')}`
+                  : buchung.id
+              await markGutscheinEingeloest(g.id, label)
+            }
+          } catch (err) {
+            console.error('[webhooks/stripe] Gutschein-Einlösung fehlgeschlagen', err)
+          }
+        }
+
+        // TODO Schritt 12: Tickets-Records anlegen + PDF generieren.
+        // TODO Schritt 13: Buchungsbestätigungs-Mail mit Ticket-PDF versenden.
+        break
+      }
+
+      case 'checkout.session.expired': {
+        const session = event.data.object as Stripe.Checkout.Session
+        const buchungId = session.metadata?.buchungId
+        if (buchungId) {
+          await setBuchungStatus(buchungId, 'Abgelaufen').catch((e) =>
+            console.error('[webhooks/stripe] expired update failed', e),
+          )
+          // TODO Schritt 12: Kontingent zurückbuchen.
+        }
+        break
+      }
+
+      default:
+        // Andere Events ignorieren wir bewusst.
+        break
+    }
+  } catch (error) {
+    console.error('[webhooks/stripe] Verarbeitung fehlgeschlagen', error)
+    return NextResponse.json(
+      { error: 'Webhook-Verarbeitung fehlgeschlagen.' },
+      { status: 500 },
+    )
+  }
+
+  return NextResponse.json({ received: true })
+}

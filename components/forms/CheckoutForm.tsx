@@ -138,7 +138,15 @@ export function CheckoutForm({
           return
         }
         const data = (await res.json()) as { next?: string }
-        if (data.next) router.push(data.next)
+        if (data.next) {
+          // Stripe-URL ist absolut → externer Redirect via window.location.
+          // Interne Pfade laufen via Router, damit Loading-States erhalten bleiben.
+          if (/^https?:\/\//.test(data.next)) {
+            window.location.href = data.next
+          } else {
+            router.push(data.next)
+          }
+        }
       } catch {
         setGlobalError('Netzwerkfehler. Bitte später erneut versuchen.')
       }

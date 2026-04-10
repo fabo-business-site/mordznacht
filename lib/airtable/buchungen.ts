@@ -60,6 +60,10 @@ type BuchungFields = {
   NewsletterAngemeldet?: boolean
   ZahlungsMethode?: ZahlungsMethode
   Buchungsnummer?: number
+  StripeSessionID?: string
+  LLBReferenz?: string
+  BezahltAm?: string
+  StorniertAm?: string
 }
 
 function rowToBuchung(r: { id: string; fields: BuchungFields }): Buchung {

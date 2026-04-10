@@ -5,8 +5,11 @@ import {
   decrementKontingent,
   getEventById,
   validateGutschein,
+  setBuchungStatus,
 } from '@/lib/airtable'
 import { rateLimit, ipFromRequest } from '@/lib/utils/rateLimit'
+import { isStripeConfigured } from '@/lib/stripe/client'
+import { createStripeCheckoutSession } from '@/lib/stripe/checkout'
 
 /**
  * POST /api/checkout/start
@@ -147,13 +150,57 @@ export async function POST(req: Request) {
       newsletterAngemeldet: d.newsletterAngemeldet,
     })
 
+    // Stripe-Pfad: Hosted Checkout Session erstellen und URL zurückgeben.
+    if (d.zahlungsmethode === 'stripe' && isStripeConfigured()) {
+      try {
+        const label =
+          buchung.buchungsnummer != null
+            ? `MZN-${new Date().getFullYear()}-${String(buchung.buchungsnummer).padStart(4, '0')}`
+            : buchung.id
+        const session = await createStripeCheckoutSession({
+          buchungId: buchung.id,
+          buchungsnummerLabel: label,
+          eventName: event.name,
+          endbetrag,
+          email: d.email,
+          anzahlTickets: d.anzahlTickets,
+        })
+        await setBuchungStatus(buchung.id, 'Reserviert', {
+          StripeSessionID: session.id,
+        }).catch((e) => {
+          console.error('[checkout/start] Konnte StripeSessionID nicht speichern', e)
+        })
+        return NextResponse.json({
+          ok: true,
+          buchungId: buchung.id,
+          buchungsnummer: buchung.buchungsnummer,
+          zahlungsmethode: 'stripe',
+          endbetrag,
+          next: session.url,
+          stripeSessionId: session.id,
+        })
+      } catch (error) {
+        console.error('[checkout/start] Stripe-Session fehlgeschlagen', error)
+        // Fallback: zeige Pending-Seite mit Hinweis statt Fehler.
+        return NextResponse.json({
+          ok: true,
+          buchungId: buchung.id,
+          buchungsnummer: buchung.buchungsnummer,
+          zahlungsmethode: 'stripe',
+          endbetrag,
+          next: `/tickets/checkout/${buchung.id}`,
+          stripeError: true,
+        })
+      }
+    }
+
+    // LLB-Pfad bzw. Stripe-Fallback: zeige Pending-/Bestätigungsseite.
     return NextResponse.json({
       ok: true,
       buchungId: buchung.id,
       buchungsnummer: buchung.buchungsnummer,
       zahlungsmethode: d.zahlungsmethode,
       endbetrag,
-      // In Schritt 10/11 wird hier eine echte Stripe-/LLB-URL eingefügt.
       next: `/tickets/checkout/${buchung.id}`,
     })
   } catch (error) {
