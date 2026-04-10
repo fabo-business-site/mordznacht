@@ -21,6 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: url('/tickets'), lastModified: now, changeFrequency: 'daily', priority: 0.9 },
     { url: url('/stuecke'), lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: url('/gutscheine'), lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: url('/gutscheine/kaufen'), lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: url('/team'), lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: url('/sponsoren'), lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     { url: url('/fotos'), lastModified: now, changeFrequency: 'monthly', priority: 0.6 },

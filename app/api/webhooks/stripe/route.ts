@@ -8,6 +8,7 @@ import {
   validateGutschein,
 } from '@/lib/airtable'
 import { fulfillBuchung } from '@/lib/tickets/fulfill'
+import { fulfillGutscheinFromSession } from '@/lib/gutscheine/fulfill'
 import { sendBuchungsbestaetigungForBuchung } from '@/lib/mail/send'
 
 /**
@@ -69,6 +70,21 @@ export async function POST(req: Request) {
     switch (event.type) {
       case 'checkout.session.completed': {
         const session = event.data.object as Stripe.Checkout.Session
+
+        // Gutschein-Kauf läuft über eine eigene Session mit kind=gutschein.
+        if (session.metadata?.kind === 'gutschein') {
+          try {
+            await fulfillGutscheinFromSession(session)
+          } catch (err) {
+            console.error(
+              '[webhooks/stripe] fulfillGutschein fehlgeschlagen',
+              session.id,
+              err,
+            )
+          }
+          break
+        }
+
         const buchungId = session.metadata?.buchungId
         if (!buchungId) {
           console.warn('[webhooks/stripe] checkout.session.completed ohne buchungId')

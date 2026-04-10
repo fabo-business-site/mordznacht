@@ -265,6 +265,152 @@ export function llbInstruktionenTemplate(d: LlbInstruktionenData): {
   return { subject, html: layout(subject, inner, preheader), text }
 }
 
+// ---------- Gutschein — Käufer-Bestätigung ----------
+
+export type GutscheinKaeuferData = {
+  kaeuferName: string
+  code: string
+  wert: number
+  empfaengerName?: string | null
+  empfaengerEmail?: string | null
+  ablaufDatum: string | null
+}
+
+export function gutscheinKaeuferTemplate(d: GutscheinKaeuferData): {
+  subject: string
+  html: string
+  text: string
+} {
+  const subject = `Dein Gutschein ist da — ${d.code}`
+  const preheader = `Der ${chf(d.wert)}-Gutschein für ${d.empfaengerName ?? 'dich'} ist einsatzbereit.`
+
+  const geschenkHinweis = d.empfaengerEmail
+    ? p(
+        `Wir haben den Gutschein bereits parallel an <strong>${escapeHtml(d.empfaengerEmail)}</strong> geschickt. Du brauchst nichts weiter zu tun — das PDF hängt trotzdem auch an dieser Mail, falls du es selbst ausdrucken oder weiterleiten möchtest.`,
+      )
+    : p(
+        `Das Gutschein-PDF hängt an dieser Mail. Du kannst es ausdrucken, per Messenger weiterleiten oder direkt bei dir selbst behalten.`,
+      )
+
+  const inner = `
+    ${h1('Vielen Dank')}
+    ${p(`Hallo ${escapeHtml(d.kaeuferName)},`)}
+    ${p(
+      `dein Mord&rsquo;Z&rsquo;Nacht-Gutschein ist bezahlt und einsatzbereit. ${d.empfaengerName ? `Wir wünschen <strong>${escapeHtml(d.empfaengerName)}</strong> einen unvergesslichen Krimi-Abend.` : ''}`,
+    )}
+
+    ${panel(`
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+        ${dataRow('Wert', chf(d.wert), COLORS.gold)}
+        ${dataRow('Gutschein-Code', `<span style="font-family:monospace;letter-spacing:2px;">${escapeHtml(d.code)}</span>`, COLORS.gold)}
+        ${d.empfaengerName ? dataRow('Für', escapeHtml(d.empfaengerName)) : ''}
+        ${d.ablaufDatum ? dataRow('Gültig bis', escapeHtml(d.ablaufDatum)) : ''}
+      </table>
+    `)}
+
+    ${geschenkHinweis}
+
+    ${p('Der Gutschein ist online im Checkout einlösbar — für jedes Stück und jeden Termin auf mordznacht.com.')}
+
+    ${cta('https://mordznacht.com/tickets', 'Zum Spielplan')}
+  `
+
+  const text = [
+    `Vielen Dank — Gutschein ${d.code}`,
+    ``,
+    `Hallo ${d.kaeuferName},`,
+    ``,
+    `dein Gutschein über ${chf(d.wert)} ist einsatzbereit.`,
+    `Gutschein-Code: ${d.code}`,
+    d.empfaengerName ? `Für: ${d.empfaengerName}` : '',
+    d.ablaufDatum ? `Gültig bis: ${d.ablaufDatum}` : '',
+    ``,
+    d.empfaengerEmail
+      ? `Wir haben den Gutschein parallel an ${d.empfaengerEmail} geschickt.`
+      : `Das PDF hängt an dieser Mail.`,
+    ``,
+    `Einlösung im Checkout auf https://mordznacht.com/tickets`,
+    ``,
+    `Mord'Z'Nacht · https://mordznacht.com`,
+  ]
+    .filter(Boolean)
+    .join('\n')
+
+  return { subject, html: layout(subject, inner, preheader), text }
+}
+
+// ---------- Gutschein — Empfänger-Geschenk ----------
+
+export type GutscheinEmpfaengerData = {
+  empfaengerName: string
+  kaeuferName: string
+  persoenlicheNachricht: string | null
+  code: string
+  wert: number
+  ablaufDatum: string | null
+}
+
+export function gutscheinEmpfaengerTemplate(d: GutscheinEmpfaengerData): {
+  subject: string
+  html: string
+  text: string
+} {
+  const subject = `${d.kaeuferName} schenkt dir einen Abend bei Mord'Z'Nacht`
+  const preheader = `${chf(d.wert)} für einen Krimi-Dinner-Abend deiner Wahl.`
+
+  const msgBlock = d.persoenlicheNachricht
+    ? panel(
+        `<div style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:15px;color:${COLORS.foreground};white-space:pre-wrap;">&laquo; ${escapeHtml(d.persoenlicheNachricht)} &raquo;</div>
+         <div style="margin-top:12px;font-size:12px;color:${COLORS.muted};">— ${escapeHtml(d.kaeuferName)}</div>`,
+      )
+    : ''
+
+  const inner = `
+    ${h1('Ein Geschenk für dich')}
+    ${p(`Hallo ${escapeHtml(d.empfaengerName)},`)}
+    ${p(
+      `<strong>${escapeHtml(d.kaeuferName)}</strong> hat dir einen Abend bei Mord&rsquo;Z&rsquo;Nacht geschenkt — Dinner-Krimi-Theater im Herzen von Liechtenstein.`,
+    )}
+
+    ${msgBlock}
+
+    ${panel(`
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+        ${dataRow('Wert', chf(d.wert), COLORS.gold)}
+        ${dataRow('Gutschein-Code', `<span style="font-family:monospace;letter-spacing:2px;">${escapeHtml(d.code)}</span>`, COLORS.gold)}
+        ${d.ablaufDatum ? dataRow('Gültig bis', escapeHtml(d.ablaufDatum)) : ''}
+      </table>
+    `)}
+
+    ${p('Du kannst den Gutschein direkt beim Online-Checkout einlösen — wähle dein Stück und deinen Termin, im letzten Schritt gibst du den Code ein.')}
+
+    ${cta('https://mordznacht.com/tickets', 'Termin auswählen')}
+
+    ${p(`<span style="color:${COLORS.muted};font-size:13px;">Der Gutschein als PDF hängt an dieser Mail.</span>`)}
+  `
+
+  const text = [
+    `${d.kaeuferName} schenkt dir einen Abend bei Mord'Z'Nacht`,
+    ``,
+    `Hallo ${d.empfaengerName},`,
+    ``,
+    d.persoenlicheNachricht
+      ? `"${d.persoenlicheNachricht}"\n— ${d.kaeuferName}\n`
+      : '',
+    `Gutschein-Wert: ${chf(d.wert)}`,
+    `Code: ${d.code}`,
+    d.ablaufDatum ? `Gültig bis: ${d.ablaufDatum}` : '',
+    ``,
+    `Einlösen im Checkout auf https://mordznacht.com/tickets`,
+    ``,
+    `Mord'Z'Nacht · https://mordznacht.com`,
+  ]
+    .filter(Boolean)
+    .join('\n')
+
+  return { subject, html: layout(subject, inner, preheader), text }
+}
+
 // ---------- Kontakt-Benachrichtigung an Admin ----------
 
 export type KontaktNotificationData = {

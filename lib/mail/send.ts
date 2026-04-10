@@ -23,9 +23,13 @@ import {
 } from './client'
 import {
   buchungsbestaetigungTemplate,
+  gutscheinEmpfaengerTemplate,
+  gutscheinKaeuferTemplate,
   kontaktNotificationTemplate,
   llbInstruktionenTemplate,
   type BuchungsbestaetigungData,
+  type GutscheinEmpfaengerData,
+  type GutscheinKaeuferData,
   type KontaktNotificationData,
   type LlbInstruktionenData,
 } from './templates'
@@ -231,6 +235,56 @@ export async function sendLlbInstruktionenForBuchung(args: {
       kontoinhaber: args.kontoinhaber,
       zahlungsreferenz: label,
     },
+  })
+}
+
+/**
+ * Gutschein-Bestätigung für den Käufer — mit PDF-Anhang.
+ */
+export async function sendGutscheinKaeufer(args: {
+  to: string
+  data: GutscheinKaeuferData
+  pdfBuffer: Buffer
+}): Promise<SendResult> {
+  const tpl = gutscheinKaeuferTemplate(args.data)
+  return baseSend({
+    to: args.to,
+    replyTo: 'tickets@mordznacht.com',
+    subject: tpl.subject,
+    html: tpl.html,
+    text: tpl.text,
+    attachments: [
+      {
+        filename: `Gutschein-${args.data.code}.pdf`,
+        content: args.pdfBuffer,
+        contentType: 'application/pdf',
+      },
+    ],
+  })
+}
+
+/**
+ * Gutschein-Geschenkmail an den Empfänger — mit PDF-Anhang.
+ */
+export async function sendGutscheinEmpfaenger(args: {
+  to: string
+  data: GutscheinEmpfaengerData
+  pdfBuffer: Buffer
+}): Promise<SendResult> {
+  const tpl = gutscheinEmpfaengerTemplate(args.data)
+  return baseSend({
+    to: args.to,
+    replyTo: 'tickets@mordznacht.com',
+    subject: tpl.subject,
+    html: tpl.html,
+    text: tpl.text,
+    attachments: [
+      {
+        filename: `Gutschein-${args.data.code}.pdf`,
+        content: args.pdfBuffer,
+        contentType: 'application/pdf',
+      },
+    ],
   })
 }
 
