@@ -52,7 +52,7 @@ export default async function CheckoutPendingPage({ params }: Params) {
       <Section tone="dark" spacing="md">
         <Container size="md">
           <div className="rounded-2xl border border-gold/20 bg-[#0c0c0c] p-8">
-            <p className="font-sans text-xs uppercase tracking-[0.2em] text-gold">
+            <p className="font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
               Buchungsnummer
             </p>
             <p className="mt-1 font-serif text-2xl text-foreground">{referenz}</p>
@@ -81,7 +81,7 @@ export default async function CheckoutPendingPage({ params }: Params) {
                   <dt className="text-xs uppercase tracking-wider text-foreground/50">
                     Gutschein
                   </dt>
-                  <dd className="mt-1 text-gold">− {chf(buchung.gutscheinAbzug)}</dd>
+                  <dd className="mt-1 text-bordeaux-light">− {chf(buchung.gutscheinAbzug)}</dd>
                 </div>
               ) : null}
               <div>
@@ -105,7 +105,7 @@ export default async function CheckoutPendingPage({ params }: Params) {
 
           {istStripe ? (
             <div className="mt-6 rounded-2xl border border-gold/20 bg-[#0c0c0c] p-8 text-center">
-              <h2 className="font-serif text-2xl text-gold">
+              <h2 className="font-serif text-2xl text-bordeaux-light">
                 Karten-Zahlung
               </h2>
               <p className="mt-3 font-sans text-sm leading-relaxed text-foreground/80">
@@ -119,7 +119,7 @@ export default async function CheckoutPendingPage({ params }: Params) {
                 </Button>
                 <Link
                   href="/tickets"
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-gold/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-gold transition-colors hover:bg-gold/10"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-gold/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10"
                 >
                   Zurück zum Spielplan
                 </Link>
@@ -127,7 +127,7 @@ export default async function CheckoutPendingPage({ params }: Params) {
             </div>
           ) : (
             <div className="mt-6 rounded-2xl border border-gold/20 bg-[#0c0c0c] p-8">
-              <h2 className="font-serif text-2xl text-gold">Zahlungsdaten</h2>
+              <h2 className="font-serif text-2xl text-bordeaux-light">Zahlungsdaten</h2>
               <p className="mt-2 font-sans text-sm text-foreground/70">
                 Bitte überweise den Betrag innerhalb von 5 Tagen unter
                 Angabe der Referenznummer.
@@ -153,14 +153,14 @@ export default async function CheckoutPendingPage({ params }: Params) {
                 </div>
                 <div className="flex items-start justify-between gap-4">
                   <dt className="text-foreground/60">Referenz</dt>
-                  <dd className="text-right font-mono text-gold">{referenz}</dd>
+                  <dd className="text-right font-mono text-bordeaux-light">{referenz}</dd>
                 </div>
               </dl>
               <p className="mt-6 font-sans text-xs leading-relaxed text-foreground/60">
                 Sobald wir die Zahlung empfangen haben, schicken wir dir die
                 Tickets als PDF an die hinterlegte E-Mail-Adresse. Bei Fragen
                 erreichst du uns jederzeit über das{' '}
-                <Link href="/kontakt" className="text-gold hover:underline">
+                <Link href="/kontakt" className="text-bordeaux-light hover:underline">
                   Kontaktformular
                 </Link>
                 .

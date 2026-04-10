@@ -40,7 +40,7 @@ function fmtCHF(n: number): string {
 
 function statusBadge(status: BuchungStatus) {
   const toneMap: Record<BuchungStatus, string> = {
-    Reserviert: 'border-gold/40 bg-gold/10 text-gold',
+    Reserviert: 'border-gold/40 bg-gold/10 text-bordeaux-light',
     Bezahlt: 'border-green-600/40 bg-green-900/20 text-green-300',
     Storniert: 'border-bordeaux-light/40 bg-bordeaux/10 text-bordeaux-light',
     Abgelaufen: 'border-foreground/20 bg-foreground/5 text-foreground/50',
@@ -193,7 +193,7 @@ export default async function AdminBuchungenPage({
         <div className="md:col-span-5">
           <button
             type="submit"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-gold/40 bg-gold/10 px-6 font-sans text-xs uppercase tracking-[0.2em] text-gold hover:bg-gold/20"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-gold/40 bg-gold/10 px-6 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light hover:bg-gold/20"
           >
             Filter anwenden
           </button>
@@ -224,10 +224,10 @@ export default async function AdminBuchungenPage({
           </div>
         </div>
         <div className="rounded-2xl border border-gold/30 bg-gold/5 p-4">
-          <div className="font-sans text-xs uppercase tracking-wider text-gold/70">
+          <div className="font-sans text-xs uppercase tracking-wider text-bordeaux-light/70">
             Offen (Reserviert)
           </div>
-          <div className="mt-1 font-serif text-2xl text-gold">
+          <div className="mt-1 font-serif text-2xl text-bordeaux-light">
             {fmtCHF(offen)}
           </div>
         </div>
@@ -268,7 +268,7 @@ export default async function AdminBuchungenPage({
                   <td className="px-4 py-3 font-mono text-xs text-foreground/80">
                     <Link
                       href={`/admin/finanzen/buchungen/${b.id}`}
-                      className="text-gold hover:underline"
+                      className="text-bordeaux-light hover:underline"
                     >
                       #{b.buchungsnummer ?? '—'}
                     </Link>

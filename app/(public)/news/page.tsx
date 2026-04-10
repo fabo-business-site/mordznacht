@@ -79,7 +79,7 @@ export default async function NewsListePage() {
                       />
                     )}
                     <div className="flex flex-1 flex-col gap-3 p-6">
-                      <div className="flex items-center gap-3 font-sans text-xs uppercase tracking-[0.2em] text-gold">
+                      <div className="flex items-center gap-3 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
                         <span>{KATEGORIE_LABEL[artikel.kategorie] ?? 'News'}</span>
                         {artikel.publiziertAm ? (
                           <>
@@ -90,7 +90,7 @@ export default async function NewsListePage() {
                           </>
                         ) : null}
                       </div>
-                      <h2 className="font-serif text-xl text-foreground transition group-hover:text-gold">
+                      <h2 className="font-serif text-xl text-foreground transition group-hover:text-bordeaux-light">
                         {artikel.titel}
                       </h2>
                       {artikel.kurzbeschreibung ? (
@@ -98,7 +98,7 @@ export default async function NewsListePage() {
                           {artikel.kurzbeschreibung}
                         </p>
                       ) : null}
-                      <span className="mt-auto pt-2 font-sans text-sm uppercase tracking-[0.2em] text-gold">
+                      <span className="mt-auto pt-2 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light">
                         Weiterlesen →
                       </span>
                     </div>

@@ -97,7 +97,7 @@ function ProbeBlock({
   if (proben.length === 0) {
     return (
       <section>
-        <h2 className="mb-4 font-sans text-xs uppercase tracking-[0.2em] text-gold">
+        <h2 className="mb-4 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
           {titel}
         </h2>
         <p className="font-sans text-sm text-foreground/50">
@@ -108,7 +108,7 @@ function ProbeBlock({
   }
   return (
     <section>
-      <h2 className="mb-4 font-sans text-xs uppercase tracking-[0.2em] text-gold">
+      <h2 className="mb-4 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
         {titel} ({proben.length})
       </h2>
       <div className="grid gap-4 md:grid-cols-2">

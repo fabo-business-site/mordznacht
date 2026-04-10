@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 function Stars({ value }: { value: number }) {
   const full = Math.round(value)
   return (
-    <span aria-label={`${value.toFixed(1)} von 5 Sternen`} className="text-gold">
+    <span aria-label={`${value.toFixed(1)} von 5 Sternen`} className="text-bordeaux-light">
       {'★'.repeat(full)}
       <span className="text-foreground/20">{'★'.repeat(5 - full)}</span>
     </span>
@@ -66,7 +66,7 @@ export default async function BewertungenPage() {
           <Container size="md">
             <div className="grid gap-6 rounded-2xl border border-gold/20 bg-[#0c0c0c] p-8 text-center sm:grid-cols-3">
               <div>
-                <div className="font-serif text-4xl text-gold">
+                <div className="font-serif text-4xl text-bordeaux-light">
                   {stats.durchschnitt.toFixed(1)}
                 </div>
                 <div className="mt-1 font-sans text-xs uppercase tracking-[0.2em] text-foreground/60">
@@ -74,7 +74,7 @@ export default async function BewertungenPage() {
                 </div>
               </div>
               <div>
-                <div className="font-serif text-4xl text-gold">
+                <div className="font-serif text-4xl text-bordeaux-light">
                   {stats.anzahl}
                 </div>
                 <div className="mt-1 font-sans text-xs uppercase tracking-[0.2em] text-foreground/60">
@@ -82,7 +82,7 @@ export default async function BewertungenPage() {
                 </div>
               </div>
               <div>
-                <div className="font-serif text-4xl text-gold">
+                <div className="font-serif text-4xl text-bordeaux-light">
                   {stats.weiterempfehlungProzent}%
                 </div>
                 <div className="mt-1 font-sans text-xs uppercase tracking-[0.2em] text-foreground/60">
@@ -131,24 +131,24 @@ export default async function BewertungenPage() {
                       „{b.kommentar}"
                     </p>
                   ) : null}
-                  <div className="mt-auto font-serif text-sm text-gold">
+                  <div className="mt-auto font-serif text-sm text-bordeaux-light">
                     — {b.oeffentlicherName ?? 'Anonym'}
                   </div>
                   <div className="grid grid-cols-4 gap-2 border-t border-gold/10 pt-3 font-sans text-xs text-foreground/60">
                     <div className="text-center">
-                      <div className="text-gold">{b.sterneShow}</div>
+                      <div className="text-bordeaux-light">{b.sterneShow}</div>
                       <div>Show</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-gold">{b.sterneEssen}</div>
+                      <div className="text-bordeaux-light">{b.sterneEssen}</div>
                       <div>Essen</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-gold">{b.sterneService}</div>
+                      <div className="text-bordeaux-light">{b.sterneService}</div>
                       <div>Service</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-gold">{b.sterneGesamt}</div>
+                      <div className="text-bordeaux-light">{b.sterneGesamt}</div>
                       <div>Gesamt</div>
                     </div>
                   </div>

@@ -121,7 +121,7 @@ export default async function EventDetailPage({ params }: Params) {
           <div className="grid gap-8 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-8 sm:grid-cols-2">
             <dl className="space-y-4 font-sans text-sm text-foreground/80">
               <div>
-                <dt className="text-xs uppercase tracking-[0.2em] text-gold">
+                <dt className="text-xs uppercase tracking-[0.2em] text-bordeaux-light">
                   Datum
                 </dt>
                 <dd className="mt-1 text-base text-foreground">
@@ -129,7 +129,7 @@ export default async function EventDetailPage({ params }: Params) {
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-[0.2em] text-gold">
+                <dt className="text-xs uppercase tracking-[0.2em] text-bordeaux-light">
                   Einlass / Beginn
                 </dt>
                 <dd className="mt-1 text-base text-foreground">
@@ -137,14 +137,14 @@ export default async function EventDetailPage({ params }: Params) {
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-[0.2em] text-gold">
+                <dt className="text-xs uppercase tracking-[0.2em] text-bordeaux-light">
                   Restaurant
                 </dt>
                 <dd className="mt-1 text-base text-foreground">
                   {event.restaurantId ? (
                     <Link
                       href={`/restaurants/${event.restaurantId}`}
-                      className="text-gold hover:underline"
+                      className="text-bordeaux-light hover:underline"
                     >
                       {restaurantDisplayName ?? 'Zur Spielstätte'}
                     </Link>
@@ -156,7 +156,7 @@ export default async function EventDetailPage({ params }: Params) {
             </dl>
             <dl className="space-y-4 font-sans text-sm text-foreground/80">
               <div>
-                <dt className="text-xs uppercase tracking-[0.2em] text-gold">
+                <dt className="text-xs uppercase tracking-[0.2em] text-bordeaux-light">
                   Preis pro Person
                 </dt>
                 <dd className="mt-1 text-base text-foreground">
@@ -164,7 +164,7 @@ export default async function EventDetailPage({ params }: Params) {
                 </dd>
               </div>
               <div>
-                <dt className="text-xs uppercase tracking-[0.2em] text-gold">
+                <dt className="text-xs uppercase tracking-[0.2em] text-bordeaux-light">
                   Verfügbarkeit
                 </dt>
                 <dd className="mt-1 text-base text-foreground">
@@ -175,7 +175,7 @@ export default async function EventDetailPage({ params }: Params) {
               </div>
               {event.stornofristStunden ? (
                 <div>
-                  <dt className="text-xs uppercase tracking-[0.2em] text-gold">
+                  <dt className="text-xs uppercase tracking-[0.2em] text-bordeaux-light">
                     Stornierung möglich bis
                   </dt>
                   <dd className="mt-1 text-base text-foreground">
@@ -188,7 +188,7 @@ export default async function EventDetailPage({ params }: Params) {
 
           {event.notizen ? (
             <div className="mt-6 rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6">
-              <h2 className="mb-3 font-sans text-xs uppercase tracking-[0.2em] text-gold">
+              <h2 className="mb-3 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
                 Hinweise
               </h2>
               <p className="whitespace-pre-line font-sans text-sm leading-relaxed text-foreground/80">
@@ -214,7 +214,7 @@ export default async function EventDetailPage({ params }: Params) {
             )}
             <Link
               href="/tickets"
-              className="inline-flex min-h-[56px] items-center justify-center rounded-sm border border-gold/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-gold transition-colors hover:bg-gold/10"
+              className="inline-flex min-h-[56px] items-center justify-center rounded-sm border border-gold/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10"
             >
               Alle Termine
             </Link>

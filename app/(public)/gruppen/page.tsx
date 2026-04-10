@@ -54,7 +54,7 @@ export default function GruppenPage() {
         <Container size="lg">
           <h2
             id="gruppen-vorteile"
-            className="mb-10 text-center font-sans text-xs uppercase tracking-[0.3em] text-gold sm:text-sm"
+            className="mb-10 text-center font-sans text-xs uppercase tracking-[0.3em] text-bordeaux-light sm:text-sm"
           >
             Was euch erwartet
           </h2>
@@ -64,7 +64,7 @@ export default function GruppenPage() {
                 key={v.titel}
                 className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6"
               >
-                <h3 className="mb-2 font-serif text-xl text-gold">{v.titel}</h3>
+                <h3 className="mb-2 font-serif text-xl text-bordeaux-light">{v.titel}</h3>
                 <p className="font-sans text-sm leading-relaxed text-foreground/80">
                   {v.text}
                 </p>
@@ -94,7 +94,7 @@ export default function GruppenPage() {
           <div className="rounded-2xl border border-gold/30 bg-[#0c0c0c] p-8 text-center">
             <h2
               id="gruppen-exklusiv"
-              className="mb-3 font-sans text-xs uppercase tracking-[0.3em] text-gold"
+              className="mb-3 font-sans text-xs uppercase tracking-[0.3em] text-bordeaux-light"
             >
               Noch mehr Privatsphäre?
             </h2>
@@ -107,7 +107,7 @@ export default function GruppenPage() {
             </p>
             <Link
               href="/exklusiv"
-              className="inline-flex items-center gap-2 rounded-sm border border-gold/40 px-6 py-3 font-sans text-sm uppercase tracking-[0.2em] text-gold transition-colors hover:bg-gold/10"
+              className="inline-flex items-center gap-2 rounded-sm border border-gold/40 px-6 py-3 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10"
             >
               Mehr erfahren <span aria-hidden="true">→</span>
             </Link>

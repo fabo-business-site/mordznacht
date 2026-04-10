@@ -69,7 +69,7 @@ export default async function AdminCmsHubPage() {
             href={s.href}
             className="group rounded-2xl border border-gold/15 bg-[#0c0c0c] p-5 transition hover:border-gold/40 hover:bg-[#111]"
           >
-            <h2 className="mb-2 font-display text-xl text-foreground group-hover:text-gold">
+            <h2 className="mb-2 font-display text-xl text-foreground group-hover:text-bordeaux-light">
               {s.title}
             </h2>
             <p className="font-sans text-sm text-foreground/60">

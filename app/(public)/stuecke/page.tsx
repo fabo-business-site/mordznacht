@@ -64,7 +64,7 @@ export default async function StueckeListePage() {
                       />
                     )}
                     <div className="flex flex-1 flex-col gap-3 p-6">
-                      <h2 className="font-serif text-2xl text-foreground transition group-hover:text-gold">
+                      <h2 className="font-serif text-2xl text-foreground transition group-hover:text-bordeaux-light">
                         {stueck.titel}
                       </h2>
                       {stueck.kurzbeschreibung ? (
@@ -72,7 +72,7 @@ export default async function StueckeListePage() {
                           {stueck.kurzbeschreibung}
                         </p>
                       ) : null}
-                      <span className="mt-auto inline-flex items-center gap-2 pt-2 font-sans text-sm uppercase tracking-[0.2em] text-gold">
+                      <span className="mt-auto inline-flex items-center gap-2 pt-2 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light">
                         Fall öffnen <span aria-hidden="true">→</span>
                       </span>
                     </div>

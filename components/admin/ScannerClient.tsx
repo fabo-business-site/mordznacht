@@ -283,7 +283,7 @@ export function ScannerClient({ events }: Props) {
               type="button"
               onClick={() => void startCamera()}
               disabled={!barcodeSupported}
-              className="rounded-sm border border-gold/40 bg-gold/10 px-3 py-1 font-sans text-xs uppercase tracking-wider text-gold hover:bg-gold/20 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-sm border border-gold/40 bg-gold/10 px-3 py-1 font-sans text-xs uppercase tracking-wider text-bordeaux-light hover:bg-gold/20 disabled:cursor-not-allowed disabled:opacity-40"
             >
               Kamera starten
             </button>
@@ -338,7 +338,7 @@ export function ScannerClient({ events }: Props) {
           />
           <button
             type="submit"
-            className="rounded-sm border border-gold/40 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-gold hover:bg-gold/20"
+            className="rounded-sm border border-gold/40 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light hover:bg-gold/20"
           >
             Prüfen
           </button>
@@ -374,7 +374,7 @@ export function ScannerClient({ events }: Props) {
               : isStorniert
                 ? 'border-bordeaux-light/50 bg-bordeaux/20 text-bordeaux-light'
                 : hasWarnings || !buchungOk
-                  ? 'border-gold/50 bg-gold/10 text-gold'
+                  ? 'border-gold/50 bg-gold/10 text-bordeaux-light'
                   : 'border-green-600/50 bg-green-900/20 text-green-300'
           }`}
         >

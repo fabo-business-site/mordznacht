@@ -78,7 +78,7 @@ export default async function TeamPage() {
                       {person.vorname} {person.nachname}
                     </h3>
                     {person.rollenBeschreibung ? (
-                      <p className="font-sans text-xs uppercase tracking-[0.2em] text-gold">
+                      <p className="font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
                         {person.rollenBeschreibung}
                       </p>
                     ) : null}
@@ -192,7 +192,7 @@ function TeamCard({
             {person.vorname} {person.nachname}
           </h3>
           {person.funktion ? (
-            <p className="font-sans text-xs uppercase tracking-[0.2em] text-gold">
+            <p className="font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
               {person.funktion}
             </p>
           ) : null}

@@ -96,7 +96,7 @@ export function SeiteninhaltManager({ initial }: Props) {
               >
                 <span>{key}</span>
                 {initialMap[key] !== values[key] ? (
-                  <span className="text-gold">• geändert</span>
+                  <span className="text-bordeaux-light">• geändert</span>
                 ) : null}
               </label>
               <textarea
@@ -133,7 +133,7 @@ export function SeiteninhaltManager({ initial }: Props) {
           <button
             type="button"
             onClick={handleAddNew}
-            className="shrink-0 rounded-sm border border-gold/40 px-4 py-2 font-sans text-xs uppercase tracking-wider text-gold transition hover:bg-gold/10"
+            className="shrink-0 rounded-sm border border-gold/40 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/10"
           >
             Hinzufügen
           </button>
@@ -162,7 +162,7 @@ export function SeiteninhaltManager({ initial }: Props) {
           type="button"
           onClick={handleSaveAll}
           disabled={pending}
-          className="rounded-sm border border-gold/50 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-gold transition hover:bg-gold/20 disabled:opacity-50"
+          className="rounded-sm border border-gold/50 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/20 disabled:opacity-50"
         >
           {pending ? 'Speichert …' : 'Alle Änderungen speichern'}
         </button>

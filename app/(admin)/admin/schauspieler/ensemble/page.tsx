@@ -87,7 +87,7 @@ function PersonGrid({
 }) {
   return (
     <section>
-      <h2 className="mb-4 font-sans text-xs uppercase tracking-[0.2em] text-gold">
+      <h2 className="mb-4 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
         {titel} ({people.length})
       </h2>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

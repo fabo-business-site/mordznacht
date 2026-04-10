@@ -112,7 +112,7 @@ export default async function RestaurantDetailPage({ params }: Params) {
               <dl className="mt-2 grid gap-4 sm:grid-cols-2">
                 {restaurant.adresse || restaurant.ort ? (
                   <div>
-                    <dt className="text-xs uppercase tracking-[0.2em] text-gold">
+                    <dt className="text-xs uppercase tracking-[0.2em] text-bordeaux-light">
                       Adresse
                     </dt>
                     <dd className="mt-1 text-foreground">
@@ -130,13 +130,13 @@ export default async function RestaurantDetailPage({ params }: Params) {
                 ) : null}
                 {restaurant.telefon ? (
                   <div>
-                    <dt className="text-xs uppercase tracking-[0.2em] text-gold">
+                    <dt className="text-xs uppercase tracking-[0.2em] text-bordeaux-light">
                       Telefon
                     </dt>
                     <dd className="mt-1 text-foreground">
                       <a
                         href={`tel:${restaurant.telefon.replace(/\s+/g, '')}`}
-                        className="hover:text-gold"
+                        className="hover:text-bordeaux-light"
                       >
                         {restaurant.telefon}
                       </a>
@@ -145,7 +145,7 @@ export default async function RestaurantDetailPage({ params }: Params) {
                 ) : null}
                 {restaurant.website ? (
                   <div className="sm:col-span-2">
-                    <dt className="text-xs uppercase tracking-[0.2em] text-gold">
+                    <dt className="text-xs uppercase tracking-[0.2em] text-bordeaux-light">
                       Website
                     </dt>
                     <dd className="mt-1 text-foreground">
@@ -153,7 +153,7 @@ export default async function RestaurantDetailPage({ params }: Params) {
                         href={restaurant.website}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:text-gold"
+                        className="hover:text-bordeaux-light"
                       >
                         {restaurant.website.replace(/^https?:\/\//, '')}
                       </a>
@@ -248,7 +248,7 @@ export default async function RestaurantDetailPage({ params }: Params) {
           <div className="mt-10 flex">
             <Link
               href="/tickets"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-gold/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-gold transition-colors hover:bg-gold/10"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-gold/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10"
             >
               Alle Termine
             </Link>

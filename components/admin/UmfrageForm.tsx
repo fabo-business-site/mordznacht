@@ -127,7 +127,7 @@ export function UmfrageForm() {
       </FormField>
 
       <fieldset className="flex flex-col gap-3 rounded-sm border border-gold/15 p-4">
-        <legend className="px-2 font-sans text-xs uppercase tracking-[0.2em] text-gold">
+        <legend className="px-2 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
           Datums-Vorschläge
         </legend>
         <div className="flex flex-col gap-2 sm:flex-row">
@@ -140,7 +140,7 @@ export function UmfrageForm() {
           <button
             type="button"
             onClick={addDatum}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-gold/40 bg-gold/10 px-5 font-sans text-xs uppercase tracking-[0.2em] text-gold hover:bg-gold/20"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-gold/40 bg-gold/10 px-5 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light hover:bg-gold/20"
           >
             Hinzufügen
           </button>

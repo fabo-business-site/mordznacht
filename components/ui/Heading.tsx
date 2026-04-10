@@ -31,7 +31,7 @@ export function Heading({
   return (
     <div className={cn('flex flex-col gap-3', className)}>
       {eyebrow ? (
-        <p className="font-sans text-xs uppercase tracking-[0.3em] text-gold sm:text-sm">
+        <p className="font-sans text-xs uppercase tracking-[0.3em] text-bordeaux-light sm:text-sm">
           {eyebrow}
         </p>
       ) : null}

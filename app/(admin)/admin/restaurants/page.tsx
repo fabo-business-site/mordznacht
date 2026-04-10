@@ -119,7 +119,7 @@ export default async function AdminRestaurantsPage() {
                   <td className="px-4 py-3 text-right">
                     <Link
                       href={`/admin/restaurants/${r.id}`}
-                      className="text-gold hover:underline"
+                      className="text-bordeaux-light hover:underline"
                     >
                       Bearbeiten
                     </Link>

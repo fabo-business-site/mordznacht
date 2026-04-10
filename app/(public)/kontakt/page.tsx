@@ -49,7 +49,7 @@ export default async function KontaktPage() {
           <Container size="md">
             <h2
               id="kontakt-faq"
-              className="mb-8 text-center font-sans text-xs uppercase tracking-[0.3em] text-gold sm:text-sm"
+              className="mb-8 text-center font-sans text-xs uppercase tracking-[0.3em] text-bordeaux-light sm:text-sm"
             >
               Häufige Fragen
             </h2>
@@ -57,11 +57,11 @@ export default async function KontaktPage() {
               {faq.map((item) => (
                 <li key={item.id}>
                   <details className="group rounded-2xl border border-gold/15 bg-[#0c0c0c] transition-colors open:border-gold/40">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-serif text-lg text-foreground hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-serif text-lg text-foreground hover:text-bordeaux-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60">
                       <span>{item.frage}</span>
                       <span
                         aria-hidden="true"
-                        className="text-2xl text-gold transition-transform group-open:rotate-45"
+                        className="text-2xl text-bordeaux-light transition-transform group-open:rotate-45"
                       >
                         +
                       </span>
@@ -90,19 +90,19 @@ export default async function KontaktPage() {
           <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr]">
             <aside className="flex flex-col gap-6 font-sans text-sm text-foreground/80">
               <div>
-                <h2 className="mb-2 font-sans text-xs uppercase tracking-[0.3em] text-gold">
+                <h2 className="mb-2 font-sans text-xs uppercase tracking-[0.3em] text-bordeaux-light">
                   Direkt erreichen
                 </h2>
                 <a
                   href={`mailto:${email}`}
-                  className="block font-serif text-lg text-foreground hover:text-gold"
+                  className="block font-serif text-lg text-foreground hover:text-bordeaux-light"
                 >
                   {email}
                 </a>
                 {telefon ? (
                   <a
                     href={`tel:${telefon.replace(/\s+/g, '')}`}
-                    className="mt-1 block font-serif text-lg text-foreground hover:text-gold"
+                    className="mt-1 block font-serif text-lg text-foreground hover:text-bordeaux-light"
                   >
                     {telefon}
                   </a>
@@ -110,7 +110,7 @@ export default async function KontaktPage() {
               </div>
               {adresse ? (
                 <div>
-                  <h2 className="mb-2 font-sans text-xs uppercase tracking-[0.3em] text-gold">
+                  <h2 className="mb-2 font-sans text-xs uppercase tracking-[0.3em] text-bordeaux-light">
                     Adresse
                   </h2>
                   <p className="whitespace-pre-line leading-relaxed">
@@ -119,7 +119,7 @@ export default async function KontaktPage() {
                 </div>
               ) : null}
               <div className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-5">
-                <h3 className="mb-2 font-sans text-xs uppercase tracking-[0.3em] text-gold">
+                <h3 className="mb-2 font-sans text-xs uppercase tracking-[0.3em] text-bordeaux-light">
                   Ab 10 Personen
                 </h3>
                 <p className="mb-3 text-xs leading-relaxed text-foreground/70">
@@ -128,13 +128,13 @@ export default async function KontaktPage() {
                 </p>
                 <Link
                   href="/gruppen"
-                  className="inline-flex items-center gap-2 font-sans text-sm uppercase tracking-[0.2em] text-gold hover:text-gold/80"
+                  className="inline-flex items-center gap-2 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light hover:text-bordeaux-light/80"
                 >
                   Gruppenanfrage <span aria-hidden="true">→</span>
                 </Link>
               </div>
               <div className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-5">
-                <h3 className="mb-2 font-sans text-xs uppercase tracking-[0.3em] text-gold">
+                <h3 className="mb-2 font-sans text-xs uppercase tracking-[0.3em] text-bordeaux-light">
                   Exklusiv buchen
                 </h3>
                 <p className="mb-3 text-xs leading-relaxed text-foreground/70">
@@ -143,7 +143,7 @@ export default async function KontaktPage() {
                 </p>
                 <Link
                   href="/exklusiv"
-                  className="inline-flex items-center gap-2 font-sans text-sm uppercase tracking-[0.2em] text-gold hover:text-gold/80"
+                  className="inline-flex items-center gap-2 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light hover:text-bordeaux-light/80"
                 >
                   Exklusiv-Anfrage <span aria-hidden="true">→</span>
                 </Link>

@@ -42,7 +42,7 @@ export default async function AdminCmsNewsListPage() {
         </Heading>
         <Link
           href="/admin/cms/news/neu"
-          className="shrink-0 rounded-sm border border-gold/50 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-gold transition hover:bg-gold/20"
+          className="shrink-0 rounded-sm border border-gold/50 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/20"
         >
           + Neuer Artikel
         </Link>
@@ -97,7 +97,7 @@ export default async function AdminCmsNewsListPage() {
                   <td className="px-4 py-3 text-right">
                     <Link
                       href={`/admin/cms/news/${n.id}`}
-                      className="font-sans text-xs uppercase tracking-wider text-gold hover:underline"
+                      className="font-sans text-xs uppercase tracking-wider text-bordeaux-light hover:underline"
                     >
                       Bearbeiten
                     </Link>

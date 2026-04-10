@@ -65,11 +65,11 @@ export default async function FaqPage() {
               {faq.map((item) => (
                 <li key={item.id}>
                   <details className="group rounded-2xl border border-gold/15 bg-[#0c0c0c] transition-colors open:border-gold/40">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-serif text-lg text-foreground transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-serif text-lg text-foreground transition-colors hover:text-bordeaux-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60">
                       <span>{item.frage}</span>
                       <span
                         aria-hidden="true"
-                        className="text-2xl text-gold transition-transform group-open:rotate-45"
+                        className="text-2xl text-bordeaux-light transition-transform group-open:rotate-45"
                       >
                         +
                       </span>

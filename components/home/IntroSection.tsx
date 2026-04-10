@@ -58,7 +58,7 @@ function InfoBlock({
 }) {
   return (
     <div className="text-center">
-      <dt className="mb-3 font-serif text-xl text-gold">{label}</dt>
+      <dt className="mb-3 font-serif text-xl text-bordeaux-light">{label}</dt>
       <dd className="text-foreground/80">{value}</dd>
       <dd className="text-sm text-foreground/60">{note}</dd>
     </div>

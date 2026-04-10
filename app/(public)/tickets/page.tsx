@@ -82,7 +82,7 @@ export default async function TicketsPage() {
                     className="flex flex-col rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6 transition-colors hover:border-gold/40"
                   >
                     <div className="flex items-center justify-between gap-3">
-                      <span className="font-sans text-xs uppercase tracking-[0.2em] text-gold">
+                      <span className="font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
                         {e.datum ? dateFmt.format(e.datum) : 'Datum folgt'}
                       </span>
                       {ausverkauft ? (
@@ -90,7 +90,7 @@ export default async function TicketsPage() {
                           Ausverkauft
                         </span>
                       ) : wenige ? (
-                        <span className="rounded-sm border border-gold/40 px-2 py-0.5 font-sans text-[10px] uppercase tracking-wider text-gold">
+                        <span className="rounded-sm border border-gold/40 px-2 py-0.5 font-sans text-[10px] uppercase tracking-wider text-bordeaux-light">
                           Letzte Plätze
                         </span>
                       ) : null}
@@ -140,7 +140,7 @@ export default async function TicketsPage() {
                     <div className="mt-6 flex flex-col gap-2">
                       <Link
                         href={`/tickets/${e.id}`}
-                        className="inline-flex items-center justify-center rounded-sm border border-gold/40 px-4 py-3 font-sans text-sm uppercase tracking-[0.2em] text-gold transition-colors hover:bg-gold/10"
+                        className="inline-flex items-center justify-center rounded-sm border border-gold/40 px-4 py-3 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10"
                       >
                         Details ansehen
                       </Link>

@@ -39,7 +39,7 @@ function fmtCHF(n: number): string {
 function statusBadge(status: Event['status']) {
   const toneMap: Record<Event['status'], string> = {
     Aktiv: 'border-green-600/40 bg-green-900/20 text-green-300',
-    Ausverkauft: 'border-gold/40 bg-gold/10 text-gold',
+    Ausverkauft: 'border-gold/40 bg-gold/10 text-bordeaux-light',
     Abgesagt: 'border-bordeaux-light/40 bg-bordeaux/10 text-bordeaux-light',
     Archiv: 'border-foreground/20 bg-foreground/5 text-foreground/50',
   }
@@ -162,7 +162,7 @@ export default async function AdminEventsPage() {
                   <td className="px-4 py-3 text-right">
                     <Link
                       href={`/admin/events/${e.id}`}
-                      className="text-gold hover:underline"
+                      className="text-bordeaux-light hover:underline"
                     >
                       Bearbeiten
                     </Link>

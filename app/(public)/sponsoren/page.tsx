@@ -81,7 +81,7 @@ export default async function SponsorenPage() {
                       href={r.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-auto inline-flex items-center gap-2 font-sans text-sm uppercase tracking-[0.2em] text-gold hover:text-gold/80"
+                      className="mt-auto inline-flex items-center gap-2 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light hover:text-bordeaux-light/80"
                     >
                       Website besuchen <span aria-hidden="true">→</span>
                     </a>
@@ -107,7 +107,7 @@ export default async function SponsorenPage() {
             <p className="font-sans text-foreground/70">
               Wir freuen uns über jede Unterstützung. Interesse an einer
               Partnerschaft?{' '}
-              <a href="/kontakt" className="text-gold hover:underline">
+              <a href="/kontakt" className="text-bordeaux-light hover:underline">
                 Schreib uns
               </a>
               .

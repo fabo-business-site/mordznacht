@@ -238,7 +238,7 @@ export function EventForm({
             href="/admin/restaurants/neu"
             target="_blank"
             rel="noopener"
-            className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-gold/40 px-4 font-sans text-xs uppercase tracking-[0.15em] text-gold transition-colors hover:bg-gold/10"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-gold/40 px-4 font-sans text-xs uppercase tracking-[0.15em] text-bordeaux-light transition-colors hover:bg-gold/10"
           >
             + Neues Restaurant
           </a>

@@ -95,7 +95,7 @@ export function KontaktForm() {
         role="status"
         className="rounded-2xl border border-gold/30 bg-[#0c0c0c] p-8 text-center"
       >
-        <h2 className="mb-3 font-serif text-2xl text-gold">
+        <h2 className="mb-3 font-serif text-2xl text-bordeaux-light">
           Vielen Dank für deine Nachricht!
         </h2>
         <p className="font-sans text-foreground/80">
@@ -232,7 +232,7 @@ export function KontaktForm() {
         />
         <span>
           Ich habe die{' '}
-          <a href="/datenschutz" className="text-gold hover:underline">
+          <a href="/datenschutz" className="text-bordeaux-light hover:underline">
             Datenschutzerklärung
           </a>{' '}
           gelesen und stimme der Verarbeitung meiner Daten zu.{' '}

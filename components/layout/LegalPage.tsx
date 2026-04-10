@@ -42,7 +42,7 @@ export async function LegalPage({
               direkt unter{' '}
               <a
                 href="mailto:info@mordznacht.com"
-                className="text-gold hover:underline"
+                className="text-bordeaux-light hover:underline"
               >
                 info@mordznacht.com
               </a>

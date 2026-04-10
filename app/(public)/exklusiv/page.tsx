@@ -61,7 +61,7 @@ export default function ExklusivPage() {
         <Container size="lg">
           <h2
             id="exklusiv-highlights"
-            className="mb-10 text-center font-sans text-xs uppercase tracking-[0.3em] text-gold sm:text-sm"
+            className="mb-10 text-center font-sans text-xs uppercase tracking-[0.3em] text-bordeaux-light sm:text-sm"
           >
             Was im Exklusiv-Paket enthalten ist
           </h2>
@@ -71,7 +71,7 @@ export default function ExklusivPage() {
                 key={h.titel}
                 className="rounded-2xl border border-gold/15 bg-[#0c0c0c] p-6"
               >
-                <h3 className="mb-2 font-serif text-xl text-gold">{h.titel}</h3>
+                <h3 className="mb-2 font-serif text-xl text-bordeaux-light">{h.titel}</h3>
                 <p className="font-sans text-sm leading-relaxed text-foreground/80">
                   {h.text}
                 </p>

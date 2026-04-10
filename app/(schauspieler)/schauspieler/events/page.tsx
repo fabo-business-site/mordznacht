@@ -91,7 +91,7 @@ export default async function MeineEventsPage() {
               </div>
               {r.label ? (
                 <div className="mt-2 text-foreground/80">
-                  Rolle: <span className="text-gold">{r.label}</span>
+                  Rolle: <span className="text-bordeaux-light">{r.label}</span>
                 </div>
               ) : null}
               {r.notizen ? (

@@ -41,7 +41,7 @@ export default function GutscheinErfolgreichPage() {
               </Button>
               <Link
                 href="/kontakt"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-gold/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-gold transition-colors hover:bg-gold/10"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-gold/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10"
               >
                 Kontakt
               </Link>

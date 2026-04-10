@@ -51,7 +51,7 @@ export default async function AdminEventEditPage({
     <Container size="lg" className="py-10 sm:py-14">
       <Link
         href="/admin/events"
-        className="font-sans text-xs uppercase tracking-[0.2em] text-gold hover:underline"
+        className="font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light hover:underline"
       >
         ← Zurück zur Übersicht
       </Link>
@@ -61,7 +61,7 @@ export default async function AdminEventEditPage({
         </Heading>
         {linkedRestaurantName ? (
           <p className="mt-2 font-sans text-sm text-foreground/60">
-            Verknüpfte Spielstätte: <span className="text-gold">{linkedRestaurantName}</span>
+            Verknüpfte Spielstätte: <span className="text-bordeaux-light">{linkedRestaurantName}</span>
           </p>
         ) : null}
       </div>

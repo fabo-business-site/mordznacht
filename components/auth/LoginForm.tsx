@@ -124,7 +124,7 @@ export function LoginForm({ providers }: { providers: ProviderFlags }) {
           role="status"
           className="rounded-sm border border-gold/40 bg-[#0c0c0c] px-4 py-5 text-sm text-foreground/90"
         >
-          <p className="font-serif text-lg text-gold">E-Mail versendet</p>
+          <p className="font-serif text-lg text-bordeaux-light">E-Mail versendet</p>
           <p className="mt-1">
             Öffne dein Postfach unter <strong>{email}</strong> und klicke auf
             den Login-Link.
@@ -163,14 +163,14 @@ export function LoginForm({ providers }: { providers: ProviderFlags }) {
             {pending ? 'Anmelden…' : 'Anmelden'}
           </Button>
           <div className="flex items-center justify-between text-sm">
-            <Link href="/passwort-vergessen" className="text-gold hover:underline">
+            <Link href="/passwort-vergessen" className="text-bordeaux-light hover:underline">
               Passwort vergessen?
             </Link>
             {providers.resend ? (
               <button
                 type="button"
                 onClick={() => setMode('magic-link')}
-                className="text-foreground/70 hover:text-gold"
+                className="text-foreground/70 hover:text-bordeaux-light"
               >
                 Magic-Link stattdessen
               </button>
@@ -204,7 +204,7 @@ export function LoginForm({ providers }: { providers: ProviderFlags }) {
           <button
             type="button"
             onClick={() => setMode('password')}
-            className="text-center text-sm text-foreground/70 hover:text-gold"
+            className="text-center text-sm text-foreground/70 hover:text-bordeaux-light"
           >
             Mit Passwort anmelden
           </button>
@@ -225,7 +225,7 @@ export function LoginForm({ providers }: { providers: ProviderFlags }) {
               <button
                 type="button"
                 onClick={() => signIn('google', { callbackUrl })}
-                className="inline-flex min-h-[48px] items-center justify-center gap-3 rounded-sm border border-gold/25 bg-[#0c0c0c] px-6 font-sans text-sm text-foreground transition hover:border-gold/60 hover:text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="inline-flex min-h-[48px] items-center justify-center gap-3 rounded-sm border border-gold/25 bg-[#0c0c0c] px-6 font-sans text-sm text-foreground transition hover:border-gold/60 hover:text-bordeaux-light focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
                 Mit Google anmelden
               </button>
@@ -234,7 +234,7 @@ export function LoginForm({ providers }: { providers: ProviderFlags }) {
               <button
                 type="button"
                 onClick={() => signIn('facebook', { callbackUrl })}
-                className="inline-flex min-h-[48px] items-center justify-center gap-3 rounded-sm border border-gold/25 bg-[#0c0c0c] px-6 font-sans text-sm text-foreground transition hover:border-gold/60 hover:text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="inline-flex min-h-[48px] items-center justify-center gap-3 rounded-sm border border-gold/25 bg-[#0c0c0c] px-6 font-sans text-sm text-foreground transition hover:border-gold/60 hover:text-bordeaux-light focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
                 Mit Facebook anmelden
               </button>
@@ -245,7 +245,7 @@ export function LoginForm({ providers }: { providers: ProviderFlags }) {
 
       <p className="text-center font-sans text-sm text-foreground/60">
         Noch kein Konto?{' '}
-        <Link href="/registrieren" className="text-gold hover:underline">
+        <Link href="/registrieren" className="text-bordeaux-light hover:underline">
           Jetzt registrieren
         </Link>
       </p>

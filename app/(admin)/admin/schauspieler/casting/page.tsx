@@ -61,7 +61,7 @@ export default async function AdminCastingPage() {
       <div className="mb-6 rounded-sm border border-gold/15 bg-gold/5 p-4 font-sans text-sm text-foreground/70">
         Die detaillierte Event-Besetzung (welcher Schauspieler spielt welche
         Rolle) wird aktuell direkt in Airtable in der Tabelle{' '}
-        <code className="text-gold">Event_Besetzung</code> gepflegt. Diese
+        <code className="text-bordeaux-light">Event_Besetzung</code> gepflegt. Diese
         Übersicht zeigt alle kommenden Events für die Planung.
       </div>
 
@@ -98,7 +98,7 @@ export default async function AdminCastingPage() {
                     </div>
                   ) : null}
                 </div>
-                <span className="inline-block rounded-sm border border-gold/30 bg-gold/5 px-2 py-0.5 font-sans text-xs uppercase tracking-wider text-gold">
+                <span className="inline-block rounded-sm border border-gold/30 bg-gold/5 px-2 py-0.5 font-sans text-xs uppercase tracking-wider text-bordeaux-light">
                   {e.status}
                 </span>
               </div>
@@ -108,7 +108,7 @@ export default async function AdminCastingPage() {
                 </span>
                 <Link
                   href={`/admin/events/${e.id}`}
-                  className="font-sans text-xs uppercase tracking-[0.2em] text-gold hover:underline"
+                  className="font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light hover:underline"
                 >
                   Event öffnen →
                 </Link>

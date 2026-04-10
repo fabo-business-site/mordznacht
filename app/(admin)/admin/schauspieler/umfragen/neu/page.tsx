@@ -25,7 +25,7 @@ export default async function NeueUmfragePage() {
     <Container size="lg" className="py-10 sm:py-14">
       <Link
         href="/admin/schauspieler/umfragen"
-        className="font-sans text-xs uppercase tracking-[0.2em] text-gold hover:underline"
+        className="font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light hover:underline"
       >
         ← Zurück zu den Umfragen
       </Link>

@@ -125,7 +125,7 @@ export function GutscheinKaufForm() {
       ) : null}
 
       <fieldset className="flex flex-col gap-3">
-        <legend className="px-0 pb-1 font-sans text-xs uppercase tracking-[0.2em] text-gold">
+        <legend className="px-0 pb-1 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
           Wert wählen
         </legend>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
@@ -139,7 +139,7 @@ export function GutscheinKaufForm() {
               }}
               className={`min-h-[48px] rounded-sm border px-4 font-sans text-sm transition-colors ${
                 wert === n && wertCustom.trim().length === 0
-                  ? 'border-gold bg-gold/10 text-gold'
+                  ? 'border-gold bg-gold/10 text-bordeaux-light'
                   : 'border-gold/30 text-foreground/80 hover:bg-gold/5'
               }`}
             >
@@ -227,7 +227,7 @@ export function GutscheinKaufForm() {
 
       {!fuerMichSelbst ? (
         <fieldset className="flex flex-col gap-6 rounded-sm border border-gold/15 p-4">
-          <legend className="px-2 font-sans text-xs uppercase tracking-[0.2em] text-gold">
+          <legend className="px-2 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
             Geschenk für
           </legend>
           <FormField label="Empfänger-Name" htmlFor="g-emp-name">
@@ -272,7 +272,7 @@ export function GutscheinKaufForm() {
       <div className="rounded-sm border border-gold/20 bg-[#101010] p-4 font-sans text-sm">
         <div className="flex items-center justify-between text-foreground/80">
           <span>Gutschein-Wert</span>
-          <span className="text-gold">{chf(effektiverWert)}</span>
+          <span className="text-bordeaux-light">{chf(effektiverWert)}</span>
         </div>
         <div className="mt-2 flex items-center justify-between border-t border-gold/15 pt-2 text-base font-medium text-foreground">
           <span>Total</span>
@@ -290,7 +290,7 @@ export function GutscheinKaufForm() {
         />
         <span>
           Ich akzeptiere die{' '}
-          <a href="/agb" className="text-gold hover:underline">
+          <a href="/agb" className="text-bordeaux-light hover:underline">
             AGB
           </a>{' '}
           und bestätige, dass der Kauf eines Gutscheins nicht widerrufbar ist.{' '}

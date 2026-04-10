@@ -229,7 +229,7 @@ export function NewsForm({ mode, initial }: Props) {
         <button
           type="submit"
           disabled={pending}
-          className="rounded-sm border border-gold/50 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-gold transition hover:bg-gold/20 disabled:opacity-50"
+          className="rounded-sm border border-gold/50 bg-gold/10 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/20 disabled:opacity-50"
         >
           {pending
             ? 'Speichert …'

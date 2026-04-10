@@ -28,7 +28,7 @@ function fmtDatum(d: Date | null): string {
 
 function roleBadge(role: string) {
   const toneMap: Record<string, string> = {
-    super_admin: 'border-gold/50 bg-gold/10 text-gold',
+    super_admin: 'border-gold/50 bg-gold/10 text-bordeaux-light',
     admin_event: 'border-green-600/40 bg-green-900/20 text-green-300',
     admin_finanzen: 'border-green-600/40 bg-green-900/20 text-green-300',
     admin_schauspieler: 'border-green-600/40 bg-green-900/20 text-green-300',
@@ -131,7 +131,7 @@ export default async function AdminUsersPage() {
                   <td className="px-4 py-3 text-right">
                     <Link
                       href={`/admin/users/${u.id}`}
-                      className="text-gold hover:underline"
+                      className="text-bordeaux-light hover:underline"
                     >
                       Bearbeiten
                     </Link>

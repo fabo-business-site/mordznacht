@@ -116,7 +116,7 @@ export default async function AdminKalenderPage() {
         <div className="space-y-8">
           {[...gruppen.entries()].map(([key, tageItems]) => (
             <div key={key}>
-              <h3 className="mb-3 font-sans text-xs uppercase tracking-[0.2em] text-gold">
+              <h3 className="mb-3 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
                 {fmtTag(tageItems[0].datum)}
               </h3>
               <div className="space-y-3">
@@ -148,7 +148,7 @@ export default async function AdminKalenderPage() {
                       <span
                         className={`inline-block rounded-sm border px-2 py-0.5 font-sans text-xs uppercase tracking-wider ${
                           it.typ === 'event'
-                            ? 'border-gold/40 bg-gold/10 text-gold'
+                            ? 'border-gold/40 bg-gold/10 text-bordeaux-light'
                             : 'border-bordeaux-light/40 bg-bordeaux/10 text-bordeaux-light'
                         }`}
                       >

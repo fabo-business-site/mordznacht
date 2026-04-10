@@ -45,12 +45,12 @@ export function Footer() {
         <div className="mb-10 text-center sm:mb-14">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 font-serif text-2xl text-foreground transition hover:text-gold"
+            className="inline-flex items-center gap-2 font-serif text-2xl text-foreground transition hover:text-bordeaux-light"
           >
-            <span className="text-gold">◆</span>
+            <span className="text-bordeaux-light">◆</span>
             <span>{siteConfig.name}</span>
           </Link>
-          <p className="mt-3 text-sm uppercase tracking-[0.25em] text-gold/80">
+          <p className="mt-3 text-sm uppercase tracking-[0.25em] text-bordeaux-light/80">
             Krimidinner-Theater
           </p>
           <Divider className="mt-6" width="sm" />
@@ -66,7 +66,7 @@ export function Footer() {
             >
               <h2
                 id={`footer-${section.title}`}
-                className="mb-4 font-sans text-xs uppercase tracking-[0.2em] text-gold"
+                className="mb-4 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light"
               >
                 {section.title}
               </h2>
@@ -75,7 +75,7 @@ export function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="inline-flex min-h-[32px] items-center font-sans text-sm text-foreground/75 transition hover:text-gold"
+                      className="inline-flex min-h-[32px] items-center font-sans text-sm text-foreground/75 transition hover:text-bordeaux-light"
                     >
                       {link.label}
                     </Link>
@@ -97,7 +97,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-foreground/70 transition hover:text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-foreground/70 transition hover:text-bordeaux-light focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <InstagramIcon />
             </a>
@@ -106,7 +106,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-foreground/70 transition hover:text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-foreground/70 transition hover:text-bordeaux-light focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <FacebookIcon />
             </a>

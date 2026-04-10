@@ -125,10 +125,10 @@ export default async function AdminBuchhaltungPage() {
               </div>
             </div>
             <div className="rounded-2xl border border-gold/30 bg-gold/5 p-5">
-              <div className="font-sans text-xs uppercase tracking-wider text-gold/70">
+              <div className="font-sans text-xs uppercase tracking-wider text-bordeaux-light/70">
                 Offene Forderungen
               </div>
-              <div className="mt-1 font-serif text-3xl text-gold">
+              <div className="mt-1 font-serif text-3xl text-bordeaux-light">
                 {fmtCHF(offenGesamt)}
               </div>
               <div className="mt-1 font-sans text-xs text-foreground/50">
@@ -169,7 +169,7 @@ export default async function AdminBuchhaltungPage() {
             </h2>
             <Link
               href="/admin/finanzen/berichte"
-              className="font-sans text-xs uppercase tracking-[0.2em] text-gold hover:underline"
+              className="font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light hover:underline"
             >
               Berichte & Export →
             </Link>
@@ -205,7 +205,7 @@ export default async function AdminBuchhaltungPage() {
                       <td className="px-4 py-3 text-right text-foreground/80">
                         {m.tickets}
                       </td>
-                      <td className="px-4 py-3 text-right text-gold">
+                      <td className="px-4 py-3 text-right text-bordeaux-light">
                         {fmtCHF(m.umsatz)}
                       </td>
                     </tr>

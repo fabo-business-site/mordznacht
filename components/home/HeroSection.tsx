@@ -25,7 +25,7 @@ export function HeroSection(props: HeroProps) {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(139,26,26,0.18),transparent_55%),radial-gradient(ellipse_at_bottom,rgba(201,168,76,0.08),transparent_60%)]"
       />
       <Container size="md" className="relative text-center">
-        <p className="mb-4 font-sans text-xs uppercase tracking-[0.3em] text-gold sm:text-sm">
+        <p className="mb-4 font-sans text-xs uppercase tracking-[0.3em] text-bordeaux-light sm:text-sm">
           {props.eyebrow}
         </p>
         <h1 className="mb-6 font-serif text-5xl leading-tight text-foreground sm:text-7xl">

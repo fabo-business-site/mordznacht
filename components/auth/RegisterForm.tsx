@@ -76,7 +76,7 @@ export function RegisterForm() {
         role="status"
         className="rounded-sm border border-gold/40 bg-[#0c0c0c] px-6 py-8 text-center"
       >
-        <p className="font-serif text-2xl text-gold">Fast geschafft</p>
+        <p className="font-serif text-2xl text-bordeaux-light">Fast geschafft</p>
         <p className="mt-3 text-foreground/80">
           Wir haben dir eine Bestätigungs-Mail an <strong>{email}</strong>{' '}
           geschickt. Bitte klicke auf den Link darin, um dein Konto zu
@@ -171,11 +171,11 @@ export function RegisterForm() {
         />
         <span>
           Ich akzeptiere die{' '}
-          <Link href="/agb" className="text-gold hover:underline">
+          <Link href="/agb" className="text-bordeaux-light hover:underline">
             AGB
           </Link>{' '}
           und die{' '}
-          <Link href="/datenschutz" className="text-gold hover:underline">
+          <Link href="/datenschutz" className="text-bordeaux-light hover:underline">
             Datenschutzerklärung
           </Link>
           .
@@ -199,7 +199,7 @@ export function RegisterForm() {
 
       <p className="text-center text-sm text-foreground/60">
         Bereits registriert?{' '}
-        <Link href="/login" className="text-gold hover:underline">
+        <Link href="/login" className="text-bordeaux-light hover:underline">
           Anmelden
         </Link>
       </p>

@@ -17,10 +17,10 @@ export function Header() {
           {/* Logo */}
           <Link
             href="/"
-            className="group flex items-center gap-2 font-serif text-xl text-foreground transition hover:text-gold sm:text-2xl"
+            className="group flex items-center gap-2 font-serif text-xl text-foreground transition hover:text-bordeaux-light sm:text-2xl"
             aria-label={`${siteConfig.name} Startseite`}
           >
-            <span className="text-gold">◆</span>
+            <span className="text-bordeaux-light">◆</span>
             <span>{siteConfig.name}</span>
           </Link>
 
@@ -31,7 +31,7 @@ export function Header() {
           <div className="hidden lg:flex">
             <Link
               href="/login"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-gold/60 px-5 font-sans text-sm font-medium text-gold transition hover:bg-gold hover:text-background focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-gold/60 px-5 font-sans text-sm font-medium text-bordeaux-light transition hover:bg-gold hover:text-background focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               Anmelden
             </Link>

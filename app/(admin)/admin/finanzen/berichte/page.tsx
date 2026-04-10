@@ -86,7 +86,7 @@ export default async function AdminBerichtePage() {
           <div className="sm:col-span-3">
             <button
               type="submit"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-gold/40 bg-gold/10 px-6 font-sans text-xs uppercase tracking-[0.2em] text-gold hover:bg-gold/20"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-gold/40 bg-gold/10 px-6 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light hover:bg-gold/20"
             >
               CSV herunterladen
             </button>

@@ -142,7 +142,7 @@ export default async function NewsDetailPage({
           <div className="mt-14 border-t border-gold/10 pt-8">
             <Link
               href="/news"
-              className="font-sans text-sm uppercase tracking-[0.2em] text-gold hover:text-gold/80"
+              className="font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light hover:text-bordeaux-light/80"
             >
               ← Alle News
             </Link>

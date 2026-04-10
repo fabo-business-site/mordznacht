@@ -195,7 +195,7 @@ export function FaqManager({ initial }: { initial: CmsFaq[] }) {
                 type="button"
                 onClick={() => saveItem(idx)}
                 disabled={pending || (!item.dirty && Boolean(item.id))}
-                className="rounded-sm border border-gold/50 bg-gold/10 px-3 py-1.5 font-sans text-xs uppercase tracking-wider text-gold transition hover:bg-gold/20 disabled:opacity-50"
+                className="rounded-sm border border-gold/50 bg-gold/10 px-3 py-1.5 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/20 disabled:opacity-50"
               >
                 Speichern
               </button>
@@ -222,7 +222,7 @@ export function FaqManager({ initial }: { initial: CmsFaq[] }) {
         <button
           type="button"
           onClick={addNew}
-          className="rounded-sm border border-gold/40 px-4 py-2 font-sans text-xs uppercase tracking-wider text-gold transition hover:bg-gold/10"
+          className="rounded-sm border border-gold/40 px-4 py-2 font-sans text-xs uppercase tracking-wider text-bordeaux-light transition hover:bg-gold/10"
         >
           + Neue Frage
         </button>

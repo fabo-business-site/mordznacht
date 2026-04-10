@@ -15,7 +15,7 @@ export default function NotFound() {
   return (
     <main className="flex min-h-screen items-center">
       <Container size="md" className="py-20 text-center">
-        <p className="mb-4 font-sans text-xs uppercase tracking-[0.3em] text-gold">
+        <p className="mb-4 font-sans text-xs uppercase tracking-[0.3em] text-bordeaux-light">
           Fehler 404
         </p>
         <Heading as="h1" size="xl" className="items-center">

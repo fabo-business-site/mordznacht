@@ -49,7 +49,7 @@ export default async function CheckoutCancelPage({ params }: Params) {
               ) : null}
               <Link
                 href="/tickets"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-gold/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-gold transition-colors hover:bg-gold/10"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-gold/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10"
               >
                 Zurück zum Spielplan
               </Link>

@@ -45,9 +45,9 @@ export function AdminSidebarClient({ items, userName, rollen }: Props) {
           href="/admin"
           className="flex items-center gap-2 font-serif text-lg text-foreground"
         >
-          <span className="text-gold">◆</span>
+          <span className="text-bordeaux-light">◆</span>
           <span>{siteConfig.name}</span>
-          <span className="text-xs uppercase tracking-widest text-gold/70">
+          <span className="text-xs uppercase tracking-widest text-bordeaux-light/70">
             Admin
           </span>
         </Link>
@@ -57,7 +57,7 @@ export function AdminSidebarClient({ items, userName, rollen }: Props) {
           aria-expanded={open}
           aria-controls="admin-sidebar"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-foreground transition hover:text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-foreground transition hover:text-bordeaux-light focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
           <svg
             width="22"
@@ -108,12 +108,12 @@ export function AdminSidebarClient({ items, userName, rollen }: Props) {
       >
         {/* Brand */}
         <div className="hidden items-center gap-2 border-b border-admin-border px-6 py-5 lg:flex">
-          <span className="text-xl text-gold">◆</span>
+          <span className="text-xl text-bordeaux-light">◆</span>
           <div className="flex flex-col">
             <span className="font-serif text-lg text-foreground leading-tight">
               {siteConfig.name}
             </span>
-            <span className="font-sans text-xs uppercase tracking-[0.2em] text-gold/70">
+            <span className="font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light/70">
               Admin
             </span>
           </div>
@@ -141,8 +141,8 @@ export function AdminSidebarClient({ items, userName, rollen }: Props) {
                       className={cn(
                         'flex min-h-[44px] items-center rounded-sm px-3 font-sans text-sm transition-colors',
                         active
-                          ? 'bg-bordeaux/15 text-gold'
-                          : 'text-foreground/80 hover:bg-admin-surface hover:text-gold',
+                          ? 'bg-bordeaux/15 text-bordeaux-light'
+                          : 'text-foreground/80 hover:bg-admin-surface hover:text-bordeaux-light',
                       )}
                     >
                       {item.label}

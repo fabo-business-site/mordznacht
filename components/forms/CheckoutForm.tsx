@@ -169,7 +169,7 @@ export function CheckoutForm({
       ) : null}
 
       <div className="rounded-sm border border-gold/20 bg-[#101010] p-4">
-        <p className="font-sans text-xs uppercase tracking-[0.2em] text-gold">
+        <p className="font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
           Buchung für
         </p>
         <p className="mt-1 font-serif text-lg text-foreground">{eventName}</p>
@@ -245,7 +245,7 @@ export function CheckoutForm({
       </FormField>
 
       <fieldset className="grid gap-4 rounded-sm border border-gold/15 p-4 sm:grid-cols-3">
-        <legend className="px-2 font-sans text-xs uppercase tracking-[0.2em] text-gold">
+        <legend className="px-2 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
           Menü-Verteilung
         </legend>
         <FormField label="Standard" htmlFor="c-std">
@@ -312,13 +312,13 @@ export function CheckoutForm({
             type="button"
             onClick={pruefeGutschein}
             disabled={gutschein.state === 'pending' || !gutscheinCode.trim()}
-            className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-gold/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-gold transition-colors hover:bg-gold/10 disabled:opacity-50"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-sm border border-gold/40 px-6 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10 disabled:opacity-50"
           >
             {gutschein.state === 'pending' ? 'Prüfe …' : 'Prüfen'}
           </button>
         </div>
         {gutschein.state === 'ok' ? (
-          <p className="mt-2 font-sans text-xs text-gold">
+          <p className="mt-2 font-sans text-xs text-bordeaux-light">
             Gutschein gültig — Restguthaben {chf(gutschein.restwert)}
           </p>
         ) : null}
@@ -330,7 +330,7 @@ export function CheckoutForm({
       </FormField>
 
       <fieldset className="grid gap-3 rounded-sm border border-gold/15 p-4">
-        <legend className="px-2 font-sans text-xs uppercase tracking-[0.2em] text-gold">
+        <legend className="px-2 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
           Zahlungsmethode
         </legend>
         <label className="flex items-start gap-3 font-sans text-sm text-foreground/80">
@@ -369,7 +369,7 @@ export function CheckoutForm({
           <span>{chf(gesamtpreis)}</span>
         </div>
         {abzug > 0 ? (
-          <div className="mt-1 flex items-center justify-between text-gold">
+          <div className="mt-1 flex items-center justify-between text-bordeaux-light">
             <span>Gutschein-Abzug</span>
             <span>− {chf(abzug)}</span>
           </div>
@@ -390,11 +390,11 @@ export function CheckoutForm({
         />
         <span>
           Ich akzeptiere die{' '}
-          <a href="/agb" className="text-gold hover:underline">
+          <a href="/agb" className="text-bordeaux-light hover:underline">
             AGB
           </a>{' '}
           und die{' '}
-          <a href="/stornierung" className="text-gold hover:underline">
+          <a href="/stornierung" className="text-bordeaux-light hover:underline">
             Stornierungsbedingungen
           </a>
           . <span className="text-bordeaux-light">*</span>

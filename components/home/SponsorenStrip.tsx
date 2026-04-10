@@ -9,13 +9,13 @@ export function SponsorenStrip({ sponsoren }: { sponsoren: Sponsor[] }) {
     <Section tone="darker" spacing="sm">
       <Container size="lg">
         <div className="text-center">
-          <p className="mb-6 font-sans text-xs uppercase tracking-[0.3em] text-gold/70">
+          <p className="mb-6 font-sans text-xs uppercase tracking-[0.3em] text-bordeaux-light/70">
             Mit Unterstützung von
           </p>
           <ul className="flex flex-wrap items-center justify-center gap-8 sm:gap-12">
             {sponsoren.map((sponsor) => {
               const content = (
-                <span className="font-serif text-lg text-foreground/80 transition-colors hover:text-gold sm:text-xl">
+                <span className="font-serif text-lg text-foreground/80 transition-colors hover:text-bordeaux-light sm:text-xl">
                   {sponsor.name}
                 </span>
               )

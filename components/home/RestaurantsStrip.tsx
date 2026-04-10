@@ -56,7 +56,7 @@ export function RestaurantsStrip({
                   {restaurant.name}
                 </p>
                 {restaurant.ort ? (
-                  <p className="font-sans text-xs uppercase tracking-wider text-gold/70">
+                  <p className="font-sans text-xs uppercase tracking-wider text-bordeaux-light/70">
                     {restaurant.ort}
                   </p>
                 ) : null}

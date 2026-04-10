@@ -56,7 +56,7 @@ export function MobileNav({ items, siteName }: MobileNavProps) {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-foreground transition hover:text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:hidden"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-foreground transition hover:text-bordeaux-light focus:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:hidden"
       >
         <HamburgerIcon open={open} />
       </button>
@@ -92,7 +92,7 @@ export function MobileNav({ items, siteName }: MobileNavProps) {
             type="button"
             aria-label="Menü schliessen"
             onClick={() => setOpen(false)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-foreground transition hover:text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-foreground transition hover:text-bordeaux-light focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             <CloseIcon />
           </button>
@@ -111,13 +111,13 @@ export function MobileNav({ items, siteName }: MobileNavProps) {
                     className={cn(
                       'flex min-h-[52px] items-center gap-3 border-b border-gold/10 font-serif text-2xl transition-colors',
                       active
-                        ? 'text-gold'
-                        : 'text-foreground/90 hover:text-gold',
+                        ? 'text-bordeaux-light'
+                        : 'text-foreground/90 hover:text-bordeaux-light',
                     )}
                   >
                     <span>{item.label}</span>
                     {item.badge ? (
-                      <span className="inline-flex items-center rounded-sm border border-gold/40 px-2 py-0.5 font-sans text-[10px] uppercase tracking-wider text-gold/90">
+                      <span className="inline-flex items-center rounded-sm border border-gold/40 px-2 py-0.5 font-sans text-[10px] uppercase tracking-wider text-bordeaux-light/90">
                         {item.badge}
                       </span>
                     ) : null}

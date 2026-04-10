@@ -41,7 +41,7 @@ function fmtCHF(n: number): string {
 
 function statusBadge(status: BuchungStatus) {
   const toneMap: Record<BuchungStatus, string> = {
-    Reserviert: 'border-gold/40 bg-gold/10 text-gold',
+    Reserviert: 'border-gold/40 bg-gold/10 text-bordeaux-light',
     Bezahlt: 'border-green-600/40 bg-green-900/20 text-green-300',
     Storniert: 'border-bordeaux-light/40 bg-bordeaux/10 text-bordeaux-light',
     Abgelaufen: 'border-foreground/20 bg-foreground/5 text-foreground/50',
@@ -89,7 +89,7 @@ export default async function AdminBuchungDetailPage({
     <Container size="lg" className="py-10 sm:py-14">
       <Link
         href="/admin/finanzen/buchungen"
-        className="font-sans text-xs uppercase tracking-[0.2em] text-gold hover:underline"
+        className="font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light hover:underline"
       >
         ← Zurück zur Liste
       </Link>
@@ -117,7 +117,7 @@ export default async function AdminBuchungDetailPage({
                 buchung.kundeEmail ? (
                   <a
                     href={`mailto:${buchung.kundeEmail}`}
-                    className="text-gold hover:underline"
+                    className="text-bordeaux-light hover:underline"
                   >
                     {buchung.kundeEmail}
                   </a>
@@ -153,7 +153,7 @@ export default async function AdminBuchungDetailPage({
             <DataRow
               label="Endbetrag"
               value={
-                <span className="font-serif text-lg text-gold">
+                <span className="font-serif text-lg text-bordeaux-light">
                   {fmtCHF(buchung.endbetrag)}
                 </span>
               }

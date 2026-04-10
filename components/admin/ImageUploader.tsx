@@ -90,14 +90,14 @@ export function ImageUploader(props: Props) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="font-sans text-xs uppercase tracking-[0.2em] text-gold">
+        <span className="font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
           {props.label}
         </span>
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={uploading || props.disabled}
-          className="inline-flex min-h-[36px] items-center justify-center rounded-sm border border-gold/40 px-4 font-sans text-xs uppercase tracking-[0.15em] text-gold transition-colors hover:bg-gold/10 disabled:opacity-50"
+          className="inline-flex min-h-[36px] items-center justify-center rounded-sm border border-gold/40 px-4 font-sans text-xs uppercase tracking-[0.15em] text-bordeaux-light transition-colors hover:bg-gold/10 disabled:opacity-50"
         >
           {uploading ? 'Lädt…' : 'Bild hochladen'}
         </button>

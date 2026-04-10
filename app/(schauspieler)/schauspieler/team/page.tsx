@@ -59,7 +59,7 @@ export default async function TeamPage() {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <span className="font-display text-lg text-gold/70">
+                  <span className="font-display text-lg text-bordeaux-light/70">
                     {initials(p.vorname, p.nachname)}
                   </span>
                 )}
@@ -76,7 +76,7 @@ export default async function TeamPage() {
                 {p.telefon ? (
                   <a
                     href={`tel:${p.telefon}`}
-                    className="mt-2 block font-mono text-xs text-gold hover:underline"
+                    className="mt-2 block font-mono text-xs text-bordeaux-light hover:underline"
                   >
                     {p.telefon}
                   </a>

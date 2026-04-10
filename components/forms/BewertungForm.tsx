@@ -54,8 +54,8 @@ function StarRow({
               onClick={() => onChange(n)}
               className={`h-11 w-11 rounded-sm border text-2xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                 active
-                  ? 'border-gold bg-gold/10 text-gold'
-                  : 'border-gold/20 text-foreground/40 hover:text-gold/70'
+                  ? 'border-gold bg-gold/10 text-bordeaux-light'
+                  : 'border-gold/20 text-foreground/40 hover:text-bordeaux-light/70'
               }`}
             >
               {active ? '★' : '☆'}
@@ -147,7 +147,7 @@ export function BewertungForm({ eventId, buchungId, quelle = 'qr_code' }: Props)
         role="status"
         className="rounded-2xl border border-gold/30 bg-[#0c0c0c] p-8 text-center"
       >
-        <h2 className="mb-3 font-serif text-2xl text-gold">
+        <h2 className="mb-3 font-serif text-2xl text-bordeaux-light">
           Danke für deine Bewertung!
         </h2>
         <p className="font-sans text-foreground/80">

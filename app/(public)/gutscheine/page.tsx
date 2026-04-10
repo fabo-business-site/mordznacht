@@ -75,7 +75,7 @@ export default function GutscheinePage() {
             </Button>
             <p className="font-sans text-xs text-foreground/50">
               oder{' '}
-              <Link href="/kontakt" className="text-gold hover:underline">
+              <Link href="/kontakt" className="text-bordeaux-light hover:underline">
                 kontaktiere uns
               </Link>{' '}
               für einen individuellen Wunsch.
