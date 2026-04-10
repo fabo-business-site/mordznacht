@@ -12,6 +12,7 @@ import {
   getById,
   createOne,
   updateOne,
+  findOne,
   AirtableError,
 } from './client'
 import { TABLES } from './tables'
@@ -162,4 +163,73 @@ export async function getAntwortenFuerUmfrage(
     },
   )
   return records.map(rowToAntwort)
+}
+
+/**
+ * Alle offenen Umfragen — für das Schauspieler-Dashboard.
+ */
+export async function getOffeneUmfragen(): Promise<Umfrage[]> {
+  const records = await listAll<UmfrageFields>(
+    TABLES.Verfuegbarkeits_Umfragen,
+    {
+      filterByFormula: `{Status} = "offen"`,
+      sort: [{ field: 'ErstelltAm', direction: 'desc' }],
+    },
+  )
+  return records.map(rowToUmfrage)
+}
+
+/**
+ * Alle Antworten eines Schauspielers zu einer Umfrage — für das
+ * Verfügbarkeits-Formular im Dashboard (Vorausfüllen).
+ */
+export async function getAntwortenFuerSchauspieler(
+  umfrageId: string,
+  schauspielerId: string,
+): Promise<Antwort[]> {
+  const records = await listAll<AntwortFields>(
+    TABLES.Verfuegbarkeits_Antworten,
+    {
+      filterByFormula: `AND(FIND("${umfrageId}", ARRAYJOIN({Umfrage})) > 0, FIND("${schauspielerId}", ARRAYJOIN({Schauspieler})) > 0)`,
+    },
+  )
+  return records.map(rowToAntwort)
+}
+
+/**
+ * Upsert einer einzelnen Antwort (Umfrage × Schauspieler × Datum).
+ * Wenn bereits eine Antwort für dieses Tripel existiert, wird sie
+ * aktualisiert — sonst neu angelegt.
+ */
+export async function upsertAntwort(input: {
+  umfrageId: string
+  schauspielerId: string
+  datum: string // YYYY-MM-DD
+  verfuegbar: boolean
+}): Promise<Antwort> {
+  const escDatum = input.datum.replace(/"/g, '\\"')
+  const formula = `AND(FIND("${input.umfrageId}", ARRAYJOIN({Umfrage})) > 0, FIND("${input.schauspielerId}", ARRAYJOIN({Schauspieler})) > 0, DATETIME_FORMAT({Datum}, "YYYY-MM-DD") = "${escDatum}")`
+  const existing = await findOne<AntwortFields>(
+    TABLES.Verfuegbarkeits_Antworten,
+    formula,
+  )
+  if (existing) {
+    const updated = await updateOne<AntwortFields>(
+      TABLES.Verfuegbarkeits_Antworten,
+      existing.id,
+      { Verfuegbar: input.verfuegbar },
+    )
+    return rowToAntwort(updated)
+  }
+  const created = await createOne<AntwortFields>(
+    TABLES.Verfuegbarkeits_Antworten,
+    {
+      Umfrage: [input.umfrageId],
+      Schauspieler: [input.schauspielerId],
+      Datum: input.datum,
+      Verfuegbar: input.verfuegbar,
+      ErstelltAm: new Date().toISOString(),
+    },
+  )
+  return rowToAntwort(created)
 }

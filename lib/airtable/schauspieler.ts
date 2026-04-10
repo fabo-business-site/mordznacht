@@ -11,6 +11,7 @@ import {
   getById,
   createOne,
   updateOne,
+  findOne,
   AirtableError,
 } from './client'
 import { TABLES } from './tables'
@@ -141,4 +142,30 @@ export async function deaktivereSchauspieler(
   id: string,
 ): Promise<Schauspieler> {
   return updateSchauspieler(id, { aktiv: false })
+}
+
+/**
+ * Findet den Schauspieler-Record, der mit einem bestimmten User (Airtable-
+ * Record-ID in Users) verlinkt ist. Wird vom Schauspieler-Dashboard genutzt,
+ * um "wer bin ich?" zu beantworten.
+ */
+export async function getSchauspielerByUserId(
+  userId: string,
+): Promise<Schauspieler | null> {
+  const record = await findOne<SchauspielerFields>(
+    TABLES.Schauspieler,
+    `FIND("${userId}", ARRAYJOIN({User})) > 0`,
+  )
+  return record ? rowToSchauspieler(record) : null
+}
+
+/**
+ * Nur Aktive — für die Team-Liste im Schauspieler-Dashboard.
+ */
+export async function getAktiveSchauspieler(): Promise<Schauspieler[]> {
+  const records = await listAll<SchauspielerFields>(TABLES.Schauspieler, {
+    filterByFormula: `{Aktiv} = TRUE()`,
+    sort: [{ field: 'Nachname', direction: 'asc' }],
+  })
+  return records.map(rowToSchauspieler)
 }
