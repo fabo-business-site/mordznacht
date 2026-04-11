@@ -154,7 +154,7 @@ export default async function TicketsPage() {
                         </Button>
                       ) : (
                         <Button
-                          href={`/kontakt`}
+                          href={`/warteliste/${e.id}`}
                           variant="secondary"
                           fullWidth
                         >

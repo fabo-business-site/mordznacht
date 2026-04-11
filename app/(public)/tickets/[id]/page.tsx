@@ -208,7 +208,12 @@ export default async function EventDetailPage({ params }: Params) {
                 Jetzt Tickets buchen
               </Button>
             ) : (
-              <Button href="/kontakt" variant="secondary" size="lg" fullWidth>
+              <Button
+                href={`/warteliste/${event.id}`}
+                variant="secondary"
+                size="lg"
+                fullWidth
+              >
                 Auf Warteliste setzen
               </Button>
             )}

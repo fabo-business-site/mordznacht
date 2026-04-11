@@ -460,6 +460,147 @@ export function kontaktNotificationTemplate(d: KontaktNotificationData): {
   return { subject, html: layout(subject, inner, preheader), text }
 }
 
+// ---------- Warteliste — Bestätigung nach Eintragung ----------
+
+export type WartelisteBestaetigungData = {
+  vorname: string
+  eventName: string
+  eventDatum: string | null
+  eventUhrzeit: string | null
+  anzahlTickets: number
+}
+
+export function wartelisteBestaetigungTemplate(d: WartelisteBestaetigungData): {
+  subject: string
+  html: string
+  text: string
+} {
+  const subject = `Du stehst auf der Warteliste — ${d.eventName}`
+  const preheader = `Wir melden uns, sobald Plätze frei werden.`
+
+  const datumZeile = [
+    d.eventDatum ?? null,
+    d.eventUhrzeit ? `um ${d.eventUhrzeit} Uhr` : null,
+  ]
+    .filter(Boolean)
+    .join(' ')
+
+  const inner = `
+    ${h1('Du stehst auf der Warteliste')}
+    ${p(`Hallo ${escapeHtml(d.vorname)},`)}
+    ${p(
+      `vielen Dank für dein Interesse an <strong>${escapeHtml(d.eventName)}</strong>${datumZeile ? ` am ${escapeHtml(datumZeile)}` : ''}. Der Abend ist aktuell ausverkauft — wir haben dich auf die Warteliste gesetzt.`,
+    )}
+
+    ${panel(`
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+        ${dataRow('Event', escapeHtml(d.eventName))}
+        ${datumZeile ? dataRow('Datum', escapeHtml(datumZeile)) : ''}
+        ${dataRow('Gewünschte Tickets', String(d.anzahlTickets))}
+      </table>
+    `)}
+
+    ${p(
+      `Sobald ein Platz frei wird, melden wir uns umgehend per Mail. Dann hast du <strong>24 Stunden</strong> Zeit zu buchen, bevor der Platz an die nächste Person auf der Warteliste geht.`,
+    )}
+
+    ${p(
+      `<span style="color:${COLORS.muted};font-size:13px;">Du brauchst jetzt nichts weiter zu tun. Es fallen keine Kosten an — es ist nur eine Reservierung deines Interesses.</span>`,
+    )}
+
+    ${cta('https://mordznacht.com/tickets', 'Weitere Termine ansehen')}
+  `
+
+  const text = [
+    `Du stehst auf der Warteliste — ${d.eventName}`,
+    ``,
+    `Hallo ${d.vorname},`,
+    ``,
+    `vielen Dank für dein Interesse an "${d.eventName}"${datumZeile ? ` am ${datumZeile}` : ''}.`,
+    `Der Abend ist ausverkauft — du stehst jetzt auf der Warteliste.`,
+    ``,
+    `Gewünschte Tickets: ${d.anzahlTickets}`,
+    ``,
+    `Sobald ein Platz frei wird, melden wir uns per Mail. Dann hast du 24 Stunden Zeit zu buchen.`,
+    ``,
+    `Mord'Z'Nacht · https://mordznacht.com`,
+  ].join('\n')
+
+  return { subject, html: layout(subject, inner, preheader), text }
+}
+
+// ---------- Warteliste — Platz frei geworden ----------
+
+export type WartelistePlatzFreiData = {
+  vorname: string
+  eventName: string
+  eventDatum: string | null
+  eventUhrzeit: string | null
+  restaurantName: string | null
+  anzahlTickets: number
+  buchungsUrl: string
+  fristStunden: number
+}
+
+export function wartelistePlatzFreiTemplate(d: WartelistePlatzFreiData): {
+  subject: string
+  html: string
+  text: string
+} {
+  const subject = `Ein Platz ist frei! — ${d.eventName}`
+  const preheader = `Du hast ${d.fristStunden} Stunden Zeit, um zu buchen.`
+
+  const datumZeile = [
+    d.eventDatum ?? null,
+    d.eventUhrzeit ? `um ${d.eventUhrzeit} Uhr` : null,
+  ]
+    .filter(Boolean)
+    .join(' ')
+
+  const inner = `
+    ${h1('Gute Neuigkeiten')}
+    ${p(`Hallo ${escapeHtml(d.vorname)},`)}
+    ${p(
+      `ein Platz für <strong>${escapeHtml(d.eventName)}</strong>${datumZeile ? ` am ${escapeHtml(datumZeile)}` : ''} ist frei geworden — du bist an der Reihe.`,
+    )}
+
+    ${panel(`
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+        ${dataRow('Event', escapeHtml(d.eventName))}
+        ${datumZeile ? dataRow('Datum', escapeHtml(datumZeile)) : ''}
+        ${d.restaurantName ? dataRow('Ort', escapeHtml(d.restaurantName)) : ''}
+        ${dataRow('Gewünschte Tickets', String(d.anzahlTickets))}
+      </table>
+    `)}
+
+    ${p(
+      `<strong style="color:${COLORS.gold};">Du hast ${d.fristStunden} Stunden Zeit, um zu buchen.</strong> Danach geht der Platz an die nächste Person auf der Warteliste.`,
+    )}
+
+    ${cta(d.buchungsUrl, 'Jetzt buchen')}
+
+    ${p(
+      `<span style="color:${COLORS.muted};font-size:13px;">Falls der Link nicht klickbar ist: ${escapeHtml(d.buchungsUrl)}</span>`,
+    )}
+  `
+
+  const text = [
+    `Ein Platz ist frei! — ${d.eventName}`,
+    ``,
+    `Hallo ${d.vorname},`,
+    ``,
+    `ein Platz für "${d.eventName}"${datumZeile ? ` am ${datumZeile}` : ''} ist frei geworden.`,
+    ``,
+    `Du hast ${d.fristStunden} Stunden Zeit, um zu buchen — danach geht der Platz an die nächste Person.`,
+    ``,
+    `Jetzt buchen: ${d.buchungsUrl}`,
+    ``,
+    `Mord'Z'Nacht · https://mordznacht.com`,
+  ].join('\n')
+
+  return { subject, html: layout(subject, inner, preheader), text }
+}
+
 // ---------- Event-Reminder (Kunden, X Tage vorher) ----------
 
 export type EventReminderData = {

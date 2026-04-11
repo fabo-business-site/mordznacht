@@ -233,7 +233,9 @@ export default async function RestaurantDetailPage({ params }: Params) {
                     </div>
                     <Button
                       href={
-                        ausverkauft ? '/kontakt' : `/tickets/${ev.id}/checkout`
+                        ausverkauft
+                          ? `/warteliste/${ev.id}`
+                          : `/tickets/${ev.id}/checkout`
                       }
                       variant={ausverkauft ? 'secondary' : 'primary'}
                     >

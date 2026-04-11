@@ -28,12 +28,16 @@ import {
   gutscheinKaeuferTemplate,
   kontaktNotificationTemplate,
   llbInstruktionenTemplate,
+  wartelisteBestaetigungTemplate,
+  wartelistePlatzFreiTemplate,
   type BuchungsbestaetigungData,
   type EventReminderData,
   type GutscheinEmpfaengerData,
   type GutscheinKaeuferData,
   type KontaktNotificationData,
   type LlbInstruktionenData,
+  type WartelisteBestaetigungData,
+  type WartelistePlatzFreiData,
 } from './templates'
 
 function formatEventDatum(datum: Date | null): string | null {
@@ -299,6 +303,41 @@ export async function sendEventReminder(args: {
   data: EventReminderData
 }): Promise<SendResult> {
   const tpl = eventReminderTemplate(args.data)
+  return baseSend({
+    to: args.to,
+    replyTo: 'tickets@mordznacht.com',
+    subject: tpl.subject,
+    html: tpl.html,
+    text: tpl.text,
+  })
+}
+
+/**
+ * Bestätigung an Kunden nach Eintragung in die Warteliste.
+ */
+export async function sendWartelisteBestaetigung(args: {
+  to: string
+  data: WartelisteBestaetigungData
+}): Promise<SendResult> {
+  const tpl = wartelisteBestaetigungTemplate(args.data)
+  return baseSend({
+    to: args.to,
+    replyTo: 'tickets@mordznacht.com',
+    subject: tpl.subject,
+    html: tpl.html,
+    text: tpl.text,
+  })
+}
+
+/**
+ * Benachrichtigung an Kunden, wenn ein Platz frei geworden ist.
+ * Enthält direkten Buchungs-Link mit 24h-Frist.
+ */
+export async function sendWartelistePlatzFrei(args: {
+  to: string
+  data: WartelistePlatzFreiData
+}): Promise<SendResult> {
+  const tpl = wartelistePlatzFreiTemplate(args.data)
   return baseSend({
     to: args.to,
     replyTo: 'tickets@mordznacht.com',

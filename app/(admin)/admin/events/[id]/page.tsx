@@ -55,15 +55,23 @@ export default async function AdminEventEditPage({
       >
         ← Zurück zur Übersicht
       </Link>
-      <div className="mt-4">
-        <Heading as="h1" size="lg" eyebrow="Eventmanager">
-          {event.name || 'Event bearbeiten'}
-        </Heading>
-        {linkedRestaurantName ? (
-          <p className="mt-2 font-sans text-sm text-foreground/60">
-            Verknüpfte Spielstätte: <span className="text-bordeaux-light">{linkedRestaurantName}</span>
-          </p>
-        ) : null}
+      <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <Heading as="h1" size="lg" eyebrow="Eventmanager">
+            {event.name || 'Event bearbeiten'}
+          </Heading>
+          {linkedRestaurantName ? (
+            <p className="mt-2 font-sans text-sm text-foreground/60">
+              Verknüpfte Spielstätte: <span className="text-bordeaux-light">{linkedRestaurantName}</span>
+            </p>
+          ) : null}
+        </div>
+        <Link
+          href={`/admin/events/${event.id}/warteliste`}
+          className="inline-flex min-h-[40px] items-center rounded-sm border border-bordeaux-light/40 px-4 font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-bordeaux/10"
+        >
+          Warteliste
+        </Link>
       </div>
       <Divider className="my-8" align="left" />
       <EventForm
