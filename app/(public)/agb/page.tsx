@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   openGraph: {
     title: "AGB — Mord'Z'Nacht",
+    description: "Allgemeine Geschäftsbedingungen von Mord'Z'Nacht für Tickets, Gutscheine und Veranstaltungen.",
     url: absoluteUrl('/agb'),
     siteName: siteConfig.name,
     locale: siteConfig.locale,

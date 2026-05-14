@@ -9,6 +9,8 @@ import { EventForm } from '@/components/admin/EventForm'
 import { hasRole, ROLES } from '@/lib/auth/roles'
 import { getEventById } from '@/lib/airtable/events'
 import { getAlleRestaurantsAdmin } from '@/lib/airtable/restaurants'
+import { EventKapazitaetPanel } from '@/components/admin/EventKapazitaetPanel'
+import { EventAbsagenButton } from '@/components/admin/EventAbsagenButton'
 
 export const metadata: Metadata = {
   title: 'Event bearbeiten — Admin',
@@ -74,6 +76,23 @@ export default async function AdminEventEditPage({
         </Link>
       </div>
       <Divider className="my-8" align="left" />
+
+      <EventKapazitaetPanel
+        kontingentGesamt={event.kontingentGesamt}
+        kontingentVerfuegbar={event.kontingentVerfuegbar}
+        mindestBelegung={event.mindestBelegung}
+        status={event.status}
+        datum={event.datum}
+      />
+
+      {event.status !== 'Abgesagt' && event.status !== 'Archiv' ? (
+        <div className="mt-6">
+          <EventAbsagenButton eventId={event.id} eventName={event.name} />
+        </div>
+      ) : null}
+
+      <Divider className="my-8" align="left" />
+
       <EventForm
         mode="edit"
         eventId={event.id}
@@ -86,6 +105,7 @@ export default async function AdminEventEditPage({
           preisProPerson: event.preisProPerson,
           kontingentGesamt: event.kontingentGesamt,
           kontingentVerfuegbar: event.kontingentVerfuegbar,
+          mindestBelegung: event.mindestBelegung,
           status: event.status,
           schiffEvent: event.schiffEvent,
           stornofristStunden: event.stornofristStunden,

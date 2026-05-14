@@ -45,10 +45,21 @@
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-sm border border-bordeaux-light px-6 py-3 font-sans font-medium text-bordeaux-light transition hover:bg-gold hover:text-background focus:outline-none focus:ring-2 focus:ring-gold;
+    @apply inline-flex items-center justify-center rounded-sm border border-bordeaux-light px-6 py-3 font-sans font-medium text-bordeaux-light transition hover:bg-gold hover:text-background focus:outline-none focus-visible:ring-2 focus-visible:ring-gold;
   }
 
   .container-page {
     @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

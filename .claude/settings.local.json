@@ -14,7 +14,28 @@
       "Bash(node scripts/airtable-schema-v2.mjs)",
       "Bash(node scripts/airtable-schema-v4.mjs)",
       "Bash(grep -iE \"projekt|brief|plan|md$\")",
-      "Bash(npx next:*)"
+      "Bash(npx next:*)",
+      "Bash(git merge *)",
+      "Bash(git log *)",
+      "PowerShell($target = \"C:\\\\Users\\\\rhyne\\\\OneDrive\\\\Desktop\\\\mordznacht\\\\.claude\\\\worktrees\\\\suspicious-cannon\"; $schema = \"C:\\\\Users\\\\rhyne\\\\OneDrive\\\\Desktop\\\\mordznacht\\\\.claude\\\\worktrees\\\\agent-ad0588bfa4f02d94f\"; Copy-Item \"$schema\\\\components\\\\seo\\\\EventJsonLd.tsx\" \"$target\\\\components\\\\seo\\\\EventJsonLd.tsx\" -Force; Copy-Item \"$schema\\\\components\\\\seo\\\\FAQPageJsonLd.tsx\" \"$target\\\\components\\\\seo\\\\FAQPageJsonLd.tsx\" -Force; Copy-Item \"$schema\\\\components\\\\seo\\\\RestaurantJsonLd.tsx\" \"$target\\\\components\\\\seo\\\\RestaurantJsonLd.tsx\" -Force; Copy-Item \"$schema\\\\app\\\\\\(public\\)\\\\faq\\\\page.tsx\" \"$target\\\\app\\\\\\(public\\)\\\\faq\\\\page.tsx\" -Force; Copy-Item \"$schema\\\\app\\\\\\(public\\)\\\\restaurants\\\\[id]\\\\page.tsx\" \"$target\\\\app\\\\\\(public\\)\\\\restaurants\\\\[id]\\\\page.tsx\" -Force; Copy-Item \"$schema\\\\app\\\\\\(public\\)\\\\tickets\\\\[id]\\\\page.tsx\" \"$target\\\\app\\\\\\(public\\)\\\\tickets\\\\[id]\\\\page.tsx\" -Force; Write-Output \"Schema copied\")",
+      "Bash(npx tsc *)",
+      "Bash(node_modules/.bin/tsc --noEmit)",
+      "PowerShell(& \"C:\\\\Program Files\\\\nodejs\\\\node.exe\" \"C:\\\\Users\\\\rhyne\\\\OneDrive\\\\Desktop\\\\mordznacht\\\\.claude\\\\worktrees\\\\suspicious-cannon\\\\node_modules\\\\typescript\\\\bin\\\\tsc\" --noEmit --project \"C:\\\\Users\\\\rhyne\\\\OneDrive\\\\Desktop\\\\mordznacht\\\\.claude\\\\worktrees\\\\suspicious-cannon\\\\tsconfig.json\" 2>&1)",
+      "Bash(cat .env.local)",
+      "Bash(cat .env)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "mcp__Claude_in_Chrome__navigate",
+      "mcp__Claude_in_Chrome__computer",
+      "mcp__Claude_in_Chrome__browser_batch",
+      "mcp__cde30be5-924b-47c4-af7c-4e9d1de6fdf4__search_files",
+      "mcp__cde30be5-924b-47c4-af7c-4e9d1de6fdf4__download_file_content",
+      "mcp__cde30be5-924b-47c4-af7c-4e9d1de6fdf4__read_file_content",
+      "mcp__4f89cbe2-d9f1-4e4b-87a0-16871796f250__search_bases",
+      "mcp__4f89cbe2-d9f1-4e4b-87a0-16871796f250__list_tables_for_base",
+      "mcp__4f89cbe2-d9f1-4e4b-87a0-16871796f250__list_records_for_table",
+      "mcp__4f89cbe2-d9f1-4e4b-87a0-16871796f250__update_records_for_table",
+      "Bash(Get-ChildItem -Recurse \"C:\\\\Users\\\\rhyne\\\\OneDrive\\\\Desktop\\\\mordznacht\\\\lib\\\\airtable\" -Filter \"*stue*\" -ErrorAction SilentlyContinue)"
     ]
   }
 }

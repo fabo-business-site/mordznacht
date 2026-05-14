@@ -4,6 +4,7 @@ import { PageHero } from '@/components/layout/PageHero'
 import { Section } from '@/components/ui/Section'
 import { Container } from '@/components/ui/Container'
 import { absoluteUrl, siteConfig } from '@/lib/seo/siteConfig'
+import { FAQPageJsonLd } from '@/components/seo/FAQPageJsonLd'
 
 export const revalidate = 300
 
@@ -26,27 +27,9 @@ export const metadata: Metadata = {
 export default async function FaqPage() {
   const faq = await getAktiveFaq()
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faq.map((item) => ({
-      '@type': 'Question',
-      name: item.frage,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.antwort,
-      },
-    })),
-  }
-
   return (
     <>
-      {faq.length > 0 ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      ) : null}
+      <FAQPageJsonLd items={faq} />
 
       <PageHero
         eyebrow="Alles geklärt"

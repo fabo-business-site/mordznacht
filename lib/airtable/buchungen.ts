@@ -10,6 +10,7 @@
 
 import { createOne, getById, listAll, updateOne } from './client'
 import { TABLES } from './tables'
+import { escapeAirtableValue } from './utils'
 
 export type BuchungStatus = 'Reserviert' | 'Bezahlt' | 'Storniert' | 'Abgelaufen'
 export type ZahlungsMethode = 'stripe' | 'llb'
@@ -150,7 +151,7 @@ export async function createReservation(input: {
     Endbetrag: input.endbetrag,
     Status: 'Reserviert',
     Buchungsdatum: heute.toISOString().slice(0, 10),
-    Ablauf_Reservierung: ablauf.toISOString().slice(0, 10),
+    Ablauf_Reservierung: ablauf.toISOString(),
     ZahlungsMethode: input.zahlungsmethode,
     Anzahl_Standard: input.anzahlStandard ?? input.anzahlTickets,
     Anzahl_Vegetarisch: input.anzahlVegetarisch ?? 0,
@@ -254,4 +255,17 @@ export async function setBuchungStatus(
     ...(extra ?? {}),
   })
   return rowToBuchung(updated)
+}
+
+/**
+ * Alle Buchungen für einen bestimmten Event (per Linked-Record SEARCH).
+ * eventId wird vor der Interpolation in die Formel validiert und escaped.
+ */
+export async function getBuchungenByEvent(eventId: string): Promise<Buchung[]> {
+  const safe = escapeAirtableValue(eventId)
+  const records = await listAll<BuchungFields>(TABLES.Buchungen, {
+    filterByFormula: `SEARCH("${safe}", ARRAYJOIN({Event}))`,
+    sort: [{ field: 'Buchungsdatum', direction: 'desc' }],
+  })
+  return records.map(rowToBuchung)
 }

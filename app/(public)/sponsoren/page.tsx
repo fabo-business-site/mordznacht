@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import { getAktiveRestaurants, getAktiveSponsoren } from '@/lib/airtable'
 import { PageHero } from '@/components/layout/PageHero'
 import { Section } from '@/components/ui/Section'
@@ -15,6 +16,8 @@ export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl('/sponsoren') },
   openGraph: {
     title: "Partner & Restaurants — Mord'Z'Nacht",
+    description:
+      "Unsere Spielstätten in der Ostschweiz und in Liechtenstein sowie die Partner und Sponsoren, die Mord'Z'Nacht unterstützen.",
     url: absoluteUrl('/sponsoren'),
     siteName: siteConfig.name,
     locale: siteConfig.locale,
@@ -54,12 +57,13 @@ export default async function SponsorenPage() {
                   className="flex flex-col gap-4 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6"
                 >
                   {r.logoUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <Image
                       src={r.logoUrl}
                       alt={r.name}
+                      width={160}
+                      height={64}
                       className="h-16 w-auto self-start object-contain"
-                      loading="lazy"
+                      sizes="160px"
                     />
                   ) : null}
                   <h3 className="font-serif text-xl text-foreground">
@@ -128,12 +132,13 @@ export default async function SponsorenPage() {
                       className="block w-full"
                     >
                       {s.logoUrl ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
+                        <Image
                           src={s.logoUrl}
                           alt={s.name}
+                          width={160}
+                          height={64}
                           className="mx-auto h-16 w-auto object-contain opacity-80 transition hover:opacity-100"
-                          loading="lazy"
+                          sizes="160px"
                         />
                       ) : (
                         <span className="block text-center font-serif text-foreground">
@@ -142,12 +147,13 @@ export default async function SponsorenPage() {
                       )}
                     </a>
                   ) : s.logoUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <Image
                       src={s.logoUrl}
                       alt={s.name}
+                      width={160}
+                      height={64}
                       className="mx-auto h-16 w-auto object-contain opacity-80"
-                      loading="lazy"
+                      sizes="160px"
                     />
                   ) : (
                     <span className="block text-center font-serif text-foreground">

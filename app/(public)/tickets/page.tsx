@@ -4,7 +4,7 @@ import { PageHero } from '@/components/layout/PageHero'
 import { Section } from '@/components/ui/Section'
 import { Container } from '@/components/ui/Container'
 import { Button } from '@/components/ui/Button'
-import { getKommendeEvents } from '@/lib/airtable'
+import { getEinstellungen, getKommendeEvents, getNumber } from '@/lib/airtable'
 import { absoluteUrl, siteConfig } from '@/lib/seo/siteConfig'
 
 export const revalidate = 120
@@ -42,7 +42,11 @@ function chf(n: number): string {
 }
 
 export default async function TicketsPage() {
-  const events = await getKommendeEvents().catch(() => [])
+  const [events, einstellungen] = await Promise.all([
+    getKommendeEvents().catch(() => []),
+    getEinstellungen().catch(() => ({})),
+  ])
+  const knappSchwelle = getNumber(einstellungen, 'warteliste_knapp_schwelle')
 
   return (
     <>
@@ -75,14 +79,25 @@ export default async function TicketsPage() {
                 const ausverkauft =
                   e.status === 'Ausverkauft' || e.kontingentVerfuegbar <= 0
                 const wenige =
-                  !ausverkauft && e.kontingentVerfuegbar > 0 && e.kontingentVerfuegbar <= 10
+                  !ausverkauft &&
+                  e.kontingentVerfuegbar > 0 &&
+                  e.kontingentVerfuegbar <= knappSchwelle
+                const verkauftProzent =
+                  e.kontingentGesamt > 0
+                    ? Math.round(
+                        ((e.kontingentGesamt - e.kontingentVerfuegbar) /
+                          e.kontingentGesamt) *
+                          100,
+                      )
+                    : 0
+                const beliebt = !ausverkauft && !wenige && verkauftProzent > 50
                 return (
                   <li
                     key={e.id}
                     className="flex flex-col rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6 transition-colors hover:border-bordeaux-light/40"
                   >
                     <div className="flex items-center justify-between gap-3">
-                      <span className="font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-light">
+                      <span className="font-sans text-xs uppercase tracking-[0.2em] text-bordeaux-text">
                         {e.datum ? dateFmt.format(e.datum) : 'Datum folgt'}
                       </span>
                       {ausverkauft ? (
@@ -92,6 +107,10 @@ export default async function TicketsPage() {
                       ) : wenige ? (
                         <span className="rounded-sm border border-bordeaux-light/40 px-2 py-0.5 font-sans text-[10px] uppercase tracking-wider text-bordeaux-light">
                           Letzte Plätze
+                        </span>
+                      ) : beliebt ? (
+                        <span className="rounded-sm border border-foreground/20 px-2 py-0.5 font-sans text-[10px] uppercase tracking-wider text-foreground/70">
+                          {verkauftProzent}% gebucht
                         </span>
                       ) : null}
                     </div>
@@ -125,30 +144,25 @@ export default async function TicketsPage() {
                           Preis
                         </dt>
                         <dd className="mt-1 text-foreground">
-                          {chf(e.preisProPerson)} pP
+                          {chf(e.preisProPerson)} pro Person
                         </dd>
                       </div>
                       <div>
                         <dt className="uppercase tracking-wider text-foreground/50">
-                          Frei
+                          Verfügbar
                         </dt>
                         <dd className="mt-1 text-foreground">
-                          {e.kontingentVerfuegbar} Pl.
+                          {e.kontingentVerfuegbar} Plätze
                         </dd>
                       </div>
                     </dl>
                     <div className="mt-6 flex flex-col gap-2">
-                      <Link
-                        href={`/tickets/${e.id}`}
-                        className="inline-flex items-center justify-center rounded-sm border border-bordeaux-light/40 px-4 py-3 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10"
-                      >
-                        Details ansehen
-                      </Link>
                       {!ausverkauft ? (
                         <Button
                           href={`/tickets/${e.id}/checkout`}
                           variant="primary"
                           fullWidth
+                          aria-label={`Tickets buchen: ${e.stueckName ?? e.name}`}
                         >
                           Tickets buchen
                         </Button>
@@ -161,6 +175,13 @@ export default async function TicketsPage() {
                           Warteliste
                         </Button>
                       )}
+                      <Link
+                        href={`/tickets/${e.id}`}
+                        className="inline-flex items-center justify-center rounded-sm border border-bordeaux-light/40 px-4 py-3 font-sans text-sm uppercase tracking-[0.2em] text-bordeaux-light transition-colors hover:bg-gold/10"
+                        aria-label={`Details ansehen: ${e.stueckName ?? e.name}`}
+                      >
+                        Details ansehen
+                      </Link>
                     </div>
                   </li>
                 )

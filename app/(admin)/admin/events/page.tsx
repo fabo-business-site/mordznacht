@@ -40,6 +40,7 @@ function statusBadge(status: Event['status']) {
   const toneMap: Record<Event['status'], string> = {
     Aktiv: 'border-green-600/40 bg-green-900/20 text-green-300',
     Ausverkauft: 'border-bordeaux-light/40 bg-gold/10 text-bordeaux-light',
+    Gefaehrdet: 'border-bordeaux-light/60 bg-bordeaux/20 text-bordeaux-light',
     Abgesagt: 'border-bordeaux-light/40 bg-bordeaux/10 text-bordeaux-light',
     Archiv: 'border-foreground/20 bg-foreground/5 text-foreground/50',
   }

@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   openGraph: {
     title: "Datenschutz — Mord'Z'Nacht",
+    description: "Datenschutzerklärung von Mord'Z'Nacht — wie wir mit personenbezogenen Daten umgehen.",
     url: absoluteUrl('/datenschutz'),
     siteName: siteConfig.name,
     locale: siteConfig.locale,

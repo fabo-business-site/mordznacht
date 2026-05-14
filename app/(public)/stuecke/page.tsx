@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { getAlleStuecke } from '@/lib/airtable'
 import { PageHero } from '@/components/layout/PageHero'
 import { Section } from '@/components/ui/Section'
 import { Container } from '@/components/ui/Container'
 import { absoluteUrl, siteConfig } from '@/lib/seo/siteConfig'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 
 export const revalidate = 300
 
@@ -29,6 +31,13 @@ export default async function StueckeListePage() {
 
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Start', path: '/' },
+          { name: 'Stücke', path: '/stuecke' },
+        ]}
+      />
+
       <PageHero
         eyebrow="Unser Repertoire"
         titel="Unsere Stücke"
@@ -50,12 +59,13 @@ export default async function StueckeListePage() {
                     className="group flex h-full flex-col overflow-hidden rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] transition hover:border-bordeaux-light/40 hover:shadow-[0_8px_32px_rgba(201,168,76,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
                   >
                     {stueck.bildUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
+                      <Image
                         src={stueck.bildUrl}
                         alt={stueck.titel}
+                        width={800}
+                        height={600}
                         className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                        loading="lazy"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       />
                     ) : (
                       <div

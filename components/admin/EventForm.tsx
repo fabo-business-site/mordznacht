@@ -16,7 +16,8 @@ export type EventFormValues = {
   preisProPerson: number
   kontingentGesamt: number
   kontingentVerfuegbar: number
-  status: 'Aktiv' | 'Ausverkauft' | 'Abgesagt' | 'Archiv'
+  mindestBelegung: number
+  status: 'Aktiv' | 'Ausverkauft' | 'Gefaehrdet' | 'Abgesagt' | 'Archiv'
   schiffEvent: boolean
   stornofristStunden: number | null
   notizen: string
@@ -40,6 +41,7 @@ export type EventFormProps = {
 const STATUS_OPTIONS: EventFormValues['status'][] = [
   'Aktiv',
   'Ausverkauft',
+  'Gefaehrdet',
   'Abgesagt',
   'Archiv',
 ]
@@ -52,6 +54,7 @@ const DEFAULTS: EventFormValues = {
   preisProPerson: 135,
   kontingentGesamt: 50,
   kontingentVerfuegbar: 50,
+  mindestBelegung: 20,
   status: 'Aktiv',
   schiffEvent: false,
   stornofristStunden: 48,
@@ -98,6 +101,10 @@ export function EventForm({
       local.kontingentVerfuegbar = 'Muss ≥ 0 sein.'
     if (values.kontingentVerfuegbar > values.kontingentGesamt)
       local.kontingentVerfuegbar = 'Darf Gesamt-Kontingent nicht übersteigen.'
+    if (values.mindestBelegung < 0)
+      local.mindestBelegung = 'Muss ≥ 0 sein.'
+    if (values.mindestBelegung > values.kontingentGesamt)
+      local.mindestBelegung = 'Darf Gesamt-Kontingent nicht übersteigen.'
     if (Object.keys(local).length > 0) {
       setErrors(local)
       return
@@ -111,6 +118,7 @@ export function EventForm({
       preisProPerson: values.preisProPerson,
       kontingentGesamt: values.kontingentGesamt,
       kontingentVerfuegbar: values.kontingentVerfuegbar,
+      mindestBelegung: values.mindestBelegung,
       status: values.status,
       schiffEvent: values.schiffEvent,
       stornofristStunden: values.stornofristStunden ?? null,
@@ -334,6 +342,26 @@ export function EventForm({
               set('kontingentVerfuegbar', Number(e.target.value) || 0)
             }
             error={!!errors.kontingentVerfuegbar}
+          />
+        </FormField>
+      </div>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <FormField
+          label="Mindestbelegung"
+          htmlFor="e-mindest"
+          error={errors.mindestBelegung}
+          hint="Minimum verkaufter Tickets, damit der Event stattfindet. Wird der Wert nicht erreicht, schlägt das System ab der Warnschwelle Alarm."
+        >
+          <Input
+            id="e-mindest"
+            type="number"
+            min={0}
+            value={values.mindestBelegung}
+            onChange={(e) =>
+              set('mindestBelegung', Number(e.target.value) || 0)
+            }
+            error={!!errors.mindestBelegung}
           />
         </FormField>
       </div>

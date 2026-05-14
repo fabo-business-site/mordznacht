@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { siteConfig } from '@/lib/seo/siteConfig'
-import { getAlleStuecke, getPublizierteNews } from '@/lib/airtable'
+import { getAlleStuecke, getPublizierteNews, getKommendeEvents, getAktiveRestaurants } from '@/lib/airtable'
 
 /**
  * Sitemap — statische Pfade + dynamische Einträge aus Airtable.
@@ -40,9 +40,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   let dynamisch: MetadataRoute.Sitemap = []
   try {
-    const [stuecke, news] = await Promise.all([
+    const [stuecke, news, events, restaurants] = await Promise.all([
       getAlleStuecke(),
       getPublizierteNews(),
+      getKommendeEvents(),
+      getAktiveRestaurants(),
     ])
     dynamisch = [
       ...stuecke
@@ -61,6 +63,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           changeFrequency: 'monthly' as const,
           priority: 0.5,
         })),
+      ...events.map((e) => ({
+        url: url(`/tickets/${e.id}`),
+        lastModified: now,
+        changeFrequency: 'daily' as const,
+        priority: 0.7,
+      })),
+      ...restaurants.map((r) => ({
+        url: url(`/restaurants/${r.id}`),
+        lastModified: now,
+        changeFrequency: 'monthly' as const,
+        priority: 0.6,
+      })),
     ]
   } catch (error) {
     // Airtable darf den Build nicht blockieren — statische Sitemap reicht.

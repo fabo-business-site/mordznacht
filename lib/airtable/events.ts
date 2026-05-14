@@ -14,7 +14,12 @@ import {
 } from './client'
 import { TABLES } from './tables'
 
-export type EventStatus = 'Aktiv' | 'Ausverkauft' | 'Abgesagt' | 'Archiv'
+export type EventStatus =
+  | 'Aktiv'
+  | 'Ausverkauft'
+  | 'Gefaehrdet'
+  | 'Abgesagt'
+  | 'Archiv'
 
 export type Event = {
   id: string
@@ -28,6 +33,7 @@ export type Event = {
   preisProPerson: number
   kontingentGesamt: number
   kontingentVerfuegbar: number
+  mindestBelegung: number
   status: EventStatus
   schiffEvent: boolean
   stornofristStunden: number | null
@@ -46,6 +52,7 @@ type EventFields = {
   Preis_pro_Person?: number
   Kontingent_gesamt?: number
   Kontingent_verfuegbar?: number
+  MindestBelegung?: number
   Status?: EventStatus
   Schiff_Event?: boolean
   Stornofrist_Stunden?: number
@@ -65,6 +72,7 @@ function rowToEvent(r: { id: string; fields: EventFields }): Event {
     preisProPerson: r.fields.Preis_pro_Person ?? 0,
     kontingentGesamt: r.fields.Kontingent_gesamt ?? 0,
     kontingentVerfuegbar: r.fields.Kontingent_verfuegbar ?? 0,
+    mindestBelegung: r.fields.MindestBelegung ?? 0,
     status: r.fields.Status ?? 'Aktiv',
     schiffEvent: r.fields.Schiff_Event ?? false,
     stornofristStunden: r.fields.Stornofrist_Stunden ?? null,
@@ -78,7 +86,7 @@ function rowToEvent(r: { id: string; fields: EventFields }): Event {
  */
 export async function getKommendeEvents(): Promise<Event[]> {
   const records = await listAll<EventFields>(TABLES.Events, {
-    filterByFormula: `AND(OR({Status} = "Aktiv", {Status} = "Ausverkauft"), IS_AFTER({Datum}, DATEADD(TODAY(), -1, 'days')))`,
+    filterByFormula: `AND(OR({Status} = "Aktiv", {Status} = "Ausverkauft", {Status} = "Gefaehrdet"), IS_AFTER({Datum}, DATEADD(TODAY(), -1, 'days')))`,
     sort: [{ field: 'Datum', direction: 'asc' }],
   })
   return records.map(rowToEvent)
@@ -130,6 +138,7 @@ export type EventInput = {
   preisProPerson?: number
   kontingentGesamt?: number
   kontingentVerfuegbar?: number
+  mindestBelegung?: number
   status?: EventStatus
   schiffEvent?: boolean
   stornofristStunden?: number | null
@@ -150,6 +159,8 @@ function inputToFields(input: EventInput): Partial<EventFields> {
     fields.Kontingent_gesamt = input.kontingentGesamt
   if (input.kontingentVerfuegbar !== undefined)
     fields.Kontingent_verfuegbar = input.kontingentVerfuegbar
+  if (input.mindestBelegung !== undefined)
+    fields.MindestBelegung = input.mindestBelegung
   if (input.status !== undefined) fields.Status = input.status
   if (input.schiffEvent !== undefined) fields.Schiff_Event = input.schiffEvent
   if (input.stornofristStunden !== undefined)
@@ -210,4 +221,13 @@ export async function decrementKontingent(
     Status: neu === 0 ? 'Ausverkauft' : 'Aktiv',
   })
   return { ok: true, verbleibend: neu }
+}
+
+/**
+ * Setzt den Event auf "Abgesagt". Reine Status-Operation — die Stornierung
+ * der zugehörigen Buchungen passiert in der API-Route, damit Mailversand
+ * und Airtable-Updates dort gebündelt geloggt werden.
+ */
+export async function setEventAbgesagt(id: string): Promise<Event> {
+  return updateEvent(id, { status: 'Abgesagt' })
 }

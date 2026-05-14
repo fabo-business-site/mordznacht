@@ -8,6 +8,7 @@
 
 import { createOne, listAll, updateOne } from './client'
 import { TABLES } from './tables'
+import { escapeAirtableValue } from './utils'
 
 type WartelisteFields = {
   Event?: string[]
@@ -96,7 +97,7 @@ export async function getWartelisteByEvent(
   eventId: string,
 ): Promise<WartelistenEintrag[]> {
   const records = await listAll<WartelisteFields>(TABLES.Warteliste, {
-    filterByFormula: `SEARCH("${eventId}", ARRAYJOIN({Event}))`,
+    filterByFormula: `SEARCH("${escapeAirtableValue(eventId)}", ARRAYJOIN({Event}))`,
     sort: [{ field: 'EingetretenAm', direction: 'asc' }],
   })
   return records.map(toEintrag)
@@ -109,8 +110,9 @@ export async function getWartelisteByEvent(
 export async function getNaechsterWartender(
   eventId: string,
 ): Promise<WartelistenEintrag | null> {
+  const safe = escapeAirtableValue(eventId)
   const records = await listAll<WartelisteFields>(TABLES.Warteliste, {
-    filterByFormula: `AND(SEARCH("${eventId}", ARRAYJOIN({Event})), {Status} = "wartend")`,
+    filterByFormula: `AND(SEARCH("${safe}", ARRAYJOIN({Event})), {Status} = "wartend")`,
     sort: [{ field: 'EingetretenAm', direction: 'asc' }],
     maxRecords: 1,
   })

@@ -3,9 +3,11 @@ import { z } from 'zod'
 import {
   eintragenInWarteliste,
   getEventById,
+  getWartelisteByEvent,
 } from '@/lib/airtable'
 import { ipFromRequest, rateLimit } from '@/lib/utils/rateLimit'
 import { sendWartelisteBestaetigung } from '@/lib/mail/send'
+import { formatDatum } from '@/lib/utils/date'
 
 /**
  * POST /api/warteliste/eintragen
@@ -31,21 +33,6 @@ const Schema = z.object({
   }),
   website: z.string().max(0).optional().or(z.literal('')), // honeypot
 })
-
-function formatDatum(datum: Date | null): string | null {
-  if (!datum) return null
-  try {
-    return new Intl.DateTimeFormat('de-CH', {
-      weekday: 'long',
-      day: '2-digit',
-      month: 'long',
-      year: 'numeric',
-      timeZone: 'Europe/Zurich',
-    }).format(datum)
-  } catch {
-    return datum.toISOString().slice(0, 10)
-  }
-}
 
 export async function POST(req: Request) {
   const ip = ipFromRequest(req)
@@ -97,6 +84,28 @@ export async function POST(req: Request) {
       { error: 'Für diesen Event ist keine Warteliste mehr möglich.' },
       { status: 400 },
     )
+  }
+
+  // Duplikat-Check: Gibt es bereits einen wartenden Eintrag mit dieser E-Mail?
+  try {
+    const bestehende = await getWartelisteByEvent(data.eventId)
+    const duplikat = bestehende.find(
+      (e) =>
+        e.status === 'wartend' &&
+        e.email.toLowerCase() === data.email.trim().toLowerCase(),
+    )
+    if (duplikat) {
+      return NextResponse.json(
+        {
+          error:
+            'Du bist bereits auf der Warteliste für dieses Event eingetragen. Wir melden uns, sobald ein Platz frei wird.',
+        },
+        { status: 409 },
+      )
+    }
+  } catch (error) {
+    console.error('[warteliste] Duplikat-Check fehlgeschlagen', error)
+    // Weiter machen — besser ein mögliches Duplikat als gar keinen Eintrag.
   }
 
   try {

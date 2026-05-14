@@ -31,6 +31,7 @@ import {
 } from '@/lib/airtable'
 import { sendWartelistePlatzFrei } from '@/lib/mail/send'
 import { absoluteUrl } from '@/lib/seo/siteConfig'
+import { formatDatum } from '@/lib/utils/date'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -62,21 +63,6 @@ type ProcessResult = {
     status: 'sent' | 'dry-run' | 'mail-failed'
   }
   skipped?: string
-}
-
-function formatDatum(datum: Date | null): string | null {
-  if (!datum) return null
-  try {
-    return new Intl.DateTimeFormat('de-CH', {
-      weekday: 'long',
-      day: '2-digit',
-      month: 'long',
-      year: 'numeric',
-      timeZone: 'Europe/Zurich',
-    }).format(datum)
-  } catch {
-    return datum.toISOString().slice(0, 10)
-  }
 }
 
 async function processEvent(args: {
@@ -173,11 +159,8 @@ export async function POST(req: Request) {
   }
 
   const einstellungen = await getEinstellungen().catch(() => ({}))
-  const fristStunden = Number.isFinite(
-    getNumber(einstellungen, 'warteliste_frist_stunden'),
-  )
-    ? getNumber(einstellungen, 'warteliste_frist_stunden')
-    : 24
+  const rawFristStunden = getNumber(einstellungen, 'warteliste_frist_stunden')
+  const fristStunden = rawFristStunden && rawFristStunden > 0 ? rawFristStunden : 24
 
   const dryRun = parsed.data.dryRun ?? false
   const results: ProcessResult[] = []

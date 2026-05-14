@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl('/fotos') },
   openGraph: {
     title: "Fotos — Mord'Z'Nacht",
+    description:
+      "Impressionen aus unseren Krimidinner-Abenden: Szenen, Ensemble und Stimmungen von Mord'Z'Nacht.",
     url: absoluteUrl('/fotos'),
     siteName: siteConfig.name,
     locale: siteConfig.locale,

@@ -5,6 +5,7 @@ import { Section } from '@/components/ui/Section'
 import { Container } from '@/components/ui/Container'
 import { Button } from '@/components/ui/Button'
 import { absoluteUrl, siteConfig } from '@/lib/seo/siteConfig'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 
 export const metadata: Metadata = {
   title: "Gutscheine — Mord'Z'Nacht",
@@ -13,6 +14,8 @@ export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl('/gutscheine') },
   openGraph: {
     title: "Gutscheine — Mord'Z'Nacht",
+    description:
+      "Verschenke einen unvergesslichen Krimidinner-Abend: Gutscheine von Mord'Z'Nacht — das perfekte Geschenk für Krimi-Fans.",
     url: absoluteUrl('/gutscheine'),
     siteName: siteConfig.name,
     locale: siteConfig.locale,
@@ -42,6 +45,13 @@ const VORTEILE = [
 export default function GutscheinePage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Start', path: '/' },
+          { name: 'Gutscheine', path: '/gutscheine' },
+        ]}
+      />
+
       <PageHero
         eyebrow="Das perfekte Geschenk"
         titel="Gutscheine"

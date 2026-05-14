@@ -96,7 +96,7 @@ function panel(inner: string): string {
   return `<div style="border:1px solid ${COLORS.border};background:#0f0f0f;padding:20px;margin:16px 0;">${inner}</div>`
 }
 
-function escapeHtml(s: string): string {
+export function escapeHtml(s: string): string {
   return s
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -694,3 +694,139 @@ export function eventReminderTemplate(d: EventReminderData): {
 
   return { subject, html: layout(subject, inner, preheader), text }
 }
+
+// ---------- Mindestbelegung — Admin-Warnung ----------
+
+export type MindestbelegungWarnungData = {
+  eventName: string
+  eventDatum: string | null
+  kontingentGesamt: number
+  kontingentVerfuegbar: number
+  gebuchteTickets: number
+  schwelleProzent: number
+  tageBisEvent: number
+}
+
+export function mindestbelegungWarnungTemplate(d: MindestbelegungWarnungData): {
+  subject: string
+  html: string
+  text: string
+} {
+  const belegung = d.kontingentGesamt > 0
+    ? Math.round((d.gebuchteTickets / d.kontingentGesamt) * 100)
+    : 0
+
+  const subject = `Mindestbelegung: ${escapeHtml(d.eventName)} — nur ${belegung}% belegt`
+  const preheader = `${d.gebuchteTickets} von ${d.kontingentGesamt} Plätzen belegt (${d.tageBisEvent} Tage bis Event).`
+
+  const inner = `
+    ${h1('Mindestbelegung nicht erreicht')}
+    ${p(`Das folgende Event liegt ${d.tageBisEvent} Tage vor Termin unter der Warnschwelle von ${d.schwelleProzent}%.`)}
+
+    ${panel(`
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+        ${dataRow('Event', escapeHtml(d.eventName))}
+        ${d.eventDatum ? dataRow('Datum', escapeHtml(d.eventDatum)) : ''}
+        ${dataRow('Belegung', `${d.gebuchteTickets} / ${d.kontingentGesamt} (${belegung}%)`, belegung < d.schwelleProzent ? '#e74c3c' : COLORS.gold)}
+        ${dataRow('Schwelle', `${d.schwelleProzent}%`)}
+        ${dataRow('Tage bis Event', String(d.tageBisEvent))}
+      </table>
+    `)}
+
+    ${p('Bitte prüfe, ob das Event durchgeführt oder abgesagt werden soll.')}
+
+    ${cta('https://mordznacht.com/admin/events', 'Zum Admin-Dashboard')}
+  `
+
+  const text = [
+    `Mindestbelegung nicht erreicht — ${d.eventName}`,
+    ``,
+    `${d.gebuchteTickets} von ${d.kontingentGesamt} Plätzen belegt (${belegung}%).`,
+    `Schwelle: ${d.schwelleProzent}%`,
+    d.eventDatum ? `Datum: ${d.eventDatum}` : '',
+    `Tage bis Event: ${d.tageBisEvent}`,
+    ``,
+    `Bitte prüfe im Admin-Dashboard, ob das Event durchgeführt oder abgesagt werden soll.`,
+    `https://mordznacht.com/admin/events`,
+    ``,
+    `Mord'Z'Nacht · https://mordznacht.com`,
+  ]
+    .filter(Boolean)
+    .join('\n')
+
+  return { subject, html: layout(subject, inner, preheader), text }
+}
+
+// ---------- Event-Absage — Kundenbenachrichtigung ----------
+
+export type EventAbsageData = {
+  vorname: string
+  eventName: string
+  eventDatum: string | null
+  eventUhrzeit: string | null
+  buchungsnummerLabel: string
+  anzahlTickets: number
+  endbetrag: number
+  zahlungsmethode: string | null
+  grund: string
+  alternativeUrl: string
+}
+
+export function eventAbsageTemplate(d: EventAbsageData): {
+  subject: string
+  html: string
+  text: string
+} {
+  const subject = `Event abgesagt — ${escapeHtml(d.eventName)} (${escapeHtml(d.buchungsnummerLabel)})`
+  const preheader = `Leider müssen wir ${escapeHtml(d.eventName)} absagen. Deine Buchung wird erstattet.`
+
+  const inner = `
+    ${h1('Event abgesagt')}
+    ${p(`Hallo ${escapeHtml(d.vorname)},`)}
+    ${p(`es tut uns sehr leid — wir müssen das Event <strong>${escapeHtml(d.eventName)}</strong> leider absagen.`)}
+    ${p(`Grund: ${escapeHtml(d.grund)}`)}
+
+    ${panel(`
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+        ${dataRow('Buchungsnummer', escapeHtml(d.buchungsnummerLabel), COLORS.gold)}
+        ${dataRow('Event', escapeHtml(d.eventName))}
+        ${d.eventDatum ? dataRow('Datum', escapeHtml(d.eventDatum)) : ''}
+        ${dataRow('Anzahl Tickets', String(d.anzahlTickets))}
+        ${dataRow('Erstattungsbetrag', chf(d.endbetrag), COLORS.gold)}
+      </table>
+    `)}
+
+    ${p('Der Erstattungsbetrag wird dir in den nächsten Werktagen auf dem Zahlungsweg gutgeschrieben, über den du bezahlt hast.')}
+
+    ${p('Wir würden uns freuen, dich bei einem anderen Termin begrüssen zu dürfen.')}
+
+    ${cta(escapeHtml(d.alternativeUrl), 'Weitere Termine ansehen')}
+
+    ${p(`<span style="color:${COLORS.muted};font-size:13px;">Fragen? Antworte einfach auf diese Mail oder schreibe an tickets@mordznacht.com.</span>`)}
+  `
+
+  const text = [
+    `Event abgesagt — ${d.eventName}`,
+    ``,
+    `Hallo ${d.vorname},`,
+    ``,
+    `wir müssen das Event "${d.eventName}" leider absagen.`,
+    `Grund: ${d.grund}`,
+    ``,
+    `Buchungsnummer: ${d.buchungsnummerLabel}`,
+    d.eventDatum ? `Datum: ${d.eventDatum}` : '',
+    `Tickets: ${d.anzahlTickets}`,
+    `Erstattungsbetrag: ${chf(d.endbetrag)}`,
+    ``,
+    `Der Betrag wird dir in den nächsten Werktagen erstattet.`,
+    ``,
+    `Weitere Termine: ${d.alternativeUrl}`,
+    ``,
+    `Mord'Z'Nacht · https://mordznacht.com`,
+  ]
+    .filter(Boolean)
+    .join('\n')
+
+  return { subject, html: layout(subject, inner, preheader), text }
+}
+

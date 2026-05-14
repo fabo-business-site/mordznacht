@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl('/shop') },
   openGraph: {
     title: "Shop — Mord'Z'Nacht",
+    description:
+      "Der Mord'Z'Nacht Shop öffnet bald: Fanartikel, Bücher und Überraschungen rund um unser Krimidinner-Ensemble.",
     url: absoluteUrl('/shop'),
     siteName: siteConfig.name,
     locale: siteConfig.locale,

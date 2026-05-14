@@ -19,7 +19,13 @@ import {
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-const STATUS_ENUM = ['Aktiv', 'Ausverkauft', 'Abgesagt', 'Archiv'] as const
+const STATUS_ENUM = [
+  'Aktiv',
+  'Ausverkauft',
+  'Gefaehrdet',
+  'Abgesagt',
+  'Archiv',
+] as const
 
 const patchSchema = z.object({
   name: z.string().trim().min(2).max(200).optional(),
@@ -40,6 +46,7 @@ const patchSchema = z.object({
   preisProPerson: z.number().int().min(0).max(5000).optional(),
   kontingentGesamt: z.number().int().min(0).max(2000).optional(),
   kontingentVerfuegbar: z.number().int().min(0).max(2000).optional(),
+  mindestBelegung: z.number().int().min(0).max(2000).optional(),
   status: z.enum(STATUS_ENUM).optional(),
   schiffEvent: z.boolean().optional(),
   stornofristStunden: z.number().int().min(0).max(720).nullable().optional(),
@@ -90,6 +97,18 @@ export async function PATCH(
   const data = parsed.data
   const kontGes = data.kontingentGesamt ?? existing.kontingentGesamt
   const kontFrei = data.kontingentVerfuegbar ?? existing.kontingentVerfuegbar
+  const mindest = data.mindestBelegung ?? existing.mindestBelegung
+  if (mindest > kontGes) {
+    return NextResponse.json(
+      {
+        error: 'Mindestbelegung darf Gesamt-Kontingent nicht übersteigen.',
+        fields: {
+          mindestBelegung: 'Darf Gesamt-Kontingent nicht übersteigen.',
+        },
+      },
+      { status: 400 },
+    )
+  }
   if (kontFrei > kontGes) {
     return NextResponse.json(
       {

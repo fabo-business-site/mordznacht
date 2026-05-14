@@ -16,6 +16,7 @@ const config: Config = {
           DEFAULT: '#8B1A1A',
           light: '#A52222',
           dark: '#6B1414',
+          text: '#D44444',
         },
         gold: {
           DEFAULT: '#C9A84C',

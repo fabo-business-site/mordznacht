@@ -23,19 +23,23 @@ import {
 } from './client'
 import {
   buchungsbestaetigungTemplate,
+  eventAbsageTemplate,
   eventReminderTemplate,
   gutscheinEmpfaengerTemplate,
   gutscheinKaeuferTemplate,
   kontaktNotificationTemplate,
   llbInstruktionenTemplate,
+  mindestbelegungWarnungTemplate,
   wartelisteBestaetigungTemplate,
   wartelistePlatzFreiTemplate,
   type BuchungsbestaetigungData,
+  type EventAbsageData,
   type EventReminderData,
   type GutscheinEmpfaengerData,
   type GutscheinKaeuferData,
   type KontaktNotificationData,
   type LlbInstruktionenData,
+  type MindestbelegungWarnungData,
   type WartelisteBestaetigungData,
   type WartelistePlatzFreiData,
 } from './templates'
@@ -313,6 +317,56 @@ export async function sendEventReminder(args: {
 }
 
 /**
+ * Benachrichtigung an das Admin-Postfach bei neuer Kontakt-Anfrage.
+ */
+export async function sendKontaktNotification(args: {
+  data: KontaktNotificationData
+}): Promise<SendResult> {
+  const tpl = kontaktNotificationTemplate(args.data)
+  return baseSend({
+    to: adminRecipients(),
+    replyTo: args.data.email,
+    subject: tpl.subject,
+    html: tpl.html,
+    text: tpl.text,
+  })
+}
+
+/**
+ * Admin-Warnung: Mindestbelegung nicht erreicht.
+ * Wird aus dem Cron-Job /api/cron/mindestbelegung aufgerufen.
+ */
+export async function sendMindestbelegungWarnung(args: {
+  data: MindestbelegungWarnungData
+}): Promise<SendResult> {
+  const tpl = mindestbelegungWarnungTemplate(args.data)
+  return baseSend({
+    to: adminRecipients(),
+    subject: tpl.subject,
+    html: tpl.html,
+    text: tpl.text,
+  })
+}
+
+/**
+ * Kundenbenachrichtigung bei Event-Absage.
+ * Wird aus der Mindestbelegung-Logic oder Admin-Absage aufgerufen.
+ */
+export async function sendEventAbsage(args: {
+  to: string
+  data: EventAbsageData
+}): Promise<SendResult> {
+  const tpl = eventAbsageTemplate(args.data)
+  return baseSend({
+    to: args.to,
+    replyTo: 'tickets@mordznacht.com',
+    subject: tpl.subject,
+    html: tpl.html,
+    text: tpl.text,
+  })
+}
+
+/**
  * Bestätigung an Kunden nach Eintragung in die Warteliste.
  */
 export async function sendWartelisteBestaetigung(args: {
@@ -341,22 +395,6 @@ export async function sendWartelistePlatzFrei(args: {
   return baseSend({
     to: args.to,
     replyTo: 'tickets@mordznacht.com',
-    subject: tpl.subject,
-    html: tpl.html,
-    text: tpl.text,
-  })
-}
-
-/**
- * Benachrichtigung an das Admin-Postfach bei neuer Kontakt-Anfrage.
- */
-export async function sendKontaktNotification(args: {
-  data: KontaktNotificationData
-}): Promise<SendResult> {
-  const tpl = kontaktNotificationTemplate(args.data)
-  return baseSend({
-    to: adminRecipients(),
-    replyTo: args.data.email,
     subject: tpl.subject,
     html: tpl.html,
     text: tpl.text,

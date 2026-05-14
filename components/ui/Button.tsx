@@ -21,6 +21,7 @@ type ButtonAsButton = BaseProps &
 type ButtonAsLink = BaseProps & {
   href: string
   external?: boolean
+  'aria-label'?: string
 }
 
 export type ButtonProps = ButtonAsButton | ButtonAsLink
@@ -83,6 +84,7 @@ export const Button = forwardRef<
         ref={ref as React.Ref<HTMLAnchorElement>}
         href={href}
         className={classes}
+        aria-label={(rest as Record<string, unknown>)['aria-label'] as string | undefined}
       >
         {children}
       </Link>

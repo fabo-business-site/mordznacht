@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { Container } from '@/components/ui/Container'
 import { Divider } from '@/components/ui/Divider'
@@ -44,12 +45,13 @@ export function RestaurantsStrip({
                 className="flex h-full w-full flex-col items-center justify-center gap-2 px-6 py-8 text-center transition-colors hover:bg-gold/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
                 {restaurant.logoUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
+                  <Image
                     src={restaurant.logoUrl}
                     alt={`${restaurant.name} Logo`}
+                    width={140}
+                    height={48}
                     className="mb-1 h-12 w-auto max-w-[140px] object-contain"
-                    loading="lazy"
+                    sizes="140px"
                   />
                 ) : null}
                 <p className="font-serif text-lg text-foreground sm:text-xl">

@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   openGraph: {
     title: "Impressum — Mord'Z'Nacht",
+    description: "Impressum und Anbieterkennzeichnung von Mord'Z'Nacht.",
     url: absoluteUrl('/impressum'),
     siteName: siteConfig.name,
     locale: siteConfig.locale,

@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import { getAktiveSchauspieler, getAktiveTeamMitglieder } from '@/lib/airtable'
 import { PageHero } from '@/components/layout/PageHero'
 import { Section } from '@/components/ui/Section'
 import { Container } from '@/components/ui/Container'
 import { Heading } from '@/components/ui/Heading'
 import { absoluteUrl, siteConfig } from '@/lib/seo/siteConfig'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 
 export const revalidate = 300
 
@@ -36,6 +38,13 @@ export default async function TeamPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Start', path: '/' },
+          { name: 'Team', path: '/team' },
+        ]}
+      />
+
       <PageHero
         eyebrow="Wer steckt dahinter"
         titel="Team & Ensemble"
@@ -60,12 +69,13 @@ export default async function TeamPage() {
                   className="flex flex-col overflow-hidden rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c]"
                 >
                   {person.profilbildUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <Image
                       src={person.profilbildUrl}
                       alt={`${person.vorname} ${person.nachname}`}
+                      width={600}
+                      height={800}
                       className="aspect-[3/4] w-full object-cover"
-                      loading="lazy"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     />
                   ) : (
                     <div
@@ -174,12 +184,13 @@ function TeamCard({
     <li className="flex flex-col gap-4 rounded-2xl border border-bordeaux-light/15 bg-[#0c0c0c] p-6">
       <div className="flex items-center gap-4">
         {person.fotoUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             src={person.fotoUrl}
             alt={`${person.vorname} ${person.nachname}`}
+            width={64}
+            height={64}
             className="h-16 w-16 rounded-full object-cover"
-            loading="lazy"
+            sizes="64px"
           />
         ) : (
           <div

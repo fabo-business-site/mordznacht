@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   openGraph: {
     title: "Stornierung & Umbuchung — Mord'Z'Nacht",
+    description: "Stornierungs- und Umbuchungsbedingungen für Tickets von Mord'Z'Nacht.",
     url: absoluteUrl('/stornierung'),
     siteName: siteConfig.name,
     locale: siteConfig.locale,

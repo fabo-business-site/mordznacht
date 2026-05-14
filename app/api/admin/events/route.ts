@@ -15,7 +15,13 @@ import { createEvent } from '@/lib/airtable/events'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-const STATUS_ENUM = ['Aktiv', 'Ausverkauft', 'Abgesagt', 'Archiv'] as const
+const STATUS_ENUM = [
+  'Aktiv',
+  'Ausverkauft',
+  'Gefaehrdet',
+  'Abgesagt',
+  'Archiv',
+] as const
 
 const bodySchema = z.object({
   name: z.string().trim().min(2, 'Name angeben.').max(200),
@@ -35,6 +41,7 @@ const bodySchema = z.object({
   preisProPerson: z.number().int().min(0).max(5000),
   kontingentGesamt: z.number().int().min(0).max(2000),
   kontingentVerfuegbar: z.number().int().min(0).max(2000),
+  mindestBelegung: z.number().int().min(0).max(2000).optional(),
   status: z.enum(STATUS_ENUM),
   schiffEvent: z.boolean(),
   stornofristStunden: z.number().int().min(0).max(720).nullable().optional(),
@@ -70,6 +77,20 @@ export async function POST(req: Request) {
   }
 
   const data = parsed.data
+  if (
+    data.mindestBelegung !== undefined &&
+    data.mindestBelegung > data.kontingentGesamt
+  ) {
+    return NextResponse.json(
+      {
+        error: 'Mindestbelegung darf Gesamt-Kontingent nicht übersteigen.',
+        fields: {
+          mindestBelegung: 'Darf Gesamt-Kontingent nicht übersteigen.',
+        },
+      },
+      { status: 400 },
+    )
+  }
   if (data.kontingentVerfuegbar > data.kontingentGesamt) {
     return NextResponse.json(
       {

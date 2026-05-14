@@ -8,6 +8,7 @@ import {
   getBewertungsStats,
 } from '@/lib/airtable'
 import { absoluteUrl, siteConfig } from '@/lib/seo/siteConfig'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 
 export const revalidate = 600
 
@@ -53,8 +54,37 @@ export default async function BewertungenPage() {
     getBewertungsStats(),
   ])
 
+  const jsonLd = stats.anzahl > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: siteConfig.name,
+        url: siteConfig.url,
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: stats.durchschnitt.toFixed(1),
+          bestRating: '5',
+          worstRating: '1',
+          ratingCount: stats.anzahl,
+        },
+      }
+    : null
+
   return (
     <>
+      {jsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      ) : null}
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Start', path: '/' },
+          { name: 'Bewertungen', path: '/bewertungen' },
+        ]}
+      />
+
       <PageHero
         eyebrow="Echte Stimmen"
         titel="Gästebewertungen"

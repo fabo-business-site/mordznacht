@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import React, { type ReactNode } from 'react'
 import { cn } from '@/lib/utils/cn'
 
 type FormFieldProps = {
@@ -37,17 +37,31 @@ export function FormField({
           </span>
         ) : null}
       </label>
-      {children}
+      {React.Children.map(children, (child) => {
+        if (React.isValidElement(child)) {
+          return React.cloneElement(child as React.ReactElement<Record<string, unknown>>, {
+            'aria-describedby':
+              [
+                error ? `${htmlFor}-error` : null,
+                hint ? `${htmlFor}-hint` : null,
+              ]
+                .filter(Boolean)
+                .join(' ') || undefined,
+            'aria-invalid': error ? true : undefined,
+          })
+        }
+        return child
+      })}
       {error ? (
         <p
           id={`${htmlFor}-error`}
           role="alert"
-          className="font-sans text-xs text-bordeaux-light"
+          className="font-sans text-xs text-bordeaux-text"
         >
           {error}
         </p>
       ) : hint ? (
-        <p className="font-sans text-xs text-foreground/50">{hint}</p>
+        <p id={`${htmlFor}-hint`} className="font-sans text-xs text-foreground/60">{hint}</p>
       ) : null}
     </div>
   )
